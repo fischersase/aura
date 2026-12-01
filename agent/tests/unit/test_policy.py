@@ -69,3 +69,40 @@ def test_broken_file_is_ignored(tmp_path):
     f = tmp_path / "policy.toml"
     f.write_text("das ist kein toml [[[")
     assert PolicyEngine(f).evaluate("run_command", "rm x", Tier.T2).decision == "ask"
+
+
+def test_permission_presets_and_auto_heuristics():
+    from aura_agent.harness.guard import GuardPlugin, _is_auto_safe
+    from aura_agent.runtime.settings import AgentSettings
+
+    assert (
+        AgentSettings.from_params({"permissionPreset": "request_review"}).permission_preset
+        == "request_review"
+    )
+    assert AgentSettings.from_params({"permissionPreset": "auto"}).permission_preset == "auto"
+    turbo = AgentSettings.from_params({"permissionPreset": "turbo"})
+    assert turbo.permission_preset == "turbo" and turbo.auto_approve is True
+    legacy = AgentSettings.from_params({"autoApprove": True})
+    assert legacy.permission_preset == "turbo" and legacy.auto_approve is True
+
+    assert GuardPlugin(permission_preset="auto").permission_preset == "auto"
+    assert GuardPlugin(auto_approve=True).permission_preset == "turbo"
+
+    # Auto preset: safe & reversible allowed, destructive/sensitive ask
+    assert (
+        _is_auto_safe("run_command", {"command": "git status && npm test"}, "git status && npm test") is True
+    )
+    assert _is_auto_safe("run_command", {"command": "mkdir -p dist"}, "mkdir -p dist") is True
+    assert _is_auto_safe("run_command", {"command": "rm -rf /tmp/foo"}, "rm -rf /tmp/foo") is False
+    assert _is_auto_safe("run_command", {"command": "git push --force"}, "git push --force") is False
+    assert (
+        _is_auto_safe("write_file", {"path": "/home/user/project/app.py"}, "/home/user/project/app.py")
+        is True
+    )
+    assert (
+        _is_auto_safe(
+            "write_file", {"path": "/home/user/.ssh/authorized_keys"}, "/home/user/.ssh/authorized_keys"
+        )
+        is False
+    )
+    assert _is_auto_safe("write_file", {"path": "/etc/hosts"}, "/etc/hosts") is False

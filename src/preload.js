@@ -12,6 +12,7 @@ contextBridge.exposeInMainWorld('api', {
   // Einstellungen
   getSettings: () => ipcRenderer.invoke('settings:get'),
   saveSettings: (patch) => ipcRenderer.invoke('settings:save', patch),
+  onSettingsChanged: on('settings:changed'),
   testKey: (key) => ipcRenderer.invoke('settings:testKey', key),
   openSettings: () => ipcRenderer.send('settings:open'),
   openExternal: (url) => ipcRenderer.send('open:external', url),

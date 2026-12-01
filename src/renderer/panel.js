@@ -1066,10 +1066,81 @@ $('screenToggle').onclick = () => {
   window.api.saveSettings({ includeScreenInChat: includeScreen });
 };
 
+// ---------- Freigabe-Modus Picker (Antigravity-Stil) ----------
+
+const PRESET_LABELS = { request_review: 'Request Review', default: 'Default', auto: 'Auto', turbo: 'Turbo' };
+let currentPreset = 'default';
+
+function setPermPresetUi(preset) {
+  currentPreset = PRESET_LABELS[preset] ? preset : 'default';
+  const lbl = $('permLabel');
+  const btn = $('permBtn');
+  if (lbl) lbl.textContent = PRESET_LABELS[currentPreset];
+  if (btn) {
+    btn.className = 'chip perm-chip preset-' + currentPreset;
+    btn.title = `Freigabe-Modus: ${PRESET_LABELS[currentPreset]} (klicken zum Wechseln)`;
+  }
+  const menu = $('permMenu');
+  if (menu) {
+    menu.querySelectorAll('.perm-opt').forEach((b) => b.classList.toggle('on', b.dataset.preset === currentPreset));
+  }
+}
+
+function closePermMenu() {
+  const menu = $('permMenu');
+  if (menu) menu.classList.add('hidden');
+  card.classList.remove('perm-open');
+}
+
+if ($('permBtn')) {
+  $('permBtn').onclick = (e) => {
+    e.stopPropagation();
+    const menu = $('permMenu');
+    if (!menu) return;
+    const isNowHidden = menu.classList.toggle('hidden');
+    card.classList.toggle('perm-open', !isNowHidden);
+  };
+}
+
+if ($('permMenu')) {
+  $('permMenu')
+    .querySelectorAll('.perm-opt')
+    .forEach((b) => {
+      b.onclick = async () => {
+        const p = b.dataset.preset;
+        setPermPresetUi(p);
+        closePermMenu();
+        await window.api.saveSettings({ permissionPreset: p });
+      };
+    });
+}
+
+if ($('permManage')) {
+  $('permManage').onclick = () => {
+    closePermMenu();
+    window.api.openZentrale({ page: 'rules' });
+  };
+}
+
+document.addEventListener('click', (e) => {
+  const menu = $('permMenu');
+  const btn = $('permBtn');
+  if (menu && !menu.classList.contains('hidden') && !menu.contains(e.target) && btn && !btn.contains(e.target)) {
+    closePermMenu();
+  }
+});
+
+if (window.api.onSettingsChanged) {
+  window.api.onSettingsChanged((data) => {
+    if (data && data.permissionPreset) setPermPresetUi(data.permissionPreset);
+  });
+}
+
 window.api.getSettings().then((s) => {
   includeScreen = !!s.includeScreenInChat;
   $('appVer').textContent = s.version ? 'v' + s.version : '';
   $('screenToggle').classList.toggle('on', includeScreen);
+  setPermPresetUi(s.permissionPreset || (s.autoApprove ? 'turbo' : 'default'));
   if (!readStoredTheme() && s.theme) applyPanelTheme(s.theme);
 });
 

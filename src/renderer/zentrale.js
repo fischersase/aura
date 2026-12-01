@@ -530,6 +530,7 @@ async function load(force) {
     $('navLocText').textContent = S.profileName ? `${S.profileName} · Aus deinem Profil` : 'Aus deinem Profil';
   }
   renderOverview();
+  applyPermissionPresetUi(S.permissionPreset || 'default');
   renderTools();
   renderServers();
   await renderConnectors();
@@ -1979,7 +1980,97 @@ function serializeRuleBlock(r) {
   return lines.join('\n') + '\n';
 }
 
+const PERMISSION_PRESETS = [
+  {
+    id: 'request_review',
+    name: 'Request Review',
+    summary: 'Immer vor Befehlen, Änderungen, MCP & Web fragen.',
+    commands: 'Immer fragen',
+    files: 'Lesen lokal; Schreiben fragen',
+    mcpWeb: 'Immer fragen'
+  },
+  {
+    id: 'default',
+    name: 'Default',
+    summary: 'Vor sensiblen Aktionen fragen (Standard).',
+    commands: 'Lesend erlaubt; ändernd fragen',
+    files: 'Lesen erlaubt; Schreiben fragen',
+    mcpWeb: 'Nur lesend erlaubt; sonst fragen'
+  },
+  {
+    id: 'auto',
+    name: 'Auto',
+    summary: 'Sicher & umkehrbar sofort; riskant nachfragen.',
+    commands: 'Sicher automatisch; riskant fragen',
+    files: 'Normal erlaubt; sensible Pfade fragen',
+    mcpWeb: 'Nur lesend erlaubt; sonst fragen'
+  },
+  {
+    id: 'turbo',
+    name: 'Turbo',
+    summary: 'Alles ohne Rückfrage erlauben (außer Deny-/Ask-Regeln).',
+    commands: 'Erlaubt (uneingeschränkt)',
+    files: 'Voller Zugriff (außer T3-Sperre)',
+    mcpWeb: 'Erlaubt'
+  }
+];
+
+function applyPermissionPresetUi(preset) {
+  const active = PERMISSION_PRESETS.some((p) => p.id === preset) ? preset : 'default';
+  const sel = $('zChatPreset');
+  if (sel) {
+    sel.value = active;
+    sel.className = 'preset-select preset-' + active;
+  }
+  const grid = $('rulesPresetGrid');
+  if (grid) {
+    grid.innerHTML = PERMISSION_PRESETS.map(
+      (
+        p
+      ) => `<button type="button" class="preset-card${p.id === active ? ' on' : ''}${p.id === 'turbo' ? ' turbo' : ''}" data-preset="${p.id}">
+        <div class="top"><span>${esc(p.name)}</span><span class="chk">✓</span></div>
+        <div class="sum">${esc(p.summary)}</div>
+      </button>`
+    ).join('');
+    grid.querySelectorAll('[data-preset]').forEach((b) => {
+      b.onclick = async () => {
+        const next = b.dataset.preset;
+        applyPermissionPresetUi(next);
+        await z.saveSettings({ permissionPreset: next });
+        if (S) S.permissionPreset = next;
+      };
+    });
+  }
+  const tbl = $('rulesPresetTable');
+  if (tbl) {
+    tbl.innerHTML =
+      '<tr><th>Preset</th><th>Befehle</th><th>Dateien</th><th>MCP &amp; Web</th></tr>' +
+      PERMISSION_PRESETS.map(
+        (p) =>
+          `<tr class="${p.id === active ? 'on' : ''}"><td>${esc(p.name)}</td><td>${esc(p.commands)}</td><td>${esc(p.files)}</td><td>${esc(p.mcpWeb)}</td></tr>`
+      ).join('');
+  }
+}
+
+if ($('zChatPreset')) {
+  $('zChatPreset').onchange = async () => {
+    const next = $('zChatPreset').value;
+    applyPermissionPresetUi(next);
+    await z.saveSettings({ permissionPreset: next });
+    if (S) S.permissionPreset = next;
+  };
+}
+if (window.api.onSettingsChanged) {
+  window.api.onSettingsChanged((data) => {
+    if (data && data.permissionPreset) {
+      if (S) S.permissionPreset = data.permissionPreset;
+      applyPermissionPresetUi(data.permissionPreset);
+    }
+  });
+}
+
 function renderQuickRules() {
+  if (S) applyPermissionPresetUi(S.permissionPreset || 'default');
   if (!$('rulesQuickList') || !S) return;
   const builtins = S.builtins || [];
   const getToolState = (name) => {
