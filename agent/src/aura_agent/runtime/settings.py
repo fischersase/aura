@@ -9,6 +9,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+VALID_PERMISSION_PRESETS = ("request_review", "default", "auto", "turbo")
+
 
 def _default_data_dir() -> Path:
     base = os.environ.get("XDG_CONFIG_HOME") or str(Path.home() / ".config")
@@ -31,6 +33,7 @@ class AgentSettings:
     aura_dir: Path = field(default_factory=lambda: Path.home() / ".aura")
     max_llm_calls: int = 120
     auto_approve: bool = False
+    permission_preset: str = "default"
     tool_policy: dict[str, str] = field(default_factory=dict)
     browser: bool = True  # Browser-Spezialist (Playwright-MCP)
     # Start des Playwright-MCP im Paket: [Electron, …/cli.js] mit ELECTRON_RUN_AS_NODE=1; leer = npx (Entwicklung)
@@ -91,6 +94,13 @@ class AgentSettings:
             s.gemini_api_key = str(p["geminiApiKey"])
         s.memory_paused = bool(p.get("memoryPaused", False))
         s.auto_approve = bool(p.get("autoApprove", False) or os.environ.get("AURA_AUTO_APPROVE") == "1")
+        raw_preset = str(p.get("permissionPreset") or "").strip().lower()
+        if raw_preset in VALID_PERMISSION_PRESETS:
+            s.permission_preset = raw_preset
+        elif s.auto_approve:
+            s.permission_preset = "turbo"
+        if s.permission_preset == "turbo":
+            s.auto_approve = True
         if p.get("locationMode") in ("profile", "ip", "device"):
             s.location_mode = p["locationMode"]
         s.profile_place = str(p.get("profilePlace") or "")[:200]

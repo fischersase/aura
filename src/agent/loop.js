@@ -70,7 +70,18 @@ async function execute(name, args, { tools, approve, onStep, signal, ctx }) {
   args = args || {};
   step.label = String(tool.label(args) || '');
   const policy = policyOf(name);
-  const changes = policy === 'ask' ? true : policy === 'auto' ? false : tool.changes(args);
+  const s = store.load();
+  const preset = store.normalizePermissionPreset(s.permissionPreset, !!s.autoApprove);
+  let changes;
+  if (policy === 'ask') changes = true;
+  else if (policy === 'auto') changes = false;
+  else if (preset === 'turbo') changes = false;
+  else if (preset === 'request_review') changes = name === 'run_command' || tool.changes(args);
+  else if (preset === 'auto') {
+    const p = String(args.path || '');
+    const sensitive = /(^|[\\/])(\.ssh|\.aws|\.gnupg|\.aura|etc|usr|windows|program files)([\\/]|$)/i.test(p);
+    changes = name === 'write_file' ? sensitive : tool.changes(args);
+  } else changes = tool.changes(args);
   if (changes) {
     onStep({ ...step, state: 'ask' });
     const ok = await approve({ ...step, detail: tool.detail ? tool.detail(args) : '' });

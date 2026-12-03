@@ -13,7 +13,8 @@ const DEFAULTS = {
   hotkeyLive: 'Control+Alt+L',
   hotkeyStop: 'Control+Alt+Escape', // Notbremse, nur aktiv solange der Agent arbeitet
   agentEnabled: true, // Aura darf Werkzeuge nutzen (Befehle, Dateien, Programme öffnen)
-  autoApprove: false, // Autonom-Modus: T2-Aktionen (Installieren, Schreiben, Befehle) ohne Rückfrage ausführen (T3 bleibt gesperrt)
+  autoApprove: false, // Kompatibilität: true entspricht permissionPreset 'turbo'
+  permissionPreset: 'default', // Antigravity-Modus: 'request_review' | 'default' | 'auto' | 'turbo'
   agentVersion: 'v2', // 'v2' = Agent auf Google ADK (agent/), 'v1' = bisheriger Agent; Umgebungsvariable AURA_AGENT_VERSION gewinnt
   provider: 'gemini', // 'gemini' (API-Key) oder 'ollama' (lokal)
   ollamaUrl: 'http://127.0.0.1:11434',
@@ -175,12 +176,28 @@ function setApiKey(key) {
   });
 }
 
+const VALID_PERMISSION_PRESETS = ['request_review', 'default', 'auto', 'turbo'];
+
+/**
+ * @param {unknown} preset
+ * @param {boolean} [fallbackAutoApprove]
+ * @returns {'request_review' | 'default' | 'auto' | 'turbo'}
+ */
+function normalizePermissionPreset(preset, fallbackAutoApprove = false) {
+  const v = String(preset || '')
+    .trim()
+    .toLowerCase();
+  if (v === 'request_review' || v === 'default' || v === 'auto' || v === 'turbo') return v;
+  return fallbackAutoApprove ? 'turbo' : 'default';
+}
+
 // Einstellungen ohne Geheimnisse, für die Oberfläche.
 function publicSettings() {
   const { apiKeyEnc: _enc, osCryptKeyBackup: _osKey, ...rest } = load();
   const key = getApiKey();
   return {
     ...rest,
+    permissionPreset: normalizePermissionPreset(rest.permissionPreset, !!rest.autoApprove),
     hasApiKey: !!key,
     apiKeyHint: key ? `••••${key.slice(-4)}` : '',
     apiKeyFromEnv: !!process.env.GEMINI_API_KEY,
@@ -218,6 +235,8 @@ const ready = () => isLocal() || !!getApiKey();
 module.exports = {
   DEFAULTS,
   DEFAULT_PROFILE,
+  VALID_PERMISSION_PRESETS,
+  normalizePermissionPreset,
   profilePrompt,
   load,
   save,

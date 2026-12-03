@@ -1163,3 +1163,42 @@ dialog.native-dlg textarea {
 .zchat-rate-btn { background: transparent; border: 1px solid var(--line); color: var(--muted); border-radius: 999px; padding: 3px 10px; font-size: 12px; cursor: pointer; }
 .zchat-rate-btn:hover { color: var(--text); border-color: var(--blue); }
 .zchat-rate-btn.active { color: var(--blue); border-color: var(--blue); background: rgba(168, 199, 250, .14); }
+
+/* Antigravity Permission Presets */
+.preset-select {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(127, 127, 127, .12);
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.preset-select.preset-auto { border-color: var(--blue); color: var(--blue); background: rgba(66, 133, 244, .14); }
+.preset-select.preset-turbo { border-color: #fdd663; color: #fdd663; background: rgba(251, 188, 4, .14); }
+.preset-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.preset-card {
+  text-align: left;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(127, 127, 127, .08);
+  border: 1px solid var(--line);
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.preset-card:hover { background: rgba(127, 127, 127, .15); }
+.preset-card.on { background: rgba(66, 133, 244, .16); border-color: var(--blue); }
+.preset-card.on.turbo { background: rgba(251, 188, 4, .14); border-color: #fdd663; }
+.preset-card .top { display: flex; align-items: center; justify-content: space-between; font-weight: 600; font-size: 14px; }
+.preset-card .chk { color: var(--blue); opacity: 0; }
+.preset-card.on .chk { opacity: 1; }
+.preset-card.on.turbo .chk { color: #fdd663; }
+.preset-card .sum { font-size: 12px; color: var(--muted); line-height: 1.4; }
+.preset-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.preset-table th, .preset-table td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); }
+.preset-table th { color: var(--muted); font-weight: 500; }
+.preset-table tr.on td { background: rgba(66, 133, 244, .09); font-weight: 500; }

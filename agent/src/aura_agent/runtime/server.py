@@ -168,6 +168,7 @@ def build_runner(
                 Hooks(settings.aura_dir / "hooks.json"),
                 GrantStore(settings.data_dir / "grants.json"),
                 auto_approve=settings.auto_approve,
+                permission_preset=settings.permission_preset,
             ),
             ContextManagerPlugin(settings.num_ctx),
         ],

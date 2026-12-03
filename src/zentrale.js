@@ -168,6 +168,7 @@ async function state(force) {
     provider: s.provider,
     model: s.provider === 'ollama' ? s.ollamaModel : s.chatModel,
     agentEnabled: !!s.agentEnabled,
+    permissionPreset: store.normalizePermissionPreset(s.permissionPreset, !!s.autoApprove),
     agentVersion: process.env.AURA_AGENT_VERSION || s.agentVersion || 'v2',
     profileName: (s.profile && s.profile.name) || '',
     secretCount: secrets.list().filter((x) => !x.builtin).length,
@@ -646,4 +647,8 @@ function register() {
   for (const name of Object.keys(API)) ipcMain.handle('z:' + name, (_e, arg) => API[name](arg));
 }
 
-module.exports = { open, register, configFromRegistry, API, revealOrOpen };
+function notifySettings(data) {
+  if (win && !win.isDestroyed()) win.webContents.send('z:settingsChanged', data);
+}
+
+module.exports = { open, register, configFromRegistry, API, revealOrOpen, notifySettings };

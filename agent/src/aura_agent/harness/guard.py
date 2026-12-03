@@ -283,6 +283,44 @@ def _failed(result: Any) -> bool:
     return code not in (None, 0)
 
 
+_AUTO_DANGEROUS_RE = re.compile(
+    r"(^|[;&|\s])(rm|rmdir|shred|unlink|sudo|su|doas|pkexec|dd|mkfs|fdisk|parted|mount|umount|"
+    r"shutdown|reboot|poweroff|halt|systemctl|service|kill|killall|pkill|chmod|chown|chgrp|"
+    r"curl|wget|ssh|scp|rsync|nc|ncat|apt|apt-get|dpkg|dnf|yum|pacman|winget|choco|"
+    r"reg|regedit|format|diskpart|taskkill|del|erase|rd|remove-item|stop-computer|restart-computer|"
+    r"format-volume|set-executionpolicy)\b|"
+    r"\bgit\s+(push|reset\s+--hard|clean|branch\s+-[dD]|tag\s+-d|stash\s+(drop|clear))\b|"
+    r"\$\(|`|<\(|>\(|\|\s*(ba|z|da|a)?sh\b",
+    re.IGNORECASE,
+)
+_AUTO_SAFE_CMD_RE = re.compile(
+    r"^\s*(?:env\s+\S+=\S+\s+|timeout\s+\S+\s+|nohup\s+)?("
+    r"git\s+(status|diff|log|show|branch|switch|add|commit|stash|fetch|rev-parse|describe|ls-files|blame|restore)\b|"
+    r"(npm|pnpm|yarn|bun|cargo|go)\s+(test|run|install|ci|ls|list|outdated|version|check|build|fmt|clippy|vet)\b|"
+    r"(pytest|jest|vitest|mocha|eslint|prettier|tsc|node|python|python3|uv|make|cmake|mkdir|touch|cp)\b"
+    r")",
+    re.IGNORECASE,
+)
+_AUTO_SENSITIVE_PATH_RE = re.compile(
+    r"(^|[\\/])(\.ssh|\.aws|\.gnupg|\.gpg|\.aura|\.kube|\.docker|\.npmrc|\.netrc|etc|usr|bin|sbin|boot|sys|proc|windows|program files)([\\/]|$)",
+    re.IGNORECASE,
+)
+
+
+def _is_auto_safe(tool_name: str, tool_args: dict[str, Any], label: str) -> bool:
+    """Heuristik für das Auto-Preset: sichere, umkehrbare T2-Aktionen laufen automatisch."""
+    if tool_name in ("write_file", "edit_file"):
+        target = str(tool_args.get("path") or tool_args.get("file_path") or label or "")
+        return bool(target) and not _AUTO_SENSITIVE_PATH_RE.search(target)
+    if tool_name == "run_command":
+        cmd = str(tool_args.get("command") or label or "").strip()
+        if not cmd or _AUTO_DANGEROUS_RE.search(cmd):
+            return False
+        segments = [s.strip() for s in re.split(r"&&|\|\||;|\|", cmd) if s.strip()]
+        return bool(segments) and all(_AUTO_SAFE_CMD_RE.search(seg) for seg in segments)
+    return False
+
+
 class GuardPlugin(BasePlugin):
     def __init__(
         self,
@@ -291,12 +329,19 @@ class GuardPlugin(BasePlugin):
         grants: GrantStore | None = None,
         *,
         auto_approve: bool = False,
+        permission_preset: str = "default",
     ) -> None:
         super().__init__(name="aura_guard")
         self.policy = policy or PolicyEngine()
         self.hooks = hooks or Hooks(None)
         self.grants = grants or GrantStore()
-        self.auto_approve = auto_approve
+        preset = str(permission_preset or "default").strip().lower()
+        if preset not in ("request_review", "default", "auto", "turbo"):
+            preset = "default"
+        if auto_approve and preset == "default":
+            preset = "turbo"
+        self.permission_preset = preset
+        self.auto_approve = auto_approve or preset == "turbo"
         self._started: dict[str, float] = {}
         # Aufrufe, die die Hülle selbst beantwortet hat (abgelehnt, gesperrt, unbekannt).
         # ADK ruft danach trotzdem after_tool_callback auf; dort werden sie übersprungen.
@@ -410,15 +455,18 @@ class GuardPlugin(BasePlugin):
             reason = hook.reason
 
         decision = "auto" if not verdict.rule else f"auto ({verdict.rule.describe()})"
-        if (
-            must_ask
-            and self.auto_approve
-            and tier < Tier.T3
-            and verdict.rule is None
-            and hook.decision != "ask"
-        ):
-            must_ask = False
-            decision = "auto (Autonom-Modus)"
+        if verdict.rule is None and hook.decision != "ask" and tier < Tier.T3:
+            if self.permission_preset == "request_review":
+                if tier >= Tier.T1 or tool.name == "run_command":
+                    must_ask = True
+                    if not reason:
+                        reason = "Modus „Request Review“: fragt vor Befehlen und Änderungen."
+            elif self.permission_preset == "auto" and must_ask and _is_auto_safe(tool.name, tool_args, label):
+                must_ask = False
+                decision = "auto (Auto-Modus)"
+            elif (self.permission_preset == "turbo" or self.auto_approve) and must_ask:
+                must_ask = False
+                decision = "auto (Turbo-Modus)"
         # Scoped grants (AURA-119): bound to this tool and its website, connector tool or exact action.
         key = (tool.name, subject(tool.name, tool_args, label, task.origin))
         granted = key in task.grants or self.grants.allows(key)

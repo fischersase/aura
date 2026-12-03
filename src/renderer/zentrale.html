@@ -174,6 +174,12 @@
     <form id="zChatForm" class="zchat-composer">
       <textarea id="zChatInput" rows="1" placeholder="Frag Aura oder gib einen Auftrag …" spellcheck="true"></textarea>
       <div class="zchat-composer-bar">
+        <select id="zChatPreset" class="preset-select" title="Freigabe-Modus (Request Review, Default, Auto, Turbo)">
+          <option value="request_review">Request Review</option>
+          <option value="default">Default</option>
+          <option value="auto">Auto</option>
+          <option value="turbo">Turbo</option>
+        </select>
         <span id="zChatModelInfo" class="muted small"></span>
         <span class="grow"></span>
         <button type="button" id="zChatDeleteBtn" class="pill-btn small danger hidden" title="Diesen Chat aus der Historie löschen">Chat löschen</button>
@@ -557,7 +563,17 @@
       <span id="ruleStatus" class="muted small"></span>
       <button type="button" id="addRuleBtn" class="pill-btn primary-tonal">+ Feinregel hinzufügen</button>
     </div>
-    <p class="lead">Lege wie in Antigravity per Auswahlfeld fest, wann Aura ohne Rückfrage handeln darf (<b>Immer erlauben</b>), wann es <b>Standard (Nachfragen wenn nötig)</b> nutzt und was <b>Nie</b> ausgeführt werden darf.</p>
+    <p class="lead">Lege 1:1 wie im Antigravity Coding Agent fest, welchen Freigabe-Modus Aura nutzt (<b>Request Review</b>, <b>Default</b>, <b>Auto</b> oder <b>Turbo</b>) und verfeinere ihn mit <b>Deny / Ask / Allow</b>-Regeln.</p>
+
+    <div class="card">
+      <div class="head" style="margin-bottom:4px">
+        <h3 style="margin:0">Freigabe-Modus (Permission Preset)</h3>
+        <span class="badge">Vorrang: Deny &gt; Ask &gt; Allow &gt; Preset</span>
+      </div>
+      <p class="muted small" style="margin:0 0 12px">Deine Feinregeln aus <code>policy.toml</code> liegen immer über dem gewählten Modus. Kritische Sicherheitsgrenzen (Zugangsdaten, Systemzerstörung) bleiben immer geschützt.</p>
+      <div id="rulesPresetGrid" class="preset-grid"></div>
+      <table id="rulesPresetTable" class="preset-table"></table>
+    </div>
 
     <div class="card">
       <h3>Standard-Richtlinien nach Bereich</h3>

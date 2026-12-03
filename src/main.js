@@ -939,7 +939,16 @@ function saveSettingsPatch(patch) {
   if (rest.adminApiUrl !== undefined) {
     rest.adminApiUrl = telemetry.normalizeAdminUrl(rest.adminApiUrl);
   }
+  if (rest.permissionPreset !== undefined) {
+    rest.permissionPreset = store.normalizePermissionPreset(rest.permissionPreset);
+    rest.autoApprove = rest.permissionPreset === 'turbo';
+  }
   store.save(rest);
+  if (rest.permissionPreset !== undefined) {
+    const presetPayload = { permissionPreset: rest.permissionPreset };
+    if (panel && !panel.isDestroyed()) panel.webContents.send('settings:changed', presetPayload);
+    if (typeof zentrale.notifySettings === 'function') zentrale.notifySettings(presetPayload);
+  }
   if (rest.telemetryMetricsOptIn || rest.telemetryTracesOptIn || rest.adminApiUrl) {
     telemetryClient.sendHeartbeat().catch(() => {});
   }
@@ -1222,6 +1231,7 @@ const agentV2 = new AgentBridge({
             ? 'macos'
             : process.env.XDG_SESSION_TYPE || '',
       autoApprove: !!s.autoApprove,
+      permissionPreset: store.normalizePermissionPreset(s.permissionPreset, !!s.autoApprove),
       toolPolicy: s.toolPolicy || {},
       ...browserLauncher(),
       mcpServers: mcpServersForAgent(),

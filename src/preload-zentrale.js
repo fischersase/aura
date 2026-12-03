@@ -79,5 +79,7 @@ contextBridge.exposeInMainWorld('api', {
     z.toggleTask = (id, enabled) => ipcRenderer.invoke('z:toggleTask', { id, enabled });
     return z;
   })(),
-  onNavigate: (/** @type {(nav: any) => void} */ fn) => ipcRenderer.on('z:navigate', (_e, nav) => fn(nav))
+  onNavigate: (/** @type {(nav: any) => void} */ fn) => ipcRenderer.on('z:navigate', (_e, nav) => fn(nav)),
+  onSettingsChanged: (/** @type {(data: any) => void} */ fn) =>
+    ipcRenderer.on('z:settingsChanged', (_e, data) => fn(data))
 });
