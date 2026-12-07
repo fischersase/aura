@@ -918,8 +918,9 @@ function budgetError() {
 // ---------- IPC ----------
 
 const CHAT_SYSTEM = (lang) =>
-  `Du bist Aura, ein Assistent in einem kompakten Overlay auf einem ${IS_LINUX ? 'Linux-' : 'Windows-'}PC. Antworte kurz, klar und freundlich, ` +
-  `standardmäßig auf ${lang}. Nutze Markdown sparsam (kurze Listen, **fett**, \`code\`). ` +
+  `Du bist Aura, ein Assistent in einem kompakten Overlay auf einem ${IS_LINUX ? 'Linux-' : 'Windows-'}PC. ` +
+  `Always reply in the exact same language as the user's latest message (only fall back to ${lang || 'English'} if unclear). ` +
+  'Antworte kurz, klar und freundlich. Nutze Markdown sparsam (kurze Listen, **fett**, `code`). ' +
   'Wenn ein Screenshot beiliegt, beziehe dich konkret auf das, was zu sehen ist.' +
   (store.profilePrompt() ? '\n\n' + store.profilePrompt() : '');
 
