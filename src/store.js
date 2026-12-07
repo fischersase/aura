@@ -6,6 +6,14 @@ const path = require('path');
 const { app, safeStorage } = require('electron');
 const { protectionOf, assertStorable, enableWeakIfAllowed } = require('./keystore');
 
+function defaultLanguage() {
+  try {
+    const loc = Intl.DateTimeFormat().resolvedOptions().locale || '';
+    if (/^de\b/i.test(loc)) return 'Deutsch';
+  } catch {}
+  return 'English';
+}
+
 const DEFAULTS = {
   // Kürzel, die unter Windows standardmäßig frei sind.
   hotkeyGemini: 'Control+Alt+Space', // Strg+Alt+G belegt Google Drive für Desktop
@@ -27,7 +35,7 @@ const DEFAULTS = {
   dictationModel: 'gemini-3.5-flash-lite',
   liveModel: 'gemini-3.8-live',
   liveVoice: '',
-  language: 'Deutsch',
+  language: defaultLanguage(),
   theme: 'dark',
   panelCorner: 'bottom-right',
   // Panel size chosen by the user (resize grip / enlarge button); null = default.

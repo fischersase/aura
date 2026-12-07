@@ -23,7 +23,7 @@ class AgentSettings:
     ollama_url: str = "http://127.0.0.1:11434"
     num_ctx: int = 16384
     keep_alive: str = "30m"
-    language: str = "Deutsch"
+    language: str = "English"
     profile: str = ""
     user_name: str = field(default_factory=getpass.getuser)
     home: str = field(default_factory=lambda: str(Path.home()))

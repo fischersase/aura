@@ -150,7 +150,12 @@ def instruction(
                 f"Jetzt: {now_text()}."
                 + (f" Wohnort laut Profil: {settings.profile_place}." if settings.profile_place else "")
             ),
-            f"Antworte kurz, klar und freundlich auf {settings.language}. Markdown sparsam.",
+            (
+                "Always reply in the exact same language as the user's latest message "
+                "(e.g. English, Spanish, Russian, German, French). "
+                f"Only if the user's language is unclear, fall back to {settings.language or 'English'}. "
+                "Antworte kurz, klar und freundlich in der Sprache des Nutzers. Markdown sparsam."
+            ),
             (
                 "## Arbeitsweise\n"
                 "- Erledige Wünsche selbst mit deinen Werkzeugen, statt Anleitungen zu schreiben.\n"
