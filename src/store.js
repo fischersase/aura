@@ -30,6 +30,10 @@ const DEFAULTS = {
   ollamaContext: 16384, // Kontextlänge für Agent-Aufträge (Tokens); mit 24 GB Grafikspeicher geht auch 32768
   whisperModel: 'onnx-community/whisper-small', // lokale Spracherkennung
   chatModel: 'gemini-3.8-flash',
+  reasoningModel: 'gemini-2.5-pro',
+  orchestratorMode: 'auto', // 'auto' = Echtzeit-Orchestrator (Reflex + Nano + Fast/Reasoning), 'single' = festes Modell
+  autoLatestModels: true, // prüft live per Gemini-API und aktualisiert veraltete / neueste Modelle automatisch
+  localNanoRouter: true, // Stufe 1: lokales FunctionGemma-270M für natürliche Gerätebefehle (falls installiert)
   ramblerModel: 'gemini-3.8-flash',
   // Spracheingabe im Chat mit Gemini: günstigstes aktuelles Modell mit Audioeingabe (0,30 $/Mio. Audio-Tokens ≈ 0,1 ct/Minute).
   dictationModel: 'gemini-3.5-flash-lite',

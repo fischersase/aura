@@ -58,6 +58,13 @@
       <option value="gemini">Gemini (Google, per API-Key, kostet nach Nutzung)</option>
       <option value="ollama">Lokal über Ollama (Gemma, Qwen, DeepSeek …, kostenlos, braucht gute Hardware)</option>
     </select>
+    <label for="orchestratorMode">Echtzeit-Orchestrator</label>
+    <select id="orchestratorMode">
+      <option value="auto">Automatisch (Empfohlen · Sofort-Reflex für Geräteeinstellungen, Fast &amp; Reasoning-Routing)</option>
+      <option value="single">Klassisch (immer ein einzelnes Modell für alle Anfragen)</option>
+    </select>
+    <div class="check"><input id="localNanoRouter" type="checkbox"><label for="localNanoRouter" style="margin:0">Lokales Mini-Modell (FunctionGemma 270M, falls in Ollama installiert) für natürliche Gerätebefehle nutzen</label></div>
+    <div class="hint">Einfache Einstellungen wie Helligkeit, Lautstärke, Dunkelmodus oder Nachtlicht laufen direkt lokal in &lt; 50 ms; komplexe Aufgaben wechseln automatisch auf das Reasoning-Modell.</div>
   </section>
 
   <section class="ol-only">
@@ -131,8 +138,10 @@
 
   <section class="gem-only">
     <h2>Gemini-Modelle</h2>
-    <label for="chatModel">Chat-Modell</label>
+    <label for="chatModel">Schnelles Chat- &amp; Alltagsmodell (Stufe 2)</label>
     <input id="chatModel" type="text" spellcheck="false">
+    <label for="reasoningModel">Reasoning-Modell für komplexe Aufgaben (Stufe 3)</label>
+    <input id="reasoningModel" type="text" spellcheck="false" placeholder="gemini-2.5-pro">
     <label for="liveModel">Live-Modell</label>
     <input id="liveModel" type="text" spellcheck="false">
     <label for="ramblerModel">Rambler-Modell</label>

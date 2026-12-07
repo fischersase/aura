@@ -24,8 +24,10 @@ from ..harness.grants import GrantStore, parse_hours
 from ..harness.guard import GuardPlugin
 from ..harness.hooks import Hooks
 from ..memory.store import FactStore
+from ..models.adaptive_llm import AdaptiveLlm
 from ..models.ollama_llm import OllamaLlm
 from ..models.unconfigured import UnconfiguredLlm
+from ..orchestrator.nano_router import NanoRouter
 from ..policy.engine import PolicyEngine
 from ..rpc.peer import INVALID_PARAMS, PROTOCOL_VERSION, Peer, RpcError
 from ..tools.browser import build_browser_toolset
@@ -116,7 +118,7 @@ class RpcHost:
 
 
 def make_model(settings: AgentSettings) -> BaseLlm:
-    """Lokal über Ollama (Standard) oder Gemini, wenn der Nutzer Gemini als Anbieter gewählt hat."""
+    """Lokal über Ollama (Standard) oder Gemini, mit optionalem Echtzeit-AdaptiveLlm-Routing."""
     if settings.provider == "gemini":
         if not settings.gemini_api_key:
             # Start anyway; tasks report the missing key (models/unconfigured.py).
@@ -126,13 +128,39 @@ def make_model(settings: AgentSettings) -> BaseLlm:
             )
         from google.adk.models.google_llm import Gemini
 
-        return Gemini(model=settings.gemini_model, client_kwargs={"api_key": settings.gemini_api_key})
-    return OllamaLlm(
+        fast_llm = Gemini(model=settings.gemini_model, client_kwargs={"api_key": settings.gemini_api_key})
+        if settings.orchestrator_mode != "auto":
+            return fast_llm
+        reasoning_name = settings.reasoning_gemini_model or settings.gemini_model
+        reasoning_llm = (
+            fast_llm
+            if reasoning_name == settings.gemini_model
+            else Gemini(model=reasoning_name, client_kwargs={"api_key": settings.gemini_api_key})
+        )
+        return AdaptiveLlm(
+            model=f"adaptive/{settings.gemini_model}",
+            provider="gemini",
+            fast_llm=fast_llm,
+            reasoning_llm=reasoning_llm,
+            fast_model_name=settings.gemini_model,
+            reasoning_model_name=reasoning_name,
+        )
+    base_ollama = OllamaLlm(
         model=f"ollama/{settings.model}",
         base_url=settings.ollama_url,
         num_ctx=settings.num_ctx,
         keep_alive=settings.keep_alive,
         think=False,
+    )
+    if settings.orchestrator_mode != "auto":
+        return base_ollama
+    return AdaptiveLlm(
+        model=f"adaptive/{settings.model}",
+        provider="ollama",
+        fast_llm=base_ollama,
+        reasoning_llm=base_ollama,
+        fast_model_name=settings.model,
+        reasoning_model_name=settings.model,
     )
 
 
@@ -208,6 +236,22 @@ class AgentServer:
         if self._model is None and os.environ.get(TEST_SCRIPT_ENV):
             self._model = _scripted_from_file(os.environ[TEST_SCRIPT_ENV])
         runner = build_runner(self.settings, self._model)
+        orchestrator_on = self._model is None and self.settings.orchestrator_mode == "auto"
+        # Bei Ollama-Hauptbetrieb kein zweites Modell in den VRAM laden (ADR 0007), außer es ist dasselbe.
+        nano_allowed = (
+            orchestrator_on
+            and self.settings.local_nano_router
+            and (self.settings.provider == "gemini" or self.settings.nano_model == self.settings.model)
+        )
+        nano_router = (
+            NanoRouter(
+                enabled=True,
+                ollama_url=self.settings.ollama_url,
+                model=self.settings.nano_model,
+            )
+            if nano_allowed
+            else None
+        )
         self.controller = TaskController(
             runner,
             self.host,
@@ -216,6 +260,9 @@ class AgentServer:
             self.settings.max_llm_calls,
             episodes_db=self.settings.data_dir / "memory.db",
             aura_dir=self.settings.aura_dir,
+            orchestrator_enabled=orchestrator_on,
+            default_language=self.settings.language,
+            nano_router=nano_router,
         )
         self.controller.memory_paused = self.settings.memory_paused
         if self._model is None and p.get("warmUp", True) and self.settings.provider == "ollama":

@@ -109,6 +109,9 @@ class TaskContext:
     incognito: bool = False
     # Elements from the last ui_snapshot within this task.
     ui_elements: dict[int, dict[str, Any]] = field(default_factory=dict)
+    # Echtzeit-Orchestrator: gewählte Stufe ('reflex' | 'nano' | 'fast' | 'reasoning') und Grund.
+    route_tier: str = "fast"
+    route_reason: str = ""
 
     @property
     def tainted(self) -> bool:

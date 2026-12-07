@@ -10,9 +10,12 @@ Jedes Werkzeug folgt Auras Prinzipien:
 from __future__ import annotations
 
 import asyncio
+import base64
+import contextlib
 import json
 import re
 import shutil
+import uuid
 from pathlib import Path
 from typing import Any
 
@@ -42,7 +45,97 @@ async def _run(*cmd: str, timeout: float = 15.0) -> tuple[int, str]:
         return 127, str(e)
 
 
+class _WinPsWorker:
+    """Persistenter PowerShell-Hintergrundprozess unter Windows für <25ms Hardware-Befehle (WMI/WinRT)."""
+
+    _LOOP = (
+        "$ProgressPreference='SilentlyContinue'; "
+        "[Console]::InputEncoding=[System.Text.UTF8Encoding]::new($false); "
+        "[Console]::OutputEncoding=[System.Text.UTF8Encoding]::new($false); "
+        "while(($line=[Console]::In.ReadLine()) -ne $null){ "
+        "$p=$line.Split(' ',2); $id=$p[0]; $b64=$p[1]; "
+        "$code=[System.Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($b64)); "
+        "$ec=0; $out=''; "
+        "try { $res = Invoke-Expression $code 2>&1; $out = ($res | Out-String).Trim() } "
+        "catch { $ec=1; $out=$_.Exception.Message }; "
+        "$ob=[Convert]::ToBase64String([System.Text.Encoding]::UTF8.GetBytes($out)); "
+        '[Console]::Out.WriteLine("$id $ec $ob") '
+        "}"
+    )
+
+    def __init__(self) -> None:
+        self._proc: asyncio.subprocess.Process | None = None
+        self._lock = asyncio.Lock()
+
+    async def _ensure(self) -> asyncio.subprocess.Process | None:
+        if self._proc is not None and self._proc.returncode is None:
+            return self._proc
+        try:
+            self._proc = await asyncio.create_subprocess_exec(
+                "powershell.exe",
+                "-NoLogo",
+                "-NoProfile",
+                "-NonInteractive",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-Command",
+                self._LOOP,
+                stdin=asyncio.subprocess.PIPE,
+                stdout=asyncio.subprocess.PIPE,
+                stderr=asyncio.subprocess.DEVNULL,
+                **spawn_kwargs(new_group=False),
+            )
+            return self._proc
+        except OSError:
+            self._proc = None
+            return None
+
+    async def run(self, script: str, timeout: float = 20.0) -> tuple[int, str] | None:
+        async with self._lock:
+            proc = await self._ensure()
+            if proc is None or proc.stdin is None or proc.stdout is None:
+                return None
+            req_id = uuid.uuid4().hex[:12]
+            payload = base64.b64encode(script.encode("utf-8")).decode("ascii")
+            try:
+                proc.stdin.write(f"{req_id} {payload}\n".encode("ascii"))
+                await proc.stdin.drain()
+                raw = await asyncio.wait_for(proc.stdout.readline(), timeout=timeout)
+                if not raw:
+                    self._reset()
+                    return None
+                parts = raw.decode("utf-8", errors="replace").strip().split(" ", 2)
+                if len(parts) < 2 or parts[0] != req_id:
+                    self._reset()
+                    return None
+                code = int(parts[1])
+                out = (
+                    base64.b64decode(parts[2]).decode("utf-8", errors="replace").strip()
+                    if len(parts) == 3
+                    else ""
+                )
+                return code, out
+            except (TimeoutError, OSError, ValueError):
+                self._reset()
+                return None
+
+    def _reset(self) -> None:
+        if self._proc is not None and self._proc.returncode is None:
+            with contextlib.suppress(OSError):
+                self._proc.kill()
+        self._proc = None
+
+
+_WIN_PS_WORKER = _WinPsWorker()
+
+
 async def _ps(script: str, timeout: float = 20.0) -> tuple[int, str]:
+    # Nutzt unter Windows den persistenten Worker (kein 400-800ms PowerShell-Kaltstart pro Aufruf),
+    # fällt bei Bedarf automatisch auf Einzel-Subprozess zurück.
+    if IS_WINDOWS and "exit 0" not in script and "exit " not in script:
+        res = await _WIN_PS_WORKER.run(script, timeout=timeout)
+        if res is not None:
+            return res
     return await _run(
         "powershell.exe",
         "-NoProfile",
@@ -560,9 +653,9 @@ $ErrorActionPreference = 'SilentlyContinue'
 $b = Get-CimInstance -Namespace root/WMI -ClassName WmiMonitorBrightness | Select-Object -First 1
 if ($b) {
   [PSCustomObject]@{ percent = [int]$b.CurrentBrightness; backend = 'wmi' } | ConvertTo-Json -Compress
-  exit 0
-}
-Add-Type @"
+} else {
+  if (-not ('MonBri' -as [type])) {
+    Add-Type @"
 using System;
 using System.Runtime.InteropServices;
 public static class MonBri {
@@ -588,11 +681,13 @@ public static class MonBri {
   }
 }
 "@
-$v = [MonBri]::Get()
-if ($v -ge 0) {
-  [PSCustomObject]@{ percent = $v; backend = 'ddc' } | ConvertTo-Json -Compress
-} else {
-  [PSCustomObject]@{ error = 'Keine Helligkeitssteuerung verfügbar (Monitor unterstützt weder WMI noch DDC/CI).' } | ConvertTo-Json -Compress
+  }
+  $v = [MonBri]::Get()
+  if ($v -ge 0) {
+    [PSCustomObject]@{ percent = $v; backend = 'ddc' } | ConvertTo-Json -Compress
+  } else {
+    [PSCustomObject]@{ error = 'Keine Helligkeitssteuerung verfügbar (Monitor unterstützt weder WMI noch DDC/CI).' } | ConvertTo-Json -Compress
+  }
 }
 """
     code, out = await _ps(script)
@@ -612,9 +707,9 @@ $m = Get-CimInstance -Namespace root/WMI -ClassName WmiMonitorBrightnessMethods 
 if ($m) {{
   Invoke-CimMethod -InputObject $m -MethodName WmiSetBrightness -Arguments @{{ Brightness = [byte]{target}; Timeout = [uint32]1 }} | Out-Null
   Write-Output 'wmi'
-  exit 0
-}}
-Add-Type @"
+}} else {{
+  if (-not ('MonBriSet' -as [type])) {{
+    Add-Type @"
 using System;
 using System.Runtime.InteropServices;
 public static class MonBriSet {{
@@ -640,7 +735,9 @@ public static class MonBriSet {{
   }}
 }}
 "@
-if ([MonBriSet]::Set({target})) {{ Write-Output 'ddc' }} else {{ Write-Output 'fail' }}
+  }}
+  if ([MonBriSet]::Set({target})) {{ Write-Output 'ddc' }} else {{ Write-Output 'fail' }}
+}}
 """
     code, out = await _ps(script)
     if code != 0 or out.strip() == "fail":

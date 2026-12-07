@@ -388,7 +388,7 @@ async def _volume_state() -> dict[str, Any]:
 
 
 def _volume_tier(a: dict[str, Any]) -> Tier:
-    return Tier.T0 if a.get("level") is None and a.get("mute") is None else Tier.T1
+    return Tier.T0 if a.get("level") is None and a.get("mute") is None and a.get("delta") is None else Tier.T1
 
 
 @aura_tool(
@@ -396,25 +396,35 @@ def _volume_tier(a: dict[str, Any]) -> Tier:
     label=lambda a: (
         "Lautstärke"
         + (f" {a['level']} %" if a.get("level") is not None else "")
+        + (f" {int(a['delta']):+d} %" if a.get("delta") is not None else "")
         + (" stumm" if a.get("mute") is True else " Ton an" if a.get("mute") is False else "")
     ),
 )
-async def volume(level: int | None = None, mute: bool | None = None) -> dict[str, Any]:
+async def volume(
+    level: int | None = None, mute: bool | None = None, delta: int | None = None
+) -> dict[str, Any]:
     """Liest oder setzt die Systemlautstärke. Ohne Argumente: aktuelle Lautstärke.
 
     Args:
       level: Lautstärke in Prozent (0–150).
       mute: true = stumm, false = Ton an.
+      delta: Relative Änderung in Prozentpunkten, z. B. +10 für lauter oder -10 für leiser.
     """
     if IS_WINDOWS:
         from ..platform import win_audio
 
-        if level is None and mute is None:
+        if level is None and mute is None and delta is None:
             return await asyncio.to_thread(win_audio.get)
-        state = await asyncio.to_thread(win_audio.set_volume, level, mute)
+        target_level = level
+        if target_level is None and delta is not None:
+            cur = await asyncio.to_thread(win_audio.get)
+            if cur.get("error"):
+                return cur
+            target_level = max(0, min(100, int(cur.get("percent") or 0) + int(delta)))
+        state = await asyncio.to_thread(win_audio.set_volume, target_level, mute)
         if state.get("error"):
             return state
-        ok = (level is None or state["percent"] == max(0, min(int(level), 100))) and (
+        ok = (target_level is None or state["percent"] == max(0, min(int(target_level), 100))) and (
             mute is None or state["muted"] == bool(mute)
         )
         return {
@@ -425,12 +435,18 @@ async def volume(level: int | None = None, mute: bool | None = None) -> dict[str
     if IS_MACOS:
         from ..platform import macos
 
-        if level is None and mute is None:
+        if level is None and mute is None and delta is None:
             return await asyncio.to_thread(macos.get_volume)
-        state = await asyncio.to_thread(macos.set_volume, level, mute)
+        target_level = level
+        if target_level is None and delta is not None:
+            cur = await asyncio.to_thread(macos.get_volume)
+            if cur.get("error"):
+                return cur
+            target_level = max(0, min(100, int(cur.get("percent") or 0) + int(delta)))
+        state = await asyncio.to_thread(macos.set_volume, target_level, mute)
         if state.get("error"):
             return state
-        ok = (level is None or state["percent"] == max(0, min(int(level), 100))) and (
+        ok = (target_level is None or state["percent"] == max(0, min(int(target_level), 100))) and (
             mute is None or state["muted"] == bool(mute)
         )
         return {
@@ -440,8 +456,14 @@ async def volume(level: int | None = None, mute: bool | None = None) -> dict[str
         }
     if not shutil.which("pactl"):
         return {"error": "pactl fehlt (Paket pulseaudio-utils)."}
-    if level is not None:
-        lv = max(0, min(int(level), 150))
+    target_level = level
+    if target_level is None and delta is not None:
+        cur = await _volume_state()
+        if cur.get("percent") is None:
+            return {"error": "Aktuelle Lautstärke konnte nicht gelesen werden."}
+        target_level = max(0, min(150, int(cur["percent"]) + int(delta)))
+    if target_level is not None:
+        lv = max(0, min(int(target_level), 150))
         code, out = await _run("pactl", "set-sink-volume", "@DEFAULT_SINK@", f"{lv}%")
         if code:
             return {"error": out.strip()}
@@ -450,9 +472,9 @@ async def volume(level: int | None = None, mute: bool | None = None) -> dict[str
         if code:
             return {"error": out.strip()}
     state = await _volume_state()
-    if level is None and mute is None:
+    if target_level is None and mute is None:
         return state
-    ok = (level is None or state["percent"] == max(0, min(int(level), 150))) and (
+    ok = (target_level is None or state["percent"] == max(0, min(int(target_level), 150))) and (
         mute is None or state["muted"] == bool(mute)
     )
     return {

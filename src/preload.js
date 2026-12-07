@@ -21,6 +21,7 @@ contextBridge.exposeInMainWorld('api', {
   setupDone: () => ipcRenderer.send('setup:done'),
   readClipboardKey: () => ipcRenderer.invoke('setup:readClipboardKey'),
   hardwareInfo: () => ipcRenderer.invoke('hardware:info'),
+  listModels: (opts) => ipcRenderer.invoke('models:list', opts),
   checkUpdate: () => ipcRenderer.invoke('update:check'),
   openFeedback: () => ipcRenderer.send('feedback:open'),
   getUsage: () => ipcRenderer.invoke('usage:get'),

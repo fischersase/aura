@@ -945,10 +945,27 @@ function saveSettingsPatch(patch) {
     rest.autoApprove = rest.permissionPreset === 'turbo';
   }
   store.save(rest);
-  if (rest.permissionPreset !== undefined) {
-    const presetPayload = { permissionPreset: rest.permissionPreset };
-    if (panel && !panel.isDestroyed()) panel.webContents.send('settings:changed', presetPayload);
-    if (typeof zentrale.notifySettings === 'function') zentrale.notifySettings(presetPayload);
+  if (
+    rest.permissionPreset !== undefined ||
+    rest.provider !== undefined ||
+    rest.chatModel !== undefined ||
+    rest.reasoningModel !== undefined ||
+    rest.ollamaModel !== undefined ||
+    rest.orchestratorMode !== undefined ||
+    rest.autoLatestModels !== undefined
+  ) {
+    const cur = store.load();
+    const syncPayload = {
+      permissionPreset: cur.permissionPreset,
+      provider: cur.provider,
+      chatModel: cur.chatModel,
+      reasoningModel: cur.reasoningModel,
+      ollamaModel: cur.ollamaModel,
+      orchestratorMode: cur.orchestratorMode,
+      autoLatestModels: cur.autoLatestModels !== false
+    };
+    if (panel && !panel.isDestroyed()) panel.webContents.send('settings:changed', syncPayload);
+    if (typeof zentrale.notifySettings === 'function') zentrale.notifySettings(syncPayload);
   }
   if (rest.telemetryMetricsOptIn || rest.telemetryTracesOptIn || rest.adminApiUrl) {
     telemetryClient.sendHeartbeat().catch(() => {});
@@ -979,6 +996,116 @@ async function testGeminiKey(key) {
 ipcMain.handle('settings:get', () => store.publicSettings());
 ipcMain.handle('settings:save', (_e, patch) => saveSettingsPatch(patch));
 ipcMain.handle('settings:testKey', (_e, key) => testGeminiKey(key));
+
+// ---------- Live-Modell-Erkennung (Gemini API + lokales Ollama) ----------
+const MODELS_CACHE_TTL_MS = 15 * 60 * 1000;
+let modelsCache = { keyTag: '', fetchedAt: 0, gemini: [], latest: null, error: '' };
+
+async function fetchLiveModels({ force = false } = {}) {
+  const s = store.load();
+  const apiKey = store.getApiKey();
+  const keyTag = apiKey ? `${apiKey.slice(0, 6)}:${apiKey.length}` : '';
+  const now = Date.now();
+  const cacheFresh = !force && modelsCache.keyTag === keyTag && now - modelsCache.fetchedAt < MODELS_CACHE_TTL_MS;
+
+  let geminiList = cacheFresh ? modelsCache.gemini : [];
+  let latest = cacheFresh ? modelsCache.latest : null;
+  let geminiError = cacheFresh ? modelsCache.error : '';
+
+  const geminiPromise = (async () => {
+    if (!apiKey || cacheFresh) return;
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 6000);
+    try {
+      const live = await gemini.listModels(apiKey, { signal: ctrl.signal });
+      geminiList = live;
+      latest = gemini.pickLatestModels(live);
+      geminiError = '';
+      modelsCache = { keyTag, fetchedAt: Date.now(), gemini: live, latest, error: '' };
+
+      // Auto-Freshness: Wenn Auto-Latest aktiv ist (Standard) oder ein konfiguriertes Modell
+      // von Google abgeschaltet wurde, automatisch auf die neuesten Live-Modelle aktualisieren.
+      if (live.length > 0) {
+        const liveChatIds = new Set(live.filter((m) => m.canChat).map((m) => m.id));
+        const liveBidiIds = new Set(live.filter((m) => m.canLive).map((m) => m.id));
+        const autoLatest = s.autoLatestModels !== false;
+        const patch = {};
+        if (latest.fast && ((autoLatest && s.orchestratorMode !== 'single') || !liveChatIds.has(s.chatModel))) {
+          if (latest.fast !== s.chatModel) patch.chatModel = latest.fast;
+        }
+        if (
+          latest.reasoning &&
+          ((autoLatest && s.orchestratorMode !== 'single') || !liveChatIds.has(s.reasoningModel))
+        ) {
+          if (latest.reasoning !== s.reasoningModel) patch.reasoningModel = latest.reasoning;
+        }
+        if (latest.lite && !liveChatIds.has(s.dictationModel)) {
+          patch.dictationModel = latest.lite;
+        }
+        if (latest.live && !liveBidiIds.has(s.liveModel)) {
+          patch.liveModel = latest.live;
+        }
+        if (Object.keys(patch).length > 0) {
+          store.save(patch);
+          const cur = store.load();
+          const syncPayload = {
+            provider: cur.provider,
+            chatModel: cur.chatModel,
+            reasoningModel: cur.reasoningModel,
+            ollamaModel: cur.ollamaModel,
+            orchestratorMode: cur.orchestratorMode,
+            autoLatestModels: cur.autoLatestModels !== false
+          };
+          if (panel && !panel.isDestroyed()) panel.webContents.send('settings:changed', syncPayload);
+        }
+      }
+    } catch (err) {
+      geminiError = String((err && err.message) || err);
+      if (modelsCache.keyTag === keyTag && modelsCache.gemini.length) {
+        geminiList = modelsCache.gemini;
+        latest = modelsCache.latest;
+      }
+    } finally {
+      clearTimeout(timer);
+    }
+  })();
+
+  let ollamaModels = [];
+  const ollamaPromise = (async () => {
+    try {
+      const list = await Promise.race([
+        ollama.listModels(s.ollamaUrl),
+        new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 1500))
+      ]);
+      if (Array.isArray(list)) ollamaModels = list;
+    } catch {
+      ollamaModels = [];
+    }
+  })();
+
+  await Promise.all([geminiPromise, ollamaPromise]);
+  const cur = store.load();
+  const chatGemini = geminiList.filter((m) => m.canChat);
+  return {
+    gemini: chatGemini,
+    fallbackGemini: hardware.GEMINI_MODELS,
+    ollama: ollamaModels,
+    latest,
+    hasApiKey: !!apiKey,
+    geminiError,
+    fetchedAt: modelsCache.fetchedAt || null,
+    active: {
+      provider: cur.provider,
+      chatModel: cur.chatModel,
+      reasoningModel: cur.reasoningModel,
+      ollamaModel: cur.ollamaModel,
+      orchestratorMode: cur.orchestratorMode || 'auto',
+      autoLatestModels: cur.autoLatestModels !== false
+    }
+  };
+}
+
+ipcMain.handle('models:list', (_e, opts) => fetchLiveModels(opts || {}));
 
 ipcMain.on('settings:open', () => openSettings());
 ipcMain.on('open:external', (_e, url) => {
@@ -1016,8 +1143,14 @@ ipcMain.on('chat:send', async (e, { id, chatId, history, includeScreen, incognit
       const done = await runAgentV2(e.sender, id, chatId || id, ctrl, contents, onText, !!incognito, collectedSpans);
       if (done && done.text && !replyText) replyText = done.text;
       if (done && done.usage) totalTokens = Number(done.usage.prompt || 0) + Number(done.usage.output || 0);
+      e.sender.send('chat:done', {
+        id,
+        routeTier: (done && done.routeTier) || '',
+        ms: (done && done.ms) || Date.now() - started
+      });
     } else if (s.agentEnabled) {
       await runAgent(e.sender, id, ctrl, contents, onText);
+      e.sender.send('chat:done', { id });
     } else if (store.isLocal()) {
       await ollama.streamChat({
         url: s.ollamaUrl,
@@ -1027,6 +1160,7 @@ ipcMain.on('chat:send', async (e, { id, chatId, history, includeScreen, incognit
         signal: ctrl.signal,
         onText
       });
+      e.sender.send('chat:done', { id });
     } else {
       const res = await gemini.streamChat({
         apiKey: store.getApiKey(),
@@ -1041,8 +1175,8 @@ ipcMain.on('chat:send', async (e, { id, chatId, history, includeScreen, incognit
       }
       usage.addTokens(s.chatModel, res.usage);
       broadcastUsage();
+      e.sender.send('chat:done', { id });
     }
-    e.sender.send('chat:done', { id });
     const latencyMs = Date.now() - started;
     telemetryClient.recordEvent({
       eventType: 'chat_turn',
@@ -1219,7 +1353,15 @@ const agentV2 = new AgentBridge({
     const gemini = s.provider === 'gemini';
     return {
       provider: gemini ? 'gemini' : 'ollama',
-      ...(gemini ? { geminiModel: s.chatModel, geminiApiKey: store.getApiKey() } : {}),
+      ...(gemini
+        ? {
+            geminiModel: s.chatModel,
+            reasoningModel: s.reasoningModel || 'gemini-2.5-pro',
+            geminiApiKey: store.getApiKey()
+          }
+        : {}),
+      orchestratorMode: s.orchestratorMode === 'single' ? 'single' : 'auto',
+      localNanoRouter: s.localNanoRouter !== false,
       model: s.ollamaModel,
       ollamaUrl: s.ollamaUrl,
       numCtx: s.ollamaContext, // dieselbe Kontextlänge wie Chat und Rambler, sonst lädt Ollama das Modell neu
@@ -2540,6 +2682,16 @@ app.whenReady().then(() => {
   if (!store.load().setupDone || !store.ready()) openSetup();
   else if (!handleArgs(process.argv) && failed.length) openSettings();
   preloadStt().catch(() => {});
+  // Agent v2 Sidecar nach dem App-Start leise vorwärmen, damit der erste Befehl 0 ms Kaltstart hat.
+  setTimeout(() => {
+    const sWarm = store.load();
+    if (sWarm.setupDone && sWarm.agentEnabled && agentVersion() === 'v2' && agentV2.available()) {
+      agentV2.ensure().catch(() => {});
+    }
+    if (sWarm.setupDone && store.getApiKey()) {
+      fetchLiveModels({ force: false }).catch(() => {});
+    }
+  }, 1500);
   scheduler.start();
   // Opt-In Telemetrie-Heartbeat an die Aura Admin Console (Stufe 1/2, sonst no-op).
   setTimeout(() => {

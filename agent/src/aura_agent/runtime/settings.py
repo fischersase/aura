@@ -48,7 +48,12 @@ class AgentSettings:
     # Anbieter: "ollama" (lokal, Standard) oder "gemini" (Cloud, nur wenn der Nutzer es in den Einstellungen wählt).
     provider: str = "ollama"
     gemini_model: str = "gemini-3.8-flash"
+    reasoning_gemini_model: str = "gemini-2.5-pro"
     gemini_api_key: str = field(default="", repr=False)
+    # Echtzeit-Orchestrator: "auto" (Reflex + Nano + Fast/Reasoning) oder "single" (immer ein festes Modell).
+    orchestrator_mode: str = "auto"
+    local_nano_router: bool = True
+    nano_model: str = "functiongemma"
     # Memory paused in the Zentrale (AURA-108): nothing is read from or written to memory.
     memory_paused: bool = False
     # Curated connector catalog from the app (src/catalog/connectors.json) and IDs the user never wants suggested (AURA-96).
@@ -90,8 +95,16 @@ class AgentSettings:
             s.provider = p["provider"]
         if p.get("geminiModel"):
             s.gemini_model = str(p["geminiModel"])
+        if p.get("reasoningModel"):
+            s.reasoning_gemini_model = str(p["reasoningModel"])
         if p.get("geminiApiKey"):
             s.gemini_api_key = str(p["geminiApiKey"])
+        if p.get("orchestratorMode") in ("auto", "single"):
+            s.orchestrator_mode = str(p["orchestratorMode"])
+        if "localNanoRouter" in p:
+            s.local_nano_router = bool(p["localNanoRouter"])
+        if p.get("nanoModel"):
+            s.nano_model = str(p["nanoModel"])
         s.memory_paused = bool(p.get("memoryPaused", False))
         s.auto_approve = bool(p.get("autoApprove", False) or os.environ.get("AURA_AUTO_APPROVE") == "1")
         raw_preset = str(p.get("permissionPreset") or "").strip().lower()
