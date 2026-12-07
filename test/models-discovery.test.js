@@ -75,11 +75,16 @@ test('gemini.listModels fetches live chat/live models, filters non-chat models, 
   }
 });
 
-test('panel chat window includes direct model selector pill and popup menu', () => {
+test('panel chat window includes direct model selector pill, 2-row compact composer, and popup menu', () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'src', 'renderer', 'panel.html'), 'utf8');
+  const css = fs.readFileSync(path.join(__dirname, '..', 'src', 'renderer', 'panel.css'), 'utf8');
   const js = fs.readFileSync(path.join(__dirname, '..', 'src', 'renderer', 'panel.js'), 'utf8');
   assert.ok(html.includes('id="modelBtn"'));
   assert.ok(html.includes('id="modelMenu"'));
   assert.ok(html.includes('id="modelRefresh"'));
   assert.ok(js.includes('window.api.listModels'));
+  // Compact composer must stay 2-row column so textarea is never squeezed to 0px beside toolbar chips.
+  const compactBlock = css.slice(css.indexOf('.card.compact #composer'), css.indexOf('.card.compact #composer') + 260);
+  assert.ok(compactBlock.includes('flex-direction: column'), 'compact composer must be column layout');
+  assert.ok(css.includes('.card.model-open'), 'compact card must expand when model menu opens');
 });

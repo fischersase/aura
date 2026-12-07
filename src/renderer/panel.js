@@ -1339,12 +1339,13 @@ function syncModelChip(patch) {
 
 function closeModelMenu() {
   if (modelMenu) modelMenu.classList.add('hidden');
+  card.classList.remove('model-open');
 }
 
 function renderModelOption({ title, subtitle, selected, onClick }) {
   const btn = document.createElement('button');
   btn.type = 'button';
-  btn.className = 'perm-opt' + (selected ? ' active' : '');
+  btn.className = 'perm-opt' + (selected ? ' on' : '');
   const main = document.createElement('span');
   main.className = 'perm-opt-main';
   const b = document.createElement('b');
@@ -1484,8 +1485,10 @@ if (modelBtn && modelMenu) {
     e.stopPropagation();
     const pm = $('permMenu');
     if (pm) pm.classList.add('hidden');
+    card.classList.remove('perm-open');
     const willOpen = modelMenu.classList.contains('hidden');
     modelMenu.classList.toggle('hidden', !willOpen);
+    card.classList.toggle('model-open', willOpen);
     if (willOpen) loadModelMenu(false);
   };
   if (modelRefresh) {
