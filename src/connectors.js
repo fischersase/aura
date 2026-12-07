@@ -62,10 +62,23 @@ const byId = (id) => CATALOG.find((c) => c.id === id) || null;
 
 const norm = (/** @type {string} */ u) => String(u || '').replace(/\/+$/, '');
 
+const ATLASSIAN_V1 = 'https://mcp.atlassian.com/v1/mcp';
+const ATLASSIAN_V2 = 'https://mcp.atlassian.com/v2/mcp';
+
+/** Migriert veraltete Endpunkte (z. B. Atlassian MCP v1 → v2) automatisch. */
+function migrateServerConfig(/** @type {any} */ cfg) {
+  if (!cfg || typeof cfg !== 'object') return cfg;
+  if (cfg.url && norm(cfg.url) === ATLASSIAN_V1) {
+    return { ...cfg, url: ATLASSIAN_V2 };
+  }
+  return cfg;
+}
+
 /** Catalog entry for a server the user added by hand with the same URL (e.g. mcp.atlassian.com). */
 function forUrl(/** @type {string} */ url) {
   if (!url) return null;
-  return CATALOG.find((c) => c.config && c.config.url && norm(c.config.url) === norm(url)) || null;
+  const n = norm(url) === ATLASSIAN_V1 ? ATLASSIAN_V2 : norm(url);
+  return CATALOG.find((c) => c.config && c.config.url && norm(c.config.url) === n) || null;
 }
 
 /** Tool prefix of a server, exactly as the agent builds it (extensions/mcp.py ServerConfig.prefix). */
@@ -133,7 +146,7 @@ function configFor(entry, values, secretName, store) {
   const cfg = c.url
     ? { url: c.url, ...(c.auth ? { auth: c.auth } : {}), ...(c.headers ? { headers: mapValues(c.headers) } : {}) }
     : c.builtin
-      ? { builtin: c.builtin, ...(c.env ? { env: mapValues(c.env) } : {}) }
+      ? { builtin: c.builtin, ...(c.auth ? { auth: c.auth } : {}), ...(c.env ? { env: mapValues(c.env) } : {}) }
       : { command: c.command, args: (c.args || []).map(fill), ...(c.env ? { env: mapValues(c.env) } : {}) };
   cfg.catalogId = entry.id;
   cfg.description = entry.description;
@@ -179,4 +192,14 @@ function resolveBuiltin(cfg, python, agentSrc) {
   };
 }
 
-module.exports = { list, byId, forUrl, prefix, collisions, configFor, registrySummary, resolveBuiltin };
+module.exports = {
+  list,
+  byId,
+  forUrl,
+  migrateServerConfig,
+  prefix,
+  collisions,
+  configFor,
+  registrySummary,
+  resolveBuiltin
+};

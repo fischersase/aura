@@ -164,41 +164,71 @@ button svg.spark { stroke: none; }
 
 #composer {
   margin: 4px 10px 10px;
-  padding: 8px 10px 10px 12px;
-  border-radius: 24px;
+  padding: 10px 12px 10px 14px;
+  border-radius: 22px;
   background: var(--composer-bg);
   box-shadow: 0 0 0 1px var(--composer-border) inset;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  align-items: stretch;
+  gap: 8px;
 }
-.card.compact #composer { margin: 0; background: transparent; box-shadow: none; padding: 8px 10px 8px 12px; flex-direction: row; align-items: center; }
+/* Antigravity-2-Zeilen-Layout auch im Compact-Modus: Textfeld oben 100 % breit, Leiste darunter */
+.card.compact #composer {
+  margin: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: 12px 14px 10px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
 #input {
-  width: 100%; resize: none; border: 0; outline: 0; background: transparent; color: var(--text);
-  font: inherit; font-size: 15px; line-height: 22px; padding: 6px 6px; max-height: 140px; overflow-y: hidden;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  resize: none;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 14.5px;
+  line-height: 22px;
+  padding: 2px 2px 4px;
+  max-height: 150px;
+  overflow-y: hidden;
 }
-.card.compact #input { padding: 10px 6px; }
-.card.compact.typing #composer { flex-direction: column; align-items: stretch; }
-.card.compact.typing #input { padding: 8px 6px; }
+.card.compact #input { min-height: 44px; padding: 2px 2px 4px; }
 #input::placeholder { color: var(--muted); }
-.tools { display: flex; align-items: center; gap: 6px; }
-.chip { display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; color: var(--muted); font-size: 13px; background: var(--bg-2); }
-.chip:hover { background: var(--bg-3); color: var(--text); }
-.chip svg { width: 16px; height: 16px; }
+.tools { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 12.5px;
+  background: transparent;
+  flex-shrink: 0;
+}
+.chip:hover { background: var(--bg-2); color: var(--text); }
+.chip svg { width: 16px; height: 16px; flex-shrink: 0; }
 .chip.on { background: var(--chip-on-bg); color: var(--blue-soft); }
-.card.compact .chip span { display: none; }
-.card.compact .chip { padding: 8px; border-radius: 50%; }
-.live-btn, .send-btn { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; }
-.live-btn { background: var(--bg-2); }
-.live-btn:hover { background: var(--bg-3); }
+.chip.icon-chip { padding: 6px; border-radius: 50%; }
+.chip.icon-chip span { display: none; }
+.live-btn, .send-btn { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; }
+.live-btn { background: transparent; color: var(--muted); }
+.live-btn:hover { background: var(--bg-2); color: var(--text); }
 .send-btn { background: var(--blue); color: #fff; transition: transform .2s var(--spring), opacity .2s; }
-.send-btn:disabled { opacity: 0; transform: scale(.4); width: 0; margin-left: -6px; pointer-events: none; }
+.send-btn:disabled { opacity: 0.35; cursor: default; }
 .send-btn.stop { background: var(--bg-3); color: var(--text); }
 
 /* Spracheingabe: Mikrofon-Knopf mit Pegel-Ring, Aufnahmezeit statt Kosten */
-.mic-btn { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--bg-2); --lvl: 0;
-  transition: background .2s, box-shadow .08s linear; }
-.mic-btn:hover { background: var(--bg-3); }
+.mic-btn { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; background: transparent; color: var(--muted); --lvl: 0;
+  transition: background .2s, color .2s, box-shadow .08s linear; }
+.mic-btn:hover { background: var(--bg-2); color: var(--text); }
 .mic-btn.rec { background: #d93025; color: #fff; box-shadow: 0 0 0 calc(3px + var(--lvl) * 9px) rgba(217,48,37,.28); }
 .mic-btn.wait { pointer-events: none; }
 .mic-btn.wait svg { animation: mic-spin 1s linear infinite; }
@@ -394,11 +424,23 @@ body.corner-top.corner-left #resizeGrip { transform: scale(-1, -1); cursor: nwse
   background: rgba(168, 199, 250, 0.08);
 }
 
-.model-chip { max-width: 150px; }
+.card.model-open { min-height: 390px; }
+.model-chip {
+  max-width: 190px;
+  min-width: 0;
+  flex-shrink: 1;
+  padding: 5px 9px;
+  border-radius: 999px;
+  color: var(--text);
+  background: var(--bg-2);
+}
 .model-chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.model-chip .chev { width: 14px; height: 14px; opacity: 0.7; margin-left: -2px; }
 .model-menu {
-  width: 310px;
-  max-height: 360px;
+  left: 12px;
+  right: 12px;
+  bottom: 54px;
+  max-height: 325px;
   display: flex;
   flex-direction: column;
 }

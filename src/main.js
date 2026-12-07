@@ -1647,7 +1647,8 @@ function mcpServersForAgent() {
   const servers = cfg.mcpServers || cfg.servers || {};
   return Object.entries(servers)
     .filter(([, c]) => c && !c.disabled)
-    .map(([name, c]) => {
+    .map(([name, rawCfg]) => {
+      const c = connectors.migrateServerConfig(rawCfg);
       try {
         // A server added by hand with a catalog URL gets the catalog's tiers too (AURA-96).
         const catalogId = c.catalogId || (connectors.forUrl(c.url) || {}).id;
@@ -2008,10 +2009,37 @@ Object.assign(zentrale.API, {
   audit: () => zentraleV2.audit(),
   doctor: () => zentraleV2.doctor({ settings: () => agentV2.settings(), bridge: agentV2 }),
   installExtension: () => zentraleV2.installExtension(),
-  // OAuth sign-in for a remote MCP server (AURA-95); the user signs in in their browser.
+  // OAuth sign-in for a remote MCP server or built-in Google Workspace (AURA-95); the user signs in in their browser.
   connectServer: async (name) => {
-    const c = mcpServerConfig(String(name || ''));
-    if (!c || !c.url) return { error: 'Server nicht gefunden oder kein Remote-Server.' };
+    const raw = mcpServerConfig(String(name || ''));
+    const c = connectors.migrateServerConfig(raw);
+    if (!c) return { error: 'Server nicht gefunden.' };
+    if (c.builtin === 'google_workspace' || c.catalogId === 'google-workspace') {
+      try {
+        const resolved = secrets.resolveServerConfig(c);
+        const env = (resolved && resolved.env) || {};
+        const clientId = String(
+          env.GOOGLE_OAUTH_CLIENT_ID ||
+            process.env.AURA_GOOGLE_OAUTH_CLIENT_ID ||
+            process.env.GOOGLE_OAUTH_CLIENT_ID ||
+            secrets.get('GOOGLE_OAUTH_CLIENT_ID') ||
+            ''
+        ).trim();
+        const clientSecret = String(
+          env.GOOGLE_OAUTH_CLIENT_SECRET ||
+            process.env.AURA_GOOGLE_OAUTH_CLIENT_SECRET ||
+            process.env.GOOGLE_OAUTH_CLIENT_SECRET ||
+            secrets.get('GOOGLE_OAUTH_CLIENT_SECRET') ||
+            ''
+        ).trim();
+        const r = await oauth.connectGoogle(String(name), { clientId, clientSecret });
+        await agentMcp.sync(true).catch(() => {});
+        return { ok: true, scope: r.scope };
+      } catch (err) {
+        return { error: err instanceof Error ? err.message : String(err) };
+      }
+    }
+    if (!c.url) return { error: 'Server nicht gefunden oder kein Remote-Server.' };
     try {
       const clientSecret = c.clientSecretRef ? secrets.resolve(c.clientSecretRef) : undefined;
       const r = await oauth.connect(String(name), c.url, {
@@ -2051,7 +2079,13 @@ Object.assign(zentrale.API, {
     return true;
   },
   disconnectServer: async (name) => {
+    const c = mcpServerConfig(String(name || ''));
     const r = await oauth.disconnect(String(name || ''));
+    if (c && (c.builtin === 'google_workspace' || c.catalogId === 'google-workspace')) {
+      try {
+        secrets.remove('GOOGLE_OAUTH_TOKEN');
+      } catch {}
+    }
     await agentMcp.sync(true).catch(() => {});
     return r;
   },

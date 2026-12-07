@@ -409,7 +409,102 @@ function createOAuthClient(deps) {
   /** @param {string} server */
   const connected = (server) => !!grantOf(server);
 
-  return { connect, authHeader, disconnect, connected, protectedResource, authServerMetadata };
+  const GOOGLE_SCOPES = [
+    'openid',
+    'email',
+    'https://www.googleapis.com/auth/gmail.modify',
+    'https://www.googleapis.com/auth/calendar',
+    'https://www.googleapis.com/auth/drive.readonly'
+  ].join(' ');
+
+  /**
+   * Direkte Google-Konto-Anmeldung im Browser (OAuth 2.0 + PKCE S256 + Loopback) für Google Workspace.
+   * Kein App-Passwort nötig; speichert das Refresh-Token verschlüsselt im Tresor (GOOGLE_OAUTH_TOKEN + OAUTH_<server>).
+   * @param {string} server
+   * @param {{ clientId: string, clientSecret?: string, scope?: string }} opts
+   */
+  async function connectGoogle(server, opts) {
+    const clientId = String((opts && opts.clientId) || '').trim();
+    const clientSecret = String((opts && opts.clientSecret) || '').trim();
+    if (!clientId) {
+      throw new OAuthError(
+        'Für „Mit Google anmelden“ wird eine Google Desktop OAuth Client-ID benötigt (einmalig im Connector-Dialog oder via AURA_GOOGLE_OAUTH_CLIENT_ID eintragen).'
+      );
+    }
+    const scope = String((opts && opts.scope) || GOOGLE_SCOPES).trim();
+    const state = b64url(crypto.randomBytes(24));
+    const verifier = b64url(crypto.randomBytes(32));
+    const challenge = b64url(crypto.createHash('sha256').update(verifier).digest());
+    const {
+      redirectUri,
+      code,
+      close: closeListener
+    } = /** @type {{ redirectUri: string, code: Promise<string>, close: () => void }} */ (await listen(state));
+    try {
+      const auth = new URL('https://accounts.google.com/o/oauth2/v2/auth');
+      auth.searchParams.set('response_type', 'code');
+      auth.searchParams.set('client_id', clientId);
+      auth.searchParams.set('redirect_uri', redirectUri);
+      auth.searchParams.set('code_challenge', challenge);
+      auth.searchParams.set('code_challenge_method', 'S256');
+      auth.searchParams.set('state', state);
+      auth.searchParams.set('scope', scope);
+      auth.searchParams.set('access_type', 'offline');
+      auth.searchParams.set('prompt', 'consent');
+      await deps.openExternal(auth.toString());
+      const authCode = await code;
+      const form = {
+        grant_type: 'authorization_code',
+        code: authCode,
+        redirect_uri: redirectUri,
+        code_verifier: verifier,
+        client_id: clientId,
+        ...(clientSecret ? { client_secret: clientSecret } : {})
+      };
+      const res = await deps.fetch('https://oauth2.googleapis.com/token', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' },
+        body: new URLSearchParams(form).toString()
+      });
+      const tokens = await res.json().catch(() => ({}));
+      if (!res.ok || !tokens.access_token) {
+        throw new OAuthError(
+          `Google-Anmeldung fehlgeschlagen (${tokens.error_description || tokens.error || res.status}).`
+        );
+      }
+      const tokenPayload = {
+        access_token: tokens.access_token,
+        expires_in: Number(tokens.expires_in) || 3600,
+        refresh_token: tokens.refresh_token || '',
+        token_uri: 'https://oauth2.googleapis.com/token',
+        client_id: clientId,
+        ...(clientSecret ? { client_secret: clientSecret } : {}),
+        scope: tokens.scope || scope
+      };
+      deps.vault.set('GOOGLE_OAUTH_TOKEN', JSON.stringify(tokenPayload), 'Google Workspace (OAuth 2.0 Anmeldung)', {
+        kind: 'oauth',
+        provider: 'https://accounts.google.com',
+        scopes: String(tokenPayload.scope).split(' ')
+      });
+      /** @type {Grant} */
+      const grant = {
+        refreshToken: tokens.refresh_token || tokens.access_token,
+        clientId,
+        ...(clientSecret ? { clientSecret } : {}),
+        tokenEndpoint: 'https://oauth2.googleapis.com/token',
+        revocationEndpoint: 'https://oauth2.googleapis.com/revoke',
+        issuer: 'https://accounts.google.com',
+        resource: 'https://www.googleapis.com',
+        scope: tokens.scope || scope
+      };
+      remember(server, grant, tokens);
+      return { ok: true, issuer: grant.issuer, scope: grant.scope || '' };
+    } finally {
+      closeListener();
+    }
+  }
+
+  return { connect, connectGoogle, authHeader, disconnect, connected, protectedResource, authServerMetadata };
 }
 
 module.exports = { createOAuthClient, OAuthError, vaultName, resourceMetadataFrom };

@@ -266,6 +266,9 @@
             "google_workspace"
           ]
         },
+        "auth": {
+          "const": "oauth"
+        },
         "env": {
           "type": "object",
           "additionalProperties": {

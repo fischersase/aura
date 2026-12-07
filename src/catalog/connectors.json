@@ -4,8 +4,8 @@
   "connectors": [
     {
       "id": "atlassian",
-      "title": "Jira und Confluence (Atlassian)",
-      "description": "Jira-Tickets suchen, lesen, anlegen und bearbeiten; Confluence-Seiten lesen und schreiben.",
+      "title": "Jira, Confluence & Atlassian (MCP v2)",
+      "description": "Offizieller Atlassian MCP v2: Jira, Confluence, Bitbucket, Compass, JSM und Loom suchen, lesen, anlegen und bearbeiten.",
       "keywords": [
         "jira",
         "ticket",
@@ -18,30 +18,37 @@
         "board",
         "confluence",
         "wiki",
+        "bitbucket",
+        "compass",
+        "jsm",
+        "loom",
         "atlassian",
         "rovo"
       ],
       "publisher": "Atlassian",
       "verified": "aura",
       "status": "available",
-      "homepage": "https://support.atlassian.com/atlassian-rovo-mcp-server/docs/getting-started-with-the-atlassian-remote-mcp-server/",
+      "homepage": "https://support.atlassian.com/atlassian-ai-gateway/docs/how-to-upgrade-from-atlassian-mcp-v1-to-atlassian-mcp-v2/",
       "review": {
-        "date": "2026-10-13",
-        "source": "Official Atlassian Rovo MCP Server (remote, OAuth 2.1, run by Atlassian)",
-        "tools": "get*/search*/lookup*/fetch/atlassianUserInfo read; create*/edit*/update*/transition*/add* write"
+        "date": "2026-12-07",
+        "source": "Official Atlassian MCP v2 Server (remote, OAuth 2.1, run by Atlassian)",
+        "tools": "discover/executeRead/get*/list*/search*/lookup*/fetch/atlassianUserInfo read; executeWrite/executeDestructive/create*/edit*/update*/transition*/add* write"
       },
       "config": {
-        "url": "https://mcp.atlassian.com/v1/mcp",
+        "url": "https://mcp.atlassian.com/v2/mcp",
         "auth": "oauth"
       },
       "credentials": [],
       "setup": [
-        "Auf „Anmelden“ klicken: der Browser öffnet die Anmeldeseite von Atlassian.",
+        "Auf „Anmelden“ klicken: der Browser öffnet die Anmeldeseite von Atlassian (MCP v2).",
         "Mit dem Atlassian-Konto anmelden und den Zugriff für Aura erlauben.",
         "Zurück in Aura steht der Server auf „Verbunden“. Abmelden geht jederzeit in der Zentrale."
       ],
       "tiers": {
+        "discover": "T0",
+        "executeRead": "T0",
         "get*": "T0",
+        "list*": "T0",
         "search*": "T0",
         "lookup*": "T0",
         "fetch": "T0",
@@ -174,7 +181,7 @@
     {
       "id": "google-workspace",
       "title": "Google Workspace (Gmail, Kalender, Drive)",
-      "description": "Gmail-Mails lesen, suchen und senden, Google-Kalender-Termine abfragen und anlegen sowie Google-Drive-Dokumente durchsuchen und lesen.",
+      "description": "Direkt mit deinem Google-Konto im Browser anmelden (OAuth 2.0, ohne App-Passwort): Gmail lesen/senden, Google Kalender abfragen/anlegen und Google Drive durchsuchen.",
       "keywords": [
         "google",
         "gmail",
@@ -193,66 +200,47 @@
       "homepage": "https://github.com/fischersase/aura/blob/main/agent/src/aura_agent/connectors/google_workspace.py",
       "credentials": [
         {
-          "name": "GOOGLE_EMAIL",
-          "label": "Google-E-Mail-Adresse",
-          "kind": "email",
+          "name": "GOOGLE_OAUTH_CLIENT_ID",
+          "label": "Google OAuth Client-ID (Desktop-App, einmalig falls nicht vorkonfiguriert)",
+          "kind": "text",
           "secret": false,
-          "help": [
-            "Deine Gmail- oder Google-Workspace-Adresse, z. B. name@gmail.com."
-          ]
-        },
-        {
-          "name": "GOOGLE_APP_PASSWORD",
-          "label": "Google App-Passwort",
-          "kind": "app-password",
-          "secret": true,
-          "tokenUrl": "https://myaccount.google.com/apppasswords",
-          "help": [
-            "Im Google-Konto muss die Bestätigung in zwei Schritten eingeschaltet sein.",
-            "Den Link öffnen, als Namen „Aura“ eingeben und „Erstellen“ klicken.",
-            "Das 16-stellige App-Passwort kopieren und hier einfügen (Leerzeichen werden automatisch entfernt)."
-          ]
-        },
-        {
-          "name": "GOOGLE_CALENDAR_ICAL_URL",
-          "label": "Google Kalender Privatadresse im iCal-Format (optional)",
-          "kind": "url",
-          "secret": true,
           "required": false,
-          "tokenUrl": "https://calendar.google.com/calendar/u/0/r/settings",
+          "tokenUrl": "https://console.cloud.google.com/apis/credentials",
           "help": [
-            "Optional für sofortigen Kalender-Lesezugriff ohne Cloud-Projekt: In den Google-Kalender-Einstellungen links deinen Kalender anklicken.",
-            "Nach unten zu „Kalender integrieren“ scrollen und die „Privatadresse im iCal-Format“ (endet auf basic.ics) hier einfügen."
+            "Keine Passwörter nötig: Nach Klick auf „Anmelden“ öffnet sich die offizielle Google-Anmeldeseite im Browser.",
+            "Falls Aura keine eigene Client-ID voreingestellt hat, in der Google Cloud Console einmalig eine „OAuth-Client-ID“ vom Typ „Desktop-App“ anlegen und hier eintragen."
           ]
         },
         {
-          "name": "GOOGLE_OAUTH_TOKEN",
-          "label": "Google OAuth-Token oder token.json (optional, für Drive & Termine anlegen)",
+          "name": "GOOGLE_OAUTH_CLIENT_SECRET",
+          "label": "Google OAuth Client-Secret (optional, falls vom Projekt gefordert)",
           "kind": "api-token",
           "secret": true,
           "required": false,
-          "tokenUrl": "https://developers.google.com/oauthplayground",
+          "tokenUrl": "https://console.cloud.google.com/apis/credentials",
           "help": [
-            "Optional für Google Drive und das Erstellen von Kalender-Terminen: OAuth-Access-Token, Inhalt einer token.json oder Pfad zu deiner autorisierten Token-Datei eintragen."
+            "Optional: Manche Google-Desktop-OAuth-Clients liefern zusätzlich ein Client-Secret. Falls vorhanden, hier eintragen."
           ]
         }
       ],
       "review": {
-        "date": "2026-10-15",
-        "source": "Built into Aura (agent/src/aura_agent/connectors/google_workspace.py), runs in the sandbox",
+        "date": "2026-12-07",
+        "source": "Built into Aura (agent/src/aura_agent/connectors/google_workspace.py), Google OAuth 2.0 PKCE browser sign-in, runs in the sandbox",
         "tools": "workspace_gmail_search/workspace_gmail_read/workspace_calendar_events/workspace_drive_search/workspace_drive_read read (T0); workspace_gmail_send/workspace_calendar_create write (T2)"
       },
       "config": {
         "builtin": "google_workspace",
+        "auth": "oauth",
         "env": {
-          "GOOGLE_EMAIL": "${credential:GOOGLE_EMAIL}",
-          "GOOGLE_APP_PASSWORD": "${credential:GOOGLE_APP_PASSWORD}",
-          "GOOGLE_CALENDAR_ICAL_URL": "${credential:GOOGLE_CALENDAR_ICAL_URL}",
-          "GOOGLE_OAUTH_TOKEN": "${credential:GOOGLE_OAUTH_TOKEN}"
+          "GOOGLE_OAUTH_TOKEN": "${secret:GOOGLE_OAUTH_TOKEN}",
+          "GOOGLE_OAUTH_CLIENT_ID": "${credential:GOOGLE_OAUTH_CLIENT_ID}",
+          "GOOGLE_OAUTH_CLIENT_SECRET": "${credential:GOOGLE_OAUTH_CLIENT_SECRET}"
         }
       },
       "setup": [
-        "Google-E-Mail-Adresse und App-Passwort eintragen (Kalender-iCal-Link oder OAuth-Token optional ergänzen) und auf „Verbinden“ klicken."
+        "Auf „Anmelden“ klicken: der Browser öffnet die offizielle Google-Anmeldeseite (kein App-Passwort nötig).",
+        "Mit deinem Google-Konto anmelden und den Zugriff für Gmail, Kalender und Drive erlauben.",
+        "Aura speichert das OAuth-Refresh-Token verschlüsselt im Tresor und erneuert es automatisch."
       ],
       "tiers": {
         "workspace_gmail_search": "T0",

@@ -6,7 +6,14 @@ const c = require('../src/connectors');
 test('catalog entries come with ready settings', () => {
   const atlassian = c.byId('atlassian');
   assert.strictEqual(atlassian.config.auth, 'oauth');
-  assert.strictEqual(c.forUrl('https://mcp.atlassian.com/v1/mcp/').id, 'atlassian', 'trailing slash ignored');
+  assert.strictEqual(atlassian.config.url, 'https://mcp.atlassian.com/v2/mcp');
+  assert.strictEqual(c.forUrl('https://mcp.atlassian.com/v2/mcp/').id, 'atlassian', 'trailing slash ignored');
+  assert.strictEqual(c.forUrl('https://mcp.atlassian.com/v1/mcp/').id, 'atlassian', 'legacy v1 URL still recognized');
+  assert.strictEqual(
+    c.migrateServerConfig({ url: 'https://mcp.atlassian.com/v1/mcp', auth: 'oauth' }).url,
+    'https://mcp.atlassian.com/v2/mcp',
+    'legacy v1 URL auto-migrates to v2'
+  );
   assert.strictEqual(c.forUrl('https://example.com/mcp'), null);
   assert.strictEqual(c.forUrl(''), null);
 });
@@ -43,20 +50,20 @@ test('missing credentials and unavailable entries are refused', () => {
     noop
   );
   assert.strictEqual(healed.env.MAIL_ADDRESS, 'fischer.sase@gmail.com');
-  // Google Workspace supports required email/app-password and optional iCal/OAuth credentials:
+  // Google Workspace uses browser OAuth 2.0 sign-in (no app password required):
   const storedWs = [];
   const wsCfg = c.configFor(
     c.byId('google-workspace'),
-    { GOOGLE_EMAIL: 'anna@gmailcom', GOOGLE_APP_PASSWORD: 'abcd efgh ijkl mnop' },
+    { GOOGLE_OAUTH_CLIENT_ID: '12345.apps.googleusercontent.com' },
     (k) => `GW_${k}`,
     (name) => storedWs.push(name)
   );
   assert.strictEqual(wsCfg.builtin, 'google_workspace');
-  assert.strictEqual(wsCfg.env.GOOGLE_EMAIL, 'anna@gmail.com');
-  assert.strictEqual(wsCfg.env.GOOGLE_APP_PASSWORD, '${secret:GW_GOOGLE_APP_PASSWORD}');
-  assert.strictEqual(wsCfg.env.GOOGLE_CALENDAR_ICAL_URL, '');
-  assert.strictEqual(wsCfg.env.GOOGLE_OAUTH_TOKEN, '');
-  assert.deepStrictEqual(storedWs, ['GW_GOOGLE_APP_PASSWORD']);
+  assert.strictEqual(wsCfg.auth, 'oauth');
+  assert.strictEqual(wsCfg.env.GOOGLE_OAUTH_TOKEN, '${secret:GOOGLE_OAUTH_TOKEN}');
+  assert.strictEqual(wsCfg.env.GOOGLE_OAUTH_CLIENT_ID, '12345.apps.googleusercontent.com');
+  assert.strictEqual(wsCfg.env.GOOGLE_OAUTH_CLIENT_SECRET, '');
+  assert.deepStrictEqual(storedWs, []);
   const soon = { id: 'soon', title: 'Bald', status: 'coming', credentials: [] };
   assert.throws(() => c.configFor(soon, {}, (k) => k, noop), /noch nicht verfügbar/);
   const oauth = c.configFor(c.byId('atlassian'), {}, (k) => k, noop);
