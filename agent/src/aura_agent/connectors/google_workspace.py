@@ -237,18 +237,18 @@ class WorkspaceAccount:
             client_id = str(data.get("client_id") or "").strip()
             client_secret = str(data.get("client_secret") or "").strip()
             token_uri = str(data.get("token_uri") or GOOGLE_TOKEN_URL).strip()
-            if not (refresh_token and client_id and client_secret):
+            if not (refresh_token and client_id):
                 raise RuntimeError(
-                    "OAuth-JSON muss entweder access_token oder client_id, client_secret und refresh_token enthalten."
+                    "OAuth-JSON muss entweder access_token oder client_id und refresh_token enthalten."
                 )
-            form = urllib.parse.urlencode(
-                {
-                    "client_id": client_id,
-                    "client_secret": client_secret,
-                    "refresh_token": refresh_token,
-                    "grant_type": "refresh_token",
-                }
-            ).encode("utf-8")
+            form_data = {
+                "client_id": client_id,
+                "refresh_token": refresh_token,
+                "grant_type": "refresh_token",
+            }
+            if client_secret:
+                form_data["client_secret"] = client_secret
+            form = urllib.parse.urlencode(form_data).encode("utf-8")
             req = urllib.request.Request(  # noqa: S310 - validated HTTPS Google token endpoint
                 token_uri,
                 data=form,
