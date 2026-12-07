@@ -437,12 +437,28 @@ window.api.onChatChunk(({ id, text }) => {
   scrollDown();
 });
 
-window.api.onChatDone(({ id }) => {
+window.api.onChatDone(({ id, routeTier, ms }) => {
   if (!streaming || streaming.id !== id) return;
   if (streaming.text) chatHistory.push({ role: 'model', parts: [{ text: streaming.text }] });
   else if (!streaming.el.querySelector('.step')) streaming.el.remove();
   else streaming.el.classList.remove('thinking');
   streaming.el.querySelectorAll('.step .approve').forEach((a) => a.remove());
+  if (routeTier && streaming.el && streaming.el.isConnected) {
+    const labels = {
+      reflex: `⚡ Direkt${typeof ms === 'number' ? ` · ${ms} ms` : ''}`,
+      nano: `⚡ On-Device${typeof ms === 'number' ? ` · ${ms} ms` : ''}`,
+      fast: '⚡ Schnell',
+      reasoning: '🧠 Reasoning'
+    };
+    const label = labels[routeTier];
+    if (label) {
+      const badge = document.createElement('div');
+      badge.className = `route-badge tier-${routeTier}`;
+      badge.textContent = label;
+      const content = streaming.el.querySelector('.content');
+      if (content) content.appendChild(badge);
+    }
+  }
   streaming = null;
   setBusy(false);
   if (!incognito) window.api.saveChat({ id: chatId, history: chatHistory }).catch(() => {});
@@ -590,6 +606,12 @@ const TOOL_NAMES = {
   media_status: 'Medien',
   media_control: 'Medien',
   volume: 'Lautstärke',
+  brightness: 'Helligkeit',
+  dark_mode: 'Dunkelmodus',
+  device_mode: 'Systemmodus',
+  bluetooth: 'Bluetooth',
+  audio_device: 'Audiogerät',
+  wifi: 'WLAN',
   settings: 'Einstellung',
   system_info: 'System',
   list_dir: 'Ordner',
@@ -1271,6 +1293,222 @@ sizeBtn.onclick = async () => {
   syncSize(await window.api.setPanelSize(now.large ? 'default' : 'large'));
 };
 window.api.getPanelSize().then(syncSize);
+
+// ---------- Direkter Modell-Picker im Chat-Fenster (live aus Gemini-API & Ollama) ----------
+const modelBtn = $('modelBtn');
+const modelLabel = $('modelLabel');
+const modelMenu = $('modelMenu');
+const modelMenuBody = $('modelMenuBody');
+const modelRefresh = $('modelRefresh');
+let activeModelState = {
+  provider: 'gemini',
+  chatModel: '',
+  reasoningModel: '',
+  ollamaModel: '',
+  orchestratorMode: 'auto',
+  autoLatestModels: true
+};
+
+function shortModelLabel(st) {
+  if (!st) return 'Auto';
+  if (st.provider === 'ollama') {
+    return st.ollamaModel ? `Lokal · ${st.ollamaModel}` : 'Lokal';
+  }
+  const id = String(st.chatModel || '').replace(/^gemini-/i, '');
+  if (st.orchestratorMode !== 'single') {
+    return id ? `Auto · ${id}` : 'Auto';
+  }
+  return id || 'Gemini';
+}
+
+function syncModelChip(patch) {
+  if (!patch) return;
+  for (const k of ['provider', 'chatModel', 'reasoningModel', 'ollamaModel', 'orchestratorMode', 'autoLatestModels']) {
+    if (patch[k] !== undefined) activeModelState[k] = patch[k];
+  }
+  if (modelLabel) modelLabel.textContent = shortModelLabel(activeModelState);
+  if (modelBtn) {
+    modelBtn.title =
+      activeModelState.provider === 'ollama'
+        ? `Lokal über Ollama: ${activeModelState.ollamaModel} (Klick zum Wechseln)`
+        : activeModelState.orchestratorMode !== 'single'
+          ? `Echtzeit-Orchestrator aktiv (Schnell: ${activeModelState.chatModel} · Reasoning: ${activeModelState.reasoningModel}). Klick zum Wechseln`
+          : `Festes Gemini-Modell: ${activeModelState.chatModel} (Klick zum Wechseln)`;
+  }
+}
+
+function closeModelMenu() {
+  if (modelMenu) modelMenu.classList.add('hidden');
+}
+
+function renderModelOption({ title, subtitle, selected, onClick }) {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'perm-opt' + (selected ? ' active' : '');
+  const main = document.createElement('span');
+  main.className = 'perm-opt-main';
+  const b = document.createElement('b');
+  b.textContent = title;
+  const sm = document.createElement('small');
+  sm.textContent = subtitle;
+  main.append(b, sm);
+  const chk = document.createElement('span');
+  chk.className = 'perm-check';
+  chk.textContent = selected ? '✓' : '';
+  btn.append(main, chk);
+  btn.onclick = async () => {
+    closeModelMenu();
+    await onClick();
+  };
+  return btn;
+}
+
+async function loadModelMenu(force = false) {
+  if (!modelMenuBody) return;
+  modelMenuBody.innerHTML = '<div class="model-meta">Prüfe verfügbare Modelle …</div>';
+  let data;
+  try {
+    data = await window.api.listModels({ force });
+  } catch (err) {
+    modelMenuBody.innerHTML = '';
+    const m = document.createElement('div');
+    m.className = 'model-meta';
+    m.textContent = 'Modelle konnten nicht geladen werden: ' + String((err && err.message) || err);
+    modelMenuBody.appendChild(m);
+    return;
+  }
+  if (data && data.active) syncModelChip(data.active);
+  modelMenuBody.innerHTML = '';
+
+  const act = (data && data.active) || activeModelState;
+  const latest = data && data.latest;
+  const isAutoSelected = act.provider === 'gemini' && act.orchestratorMode !== 'single';
+
+  // 1. Auto-Orchestrator (immer neueste Live-Modelle)
+  const autoSub =
+    latest && latest.fast
+      ? `Reflex <50 ms · Schnell: ${latest.fast}${latest.reasoning && latest.reasoning !== latest.fast ? ` · Reasoning: ${latest.reasoning}` : ''}`
+      : 'Reflex <50 ms + automatisches Fast/Reasoning-Routing';
+  modelMenuBody.appendChild(
+    renderModelOption({
+      title: '⚡ Auto (Immer neueste Modelle)',
+      subtitle: autoSub,
+      selected: isAutoSelected,
+      onClick: async () => {
+        const patch = {
+          provider: 'gemini',
+          orchestratorMode: 'auto',
+          autoLatestModels: true,
+          ...(latest && latest.fast ? { chatModel: latest.fast } : {}),
+          ...(latest && latest.reasoning ? { reasoningModel: latest.reasoning } : {})
+        };
+        const r = await window.api.saveSettings(patch);
+        if (r && r.settings) syncModelChip(r.settings);
+      }
+    })
+  );
+
+  // 2. Alle live verfügbaren Gemini-Modelle
+  const secGem = document.createElement('div');
+  secGem.className = 'model-sec';
+  const liveList = (data && data.gemini && data.gemini.length ? data.gemini : []) || [];
+  const listToShow = liveList.length ? liveList : (data && data.fallbackGemini) || [];
+  secGem.textContent = liveList.length ? `Gemini API · ${liveList.length} live verfügbar` : 'Gemini-Modelle (Fallback)';
+  modelMenuBody.appendChild(secGem);
+
+  if (data && !data.hasApiKey) {
+    const note = document.createElement('div');
+    note.className = 'model-meta';
+    note.textContent = 'Kein Gemini API-Key hinterlegt – in den Einstellungen eintragen für Live-Abruf.';
+    modelMenuBody.appendChild(note);
+  } else if (data && data.geminiError) {
+    const note = document.createElement('div');
+    note.className = 'model-meta';
+    note.textContent = `Live-Check Hinweis: ${data.geminiError}`;
+    modelMenuBody.appendChild(note);
+  }
+
+  for (const m of listToShow) {
+    const id = m.id;
+    const isSel = act.provider === 'gemini' && act.orchestratorMode === 'single' && act.chatModel === id;
+    const subParts = [id];
+    if (m.isPreview) subParts.push('Preview');
+    modelMenuBody.appendChild(
+      renderModelOption({
+        title: m.displayName || m.label || id,
+        subtitle: subParts.join(' · '),
+        selected: isSel,
+        onClick: async () => {
+          const r = await window.api.saveSettings({
+            provider: 'gemini',
+            chatModel: id,
+            orchestratorMode: 'single',
+            autoLatestModels: false
+          });
+          if (r && r.settings) syncModelChip(r.settings);
+        }
+      })
+    );
+  }
+
+  // 3. Lokale Ollama-Modelle (falls installiert/erreichbar)
+  const olList = (data && data.ollama) || [];
+  if (olList.length) {
+    const secOl = document.createElement('div');
+    secOl.className = 'model-sec';
+    secOl.textContent = `Lokal · Ollama (${olList.length})`;
+    modelMenuBody.appendChild(secOl);
+    for (const m of olList) {
+      const isSel = act.provider === 'ollama' && act.ollamaModel === m.name;
+      modelMenuBody.appendChild(
+        renderModelOption({
+          title: m.name,
+          subtitle: 'Lokal auf diesem PC · 0 $',
+          selected: isSel,
+          onClick: async () => {
+            const r = await window.api.saveSettings({
+              provider: 'ollama',
+              ollamaModel: m.name,
+              orchestratorMode: 'auto'
+            });
+            if (r && r.settings) syncModelChip(r.settings);
+          }
+        })
+      );
+    }
+  }
+}
+
+if (modelBtn && modelMenu) {
+  modelBtn.onclick = (e) => {
+    e.stopPropagation();
+    const pm = $('permMenu');
+    if (pm) pm.classList.add('hidden');
+    const willOpen = modelMenu.classList.contains('hidden');
+    modelMenu.classList.toggle('hidden', !willOpen);
+    if (willOpen) loadModelMenu(false);
+  };
+  if (modelRefresh) {
+    modelRefresh.onclick = (e) => {
+      e.stopPropagation();
+      loadModelMenu(true);
+    };
+  }
+  document.addEventListener('click', (e) => {
+    if (!modelMenu.classList.contains('hidden') && !modelMenu.contains(e.target) && e.target !== modelBtn) {
+      closeModelMenu();
+    }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !modelMenu.classList.contains('hidden')) closeModelMenu();
+  });
+  window.api
+    .getSettings()
+    .then(syncModelChip)
+    .catch(() => {});
+  window.api.onSettingsChanged(syncModelChip);
+}
+
 resizeGrip.addEventListener('pointerdown', async (e) => {
   e.preventDefault();
   resizeGrip.setPointerCapture(e.pointerId);

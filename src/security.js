@@ -65,6 +65,7 @@ const IPC_ACCESS = {
   'setup:done': ['setup.html'],
   'setup:readClipboardKey': ['setup.html'],
   'hardware:info': [...PANEL, ...CONFIG],
+  'models:list': [...PANEL, ...CONFIG],
   'update:check': [...PANEL, ...CONFIG],
   'update:getInfo': ['update.html'],
   'update:install': ['update.html'],

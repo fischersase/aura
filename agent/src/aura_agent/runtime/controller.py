@@ -27,6 +27,10 @@ from google.genai import types
 
 from ..harness.audit import AuditLog
 from ..models.unconfigured import ModelNotConfiguredError
+from ..orchestrator.fast_exec import PlannedCall, run_fast_calls
+from ..orchestrator.nano_router import NanoRouter
+from ..orchestrator.reflex import ReflexMemory, detect_lang, match_reflex
+from ..orchestrator.router import classify_complexity
 from .context import CURRENT, Host, TaskContext
 
 log = logging.getLogger(__name__)
@@ -68,6 +72,9 @@ class TaskController:
         on_finished: Callable[[str], None] | None = None,
         episodes_db: Path | None = None,
         aura_dir: Path | None = None,
+        orchestrator_enabled: bool = False,
+        default_language: str = "Deutsch",
+        nano_router: NanoRouter | None = None,
     ) -> None:
         self.runner = runner
         self.episodes_db = episodes_db  # memory.db of the runner's memory service (for forget_chat)
@@ -79,6 +86,10 @@ class TaskController:
         self.max_llm_calls = max_llm_calls
         self.tasks: dict[str, tuple[asyncio.Task[None], TaskContext]] = {}
         self._on_finished = on_finished
+        self.orchestrator_enabled = orchestrator_enabled
+        self.default_language = default_language
+        self.nano_router = nano_router
+        self._reflex_memory = ReflexMemory()
 
     async def _session_id(self, chat_id: str) -> str:
         sessions = self.runner.session_service
@@ -221,22 +232,81 @@ class TaskController:
         final = ""
         try:
             session_id = await self._session_id(ctx.chat_id)
-            final, error = await self._turn(ctx, session_id, message, usage)
-            if not final and not error and not ctx.abort.is_set():
-                self.audit.write("empty_answer_nudge", task=ctx.task_id)
-                final, error = await self._turn(
-                    ctx,
-                    session_id,
-                    types.Content(role="user", parts=[types.Part(text=EMPTY_ANSWER_NUDGE)]),
-                    usage,
-                )
-            failed = [c["label"] or c["tool"] for c in ctx.changes if c["verified"] is False]
-            if failed and SUCCESS_CLAIM.search(final or "") and not error and not ctx.abort.is_set():
-                self.audit.write("verify_rejected", task=ctx.task_id, failed=failed)
-                nudge = VERIFY_NUDGE.format(items="; ".join(failed[:5]))
-                final, error = await self._turn(
-                    ctx, session_id, types.Content(role="user", parts=[types.Part(text=nudge)]), usage
-                )
+            handled_fast = False
+            if self.orchestrator_enabled:
+                user_text = _text_of(message)
+                has_images = any(p.inline_data is not None for p in (message.parts or []))
+                nano_hint: str | None = None
+                # Stufe 0: Deterministischer On-Device-Reflex (< 2 ms, 0 LLM-Tokens)
+                if not has_images:
+                    rmatch = match_reflex(
+                        user_text,
+                        default_lang=self.default_language,
+                        last_match=self._reflex_memory.get(ctx.chat_id),
+                    )
+                    if rmatch is not None:
+                        ctx.route_tier = "reflex"
+                        ctx.route_reason = rmatch.tool_name
+                        fast_res = await run_fast_calls(
+                            runner=self.runner,
+                            ctx=ctx,
+                            app_name=APP_NAME,
+                            user_id=USER_ID,
+                            session_id=session_id,
+                            user_text=user_text,
+                            calls=[PlannedCall(rmatch.tool_name, rmatch.args)],
+                            lang=rmatch.lang,
+                            route_tier="reflex",
+                        )
+                        if fast_res.handled:
+                            self._reflex_memory.remember(ctx.chat_id, rmatch)
+                            final = fast_res.text
+                            handled_fast = True
+                # Stufe 1: Lokales Nano-SLM (FunctionGemma 270M, kein 2. LLM-Roundtrip)
+                if not handled_fast and not has_images and self.nano_router is not None:
+                    ndec = await self.nano_router.route(user_text)
+                    if ndec.action == "execute" and ndec.calls:
+                        ctx.route_tier = "nano"
+                        ctx.route_reason = ",".join(c.tool_name for c in ndec.calls)
+                        fast_res = await run_fast_calls(
+                            runner=self.runner,
+                            ctx=ctx,
+                            app_name=APP_NAME,
+                            user_id=USER_ID,
+                            session_id=session_id,
+                            user_text=user_text,
+                            calls=ndec.calls,
+                            lang=detect_lang(user_text, self.default_language),
+                            route_tier="nano",
+                        )
+                        if fast_res.handled:
+                            final = fast_res.text
+                            handled_fast = True
+                    elif ndec.action == "escalate":
+                        nano_hint = ndec.suggested_tier
+                # Stufe 2/3: Komplexitäts-Router für AdaptiveLlm (`fast` vs. `reasoning`)
+                if not handled_fast:
+                    decision = classify_complexity(user_text, has_images=has_images, nano_hint=nano_hint)
+                    ctx.route_tier = decision.tier
+                    ctx.route_reason = decision.reason
+
+            if not handled_fast:
+                final, error = await self._turn(ctx, session_id, message, usage)
+                if not final and not error and not ctx.abort.is_set():
+                    self.audit.write("empty_answer_nudge", task=ctx.task_id)
+                    final, error = await self._turn(
+                        ctx,
+                        session_id,
+                        types.Content(role="user", parts=[types.Part(text=EMPTY_ANSWER_NUDGE)]),
+                        usage,
+                    )
+                failed = [c["label"] or c["tool"] for c in ctx.changes if c["verified"] is False]
+                if failed and SUCCESS_CLAIM.search(final or "") and not error and not ctx.abort.is_set():
+                    self.audit.write("verify_rejected", task=ctx.task_id, failed=failed)
+                    nudge = VERIFY_NUDGE.format(items="; ".join(failed[:5]))
+                    final, error = await self._turn(
+                        ctx, session_id, types.Content(role="user", parts=[types.Part(text=nudge)]), usage
+                    )
         except asyncio.CancelledError:
             error = None
         except ModelNotConfiguredError as e:
@@ -258,6 +328,8 @@ class TaskController:
             error=error,
             steps=ctx.steps,
             ms=ms,
+            route_tier=ctx.route_tier,
+            route_reason=ctx.route_reason,
             **usage,
         )
         if error and not cancelled:
@@ -272,6 +344,8 @@ class TaskController:
                     "verified": ctx.verified(),
                     "steps": ctx.steps,
                     "ms": ms,
+                    "routeTier": ctx.route_tier,
+                    "routeReason": ctx.route_reason,
                     "usage": usage,
                 },
             )

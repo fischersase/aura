@@ -1,12 +1,14 @@
 const $ = (id) => document.getElementById(id);
 const FIELDS = [
   'provider',
+  'orchestratorMode',
   'monthlyBudgetUsd',
   'hotkeyGemini',
   'hotkeyRambler',
   'hotkeyLive',
   'hotkeyStop',
   'chatModel',
+  'reasoningModel',
   'liveModel',
   'ramblerModel',
   'dictationModel',
@@ -32,6 +34,7 @@ async function load() {
   $('autostart').checked = !!s.autostart;
   $('glowStay').checked = !!s.glowStay;
   $('agentEnabled').checked = !!s.agentEnabled;
+  if ($('localNanoRouter')) $('localNanoRouter').checked = s.localNanoRouter !== false;
   $('apiKey').placeholder = s.hasApiKey ? '•••••••• (gespeichert)' : 'AIza…';
   if (!s.hasApiKey) status($('keyStatus'), 'Bitte zuerst einen Gemini API-Key eintragen.', false);
   if (!olPanel) olPanel = OllamaPanel($('ollamaBox'), s);
@@ -109,6 +112,7 @@ $('save').onclick = async () => {
   patch.autostart = $('autostart').checked;
   patch.glowStay = $('glowStay').checked;
   patch.agentEnabled = $('agentEnabled').checked;
+  if ($('localNanoRouter')) patch.localNanoRouter = $('localNanoRouter').checked;
   if (keyTouched) patch.apiKey = $('apiKey').value;
   if (olPanel) Object.assign(patch, olPanel.values());
   const hk = [patch.hotkeyGemini, patch.hotkeyRambler, patch.hotkeyLive, patch.hotkeyStop].filter(Boolean);

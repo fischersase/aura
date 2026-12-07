@@ -151,4 +151,101 @@ async function testKey(apiKey) {
   return true;
 }
 
-module.exports = { streamChat, rambler, transcribe, testKey, GeminiError };
+const EXCLUDED_MODEL_RE = /(?:embedding|aqa|imagen|veo|lyria|chirp|tts|audio-only|robotics|bisociat)/i;
+
+function modelVersionScore(id) {
+  const m = String(id || '').match(/gemini-(\d{1,3})(?:\.(\d{1,3}))?/i);
+  if (!m) return 0;
+  return Number(m[1]) * 100 + Number(m[2] || 0);
+}
+
+function modelTierRank(id) {
+  const s = String(id || '').toLowerCase();
+  if (s.includes('flash-lite') || s.includes('lite')) return 1;
+  if (s.includes('flash')) return 3;
+  if (s.includes('pro')) return 2;
+  return 0;
+}
+
+function classifyGeminiModel(id) {
+  const s = String(id || '').toLowerCase();
+  if (s.includes('flash-lite') || s.includes('lite')) return 'lite';
+  if (s.includes('flash')) return 'flash';
+  if (s.includes('pro')) return 'pro';
+  return 'other';
+}
+
+/**
+ * Ruft alle aktuell über den API-Key verfügbaren Gemini-Modelle live von der Google API ab.
+ * Filtert auf Chat-/GenerateContent-fähige Modelle und sortiert neueste Versionen nach oben.
+ */
+async function listModels(apiKey, { signal } = {}) {
+  const items = [];
+  let pageToken = '';
+  for (let page = 0; page < 5; page++) {
+    const qs = new URLSearchParams({ pageSize: '200' });
+    if (pageToken) qs.set('pageToken', pageToken);
+    const res = await fetch(`${BASE}/models?${qs.toString()}`, {
+      headers: { 'x-goog-api-key': apiKey },
+      signal
+    });
+    await check(res);
+    const j = await res.json();
+    for (const m of j.models || []) {
+      const id = String(m.name || '').replace(/^models\//, '');
+      const methods = Array.isArray(m.supportedGenerationMethods) ? m.supportedGenerationMethods : [];
+      if (!id || EXCLUDED_MODEL_RE.test(id)) continue;
+      const canChat = methods.includes('generateContent');
+      const canLive = methods.includes('bidiGenerateContent');
+      if (!canChat && !canLive) continue;
+      if (!/^(?:gemini|gemma)/i.test(id)) continue;
+      items.push({
+        id,
+        displayName: String(m.displayName || id),
+        description: String(m.description || '').slice(0, 180),
+        inputTokenLimit: Number(m.inputTokenLimit || 0) || null,
+        outputTokenLimit: Number(m.outputTokenLimit || 0) || null,
+        canChat,
+        canLive,
+        family: classifyGeminiModel(id),
+        isPreview: /preview|exp|experimental/i.test(id),
+        versionScore: modelVersionScore(id)
+      });
+    }
+    if (!j.nextPageToken) break;
+    pageToken = j.nextPageToken;
+  }
+
+  // Neueste Gemini-Versionen nach oben; stabile Versionen leicht vor Preview gleicher Version.
+  items.sort((a, b) => {
+    if (b.versionScore !== a.versionScore) return b.versionScore - a.versionScore;
+    if (a.isPreview !== b.isPreview) return a.isPreview ? 1 : -1;
+    const tr = modelTierRank(b.id) - modelTierRank(a.id);
+    if (tr !== 0) return tr;
+    return a.id.localeCompare(b.id);
+  });
+  return items;
+}
+
+/**
+ * Ermittelt aus der Live-API-Liste automatisch die jeweils neuesten verfügbaren Modelle
+ * (Flash für Stufe 2, Pro für Stufe 3 Reasoning, Lite für Diktat, Live für Bidi-Audio).
+ * Verhindert veraltete/abgeschaltete Modell-IDs nach Monaten ohne App-Update.
+ */
+function pickLatestModels(models) {
+  const chat = (models || []).filter((m) => m.canChat && /^gemini-/i.test(m.id));
+  const preferStable = (list) => list.find((m) => !m.isPreview) || list[0] || null;
+  const flash = preferStable(chat.filter((m) => m.family === 'flash'));
+  const pro = preferStable(chat.filter((m) => m.family === 'pro'));
+  const lite = preferStable(chat.filter((m) => m.family === 'lite'));
+  const live = preferStable((models || []).filter((m) => m.canLive && /^gemini-/i.test(m.id)));
+  const fallback = preferStable(chat);
+  return {
+    fast: (flash && flash.id) || (fallback && fallback.id) || null,
+    reasoning: (pro && pro.id) || (flash && flash.id) || (fallback && fallback.id) || null,
+    lite: (lite && lite.id) || (flash && flash.id) || (fallback && fallback.id) || null,
+    live: (live && live.id) || null
+  };
+}
+
+module.exports = { streamChat, rambler, transcribe, testKey, listModels, pickLatestModels, GeminiError };
