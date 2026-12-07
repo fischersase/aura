@@ -217,6 +217,7 @@
           "kind": "api-token",
           "secret": true,
           "required": false,
+          "tokenUrl": "https://console.cloud.google.com/apis/credentials",
           "help": [
             "Optional: Manche Google-Desktop-OAuth-Clients liefern zusätzlich ein Client-Secret. Falls vorhanden, hier eintragen."
           ]
