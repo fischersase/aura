@@ -12,6 +12,11 @@ window.api.onProgress((p) => {
   st.className = 'status';
   if (p.stage === 'verify') {
     st.textContent = 'Prüfe SHA-256 Signatur …';
+  } else if (p.stage === 'install') {
+    st.textContent =
+      info && info.platform === 'linux'
+        ? 'Installiere Update (System-Passwort ggf. bestätigen) …'
+        : 'Installiere Update …';
   } else if (p.total > 0) {
     st.textContent = `Lade herunter … ${fmtMb(p.received)} von ${fmtMb(p.total)} (${p.percent} %)`;
   } else {
@@ -27,7 +32,11 @@ $('skipBtn').onclick = () => {
 
 $('installBtn').onclick = async () => {
   if (!info) return;
-  if (info.platform !== 'win32' || !info.downloadUrl) {
+  const canInstall =
+    typeof info.canDirectInstall === 'boolean'
+      ? info.canDirectInstall
+      : (info.platform === 'win32' || info.platform === 'linux') && !!info.downloadUrl;
+  if (!canInstall || !info.downloadUrl) {
     window.api.openRelease();
     return;
   }
@@ -47,7 +56,10 @@ $('installBtn').onclick = async () => {
     return;
   }
   $('status').className = 'status ok';
-  $('status').textContent = 'Installer gestartet – Aura wird für das Update beendet …';
+  $('status').textContent =
+    info.platform === 'linux'
+      ? 'Update installiert – Aura startet jetzt neu …'
+      : 'Installer gestartet – Aura wird für das Update beendet …';
 };
 
 window.api.getUpdateInfo().then((data) => {
@@ -57,9 +69,9 @@ window.api.getUpdateInfo().then((data) => {
     info.sizeBytes ? ` · ${fmtMb(info.sizeBytes)}` : ''
   }`;
   $('notes').textContent = info.notes || `Aura v${info.latestVersion} steht auf GitHub Releases zum Download bereit.`;
-  if (info.platform !== 'win32') {
-    $('installBtn').textContent = 'Release auf GitHub öffnen';
-  } else if (info.downloadUrl) {
-    $('installBtn').textContent = 'Herunterladen & installieren';
-  }
+  const canInstall =
+    typeof info.canDirectInstall === 'boolean'
+      ? info.canDirectInstall
+      : (info.platform === 'win32' || info.platform === 'linux') && !!info.downloadUrl;
+  $('installBtn').textContent = canInstall ? 'Herunterladen & installieren' : 'Release auf GitHub öffnen';
 });
