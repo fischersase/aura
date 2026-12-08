@@ -80,11 +80,8 @@
       <button id="testKey" data-i18n="common.test">Test</button>
     </div>
     <div id="keyStatus" class="status"></div>
-    <div class="hint">
-      Key anlegen in <a href="#" data-url="https://aistudio.google.com/apikey">Google AI Studio</a>.
-      Mit Google AI Pro bekommst du monatlich 10 $ Cloud-Guthaben für die Gemini API:
-      <a href="#" data-url="https://developers.google.com/program/my-benefits">im Google Developer Program aktivieren</a>
-      und dem Projekt des Keys zuordnen.
+    <div class="hint" data-i18n="settings.apiHint">
+      Create a key in Google AI Studio. With Google AI Pro you get $10/month cloud credit for the Gemini API.
     </div>
   </section>
 
@@ -93,15 +90,13 @@
     <div id="usageLine" class="status"></div>
     <label for="monthlyBudgetUsd" data-i18n="settings.budgetLabel">Monthly budget in USD (Aura pauses requests when reached; 0 = unlimited)</label>
     <input id="monthlyBudgetUsd" type="text" inputmode="decimal">
-    <div class="hint">Die App schätzt die Kosten anhand der verbrauchten Tokens. Die echten Zahlen und eine serverseitige Obergrenze findest du unter
-      <a href="#" data-url="https://aistudio.google.com/spend">AI Studio → Spend</a> („Monthly spend cap“).</div>
+    <div class="hint" data-i18n="settings.budgetHint">Aura estimates costs from token usage. View actual usage and set a server-side spend cap in Google AI Studio → Spend.</div>
   </section>
 
   <section>
     <h2 data-i18n="settings.secAgent">Agent</h2>
     <div class="check"><input id="agentEnabled" type="checkbox"><label for="agentEnabled" style="margin:0" data-i18n="settings.agentLabel">Allow Aura to act on this PC: open apps &amp; folders, search and read files, run commands</label></div>
-    <div class="hint">Lesende Aktionen laufen sofort. Alles, was etwas verändert (Befehle, Dateien schreiben, Programme per Datei starten), musst du im Aura-Fenster erst freigeben.
-      Jede Aktion steht im Aktionsprotokoll.</div>
+    <div class="hint" data-i18n="settings.agentHint">Read-only actions run immediately. Anything that modifies files or runs commands asks for your approval first. Every action is logged.</div>
     <label for="hotkeyStop" data-i18n="settings.hotkeyStop">Emergency stop (aborts running task; active only while Aura works)</label>
     <input id="hotkeyStop" class="hotkey" type="text" readonly>
     <div class="row" style="margin-top:10px"><span></span><button id="openLog" data-i18n="settings.openLog">Open activity log</button></div>
@@ -109,8 +104,7 @@
 
   <section>
     <h2 data-i18n="settings.secExt">Extensions</h2>
-    <div class="hint">Wie bei Claude Code oder Gemini CLI: eigene Anweisungen, Skills (Ordner mit <code>SKILL.md</code>, Format von agentskills.io)
-      und MCP-Server (<code>mcp.json</code> im Format von Claude Desktop). Installiere nur Skills und Server aus Quellen, denen du vertraust.</div>
+    <div class="hint" data-i18n="settings.extHint">Like Claude Code or Gemini CLI: custom instructions, Skills (folders with SKILL.md) and MCP servers (mcp.json). Only install extensions from trusted sources.</div>
     <div class="row" style="margin-top:10px"><button id="openZentrale" class="primary" data-i18n="settings.openZentrale">Open Aura Zentrale</button></div>
     <div class="row" style="margin-top:10px">
       <button id="openAgents" data-i18n="settings.openAgents">Instructions (AGENTS.md)</button>
@@ -131,9 +125,7 @@
     <label for="hotkeyLive" data-i18n="settings.hotkeyLive">Live with screen</label>
     <input id="hotkeyLive" class="hotkey" type="text" readonly>
     <div id="hotkeyStatus" class="status"></div>
-    <div id="linuxKeys" class="hint hidden">Linux: Falls ein Kürzel nicht greift (Wayland), lege es in den Systemeinstellungen als eigenes Tastenkürzel an,
-      mit dem Befehl <code>aura --toggle</code>, <code>--live</code> oder <code>--rambler</code>
-      (beim AppImage den Pfad zur .AppImage-Datei statt <code>aura</code>). Rambler braucht <code>xdotool</code> (X11) oder <code>wtype</code>/<code>ydotool</code> (Wayland).</div>
+    <div id="linuxKeys" class="hint hidden" data-i18n="settings.linuxKeysHint">Linux (Wayland): if a global shortcut does not trigger, add a custom shortcut in system settings using "aura --toggle", "--live", or "--rambler".</div>
   </section>
 
   <section class="gem-only">
@@ -185,10 +177,10 @@
     <h2 data-i18n="settings.secAppearance">Appearance &amp; Window</h2>
     <label for="panelCorner" data-i18n="settings.panelCorner">Chat window corner</label>
     <select id="panelCorner">
-      <option value="bottom-right">Bottom right</option>
-      <option value="bottom-left">Bottom left</option>
-      <option value="top-right">Top right</option>
-      <option value="top-left">Top left</option>
+      <option value="bottom-right" data-i18n="settings.cornerBR">Bottom right</option>
+      <option value="bottom-left" data-i18n="settings.cornerBL">Bottom left</option>
+      <option value="top-right" data-i18n="settings.cornerTR">Top right</option>
+      <option value="top-left" data-i18n="settings.cornerTL">Top left</option>
     </select>
     <div class="check"><input id="glowStay" type="checkbox"><label for="glowStay" style="margin:0" data-i18n="settings.glowStay">Keep screen edge glowing while window is open</label></div>
     <div class="check"><input id="autostart" type="checkbox"><label for="autostart" style="margin:0" data-i18n="settings.autostart">Start automatically on login</label></div>

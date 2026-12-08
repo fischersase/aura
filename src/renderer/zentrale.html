@@ -129,52 +129,52 @@
   <header class="topbar">
     <div class="topbar-left">
       <span class="topbar-brand">Aura</span>
-      <button type="button" id="topModelBadge" class="model-pill" title="KI-Modell &amp; Einstellungen wechseln">Gemini</button>
+      <button type="button" id="topModelBadge" class="model-pill" data-i18n-title="zentrale.topModelTitle" title="Switch AI model &amp; settings">Gemini</button>
     </div>
-    <div id="customizeTabs" class="gem-tabs" role="tablist" aria-label="Aura anpassen" style="visibility:hidden">
+    <div id="customizeTabs" class="gem-tabs" role="tablist" aria-label="Customize Aura" style="visibility:hidden">
       <button type="button" role="tab" data-tab="discover" class="gem-tab on">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="10,10 16,8 14,14 8,16"/></svg>
-        <span>Entdecken</span>
+        <span data-i18n="zentrale.tabDiscover">Discover</span>
       </button>
       <button type="button" role="tab" data-tab="catalog" class="gem-tab">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>
-        <span>Connectors</span>
+        <span data-i18n="zentrale.tabConnectors">Connectors</span>
       </button>
       <button type="button" role="tab" data-tab="skills" class="gem-tab">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9L19 16z"/></svg>
-        <span>Skills</span>
+        <span data-i18n="zentrale.tabSkills">Skills</span>
       </button>
     </div>
     <div class="topbar-right">
-      <button type="button" id="themeToggle" class="icon-btn" title="Darstellung: Hell / Dunkel umschalten" aria-label="Darstellung umschalten">
+      <button type="button" id="themeToggle" class="icon-btn" data-i18n-title="zentrale.themeToggleTitle" title="Appearance: toggle Light / Dark" aria-label="Toggle theme">
         <svg id="themeIconSun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
       </button>
-      <button type="button" id="profileAvatarBtn" class="avatar-btn" title="Profil">A</button>
+      <button type="button" id="profileAvatarBtn" class="avatar-btn" data-i18n-title="zentrale.nav.profile" title="Profile">A</button>
     </div>
   </header>
 
-  <!-- Gemini Chat (Standard-Einstiegsansicht in der Zentrale) -->
+  <!-- Gemini Chat -->
   <section id="chat" class="page zchat-page">
     <div id="zChatEmpty" class="zchat-empty">
       <div class="zchat-greet-icon">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19zm0 2.6a6.9 6.9 0 1 1 0 13.8 6.9 6.9 0 0 1 0-13.8zM12 8.7a3.3 3.3 0 1 0 0 6.6 3.3 3.3 0 0 0 0-6.6z"/></svg>
       </div>
-      <h1 id="zChatGreetTitle">Hallo! Wie kann ich dir heute helfen?</h1>
-      <p class="lead">Schreibe direkt hier in der Zentrale oder wechsle jederzeit aus dem kleinen Eck-Fenster hierher.</p>
+      <h1 id="zChatGreetTitle" data-i18n="zentrale.chat.greet">Hello! How can I help you today?</h1>
+      <p class="lead" data-i18n="zentrale.chat.lead">Write directly here in Zentrale or switch here anytime from the compact corner window.</p>
       <div class="zchat-chips">
-        <button type="button" class="pill-btn" data-prompt="Erstelle mir ein kurzes Tagesbriefing mit Wetter und anstehenden Aufgaben.">Tagesbriefing</button>
-        <button type="button" class="pill-btn" data-prompt="Welche Connectors und Skills sind aktuell in Aura eingerichtet?">Aktive Connectors &amp; Skills</button>
-        <button type="button" class="pill-btn" data-prompt="Fasse die wichtigsten Dateien in meinem Downloads-Ordner zusammen.">Downloads prüfen</button>
-        <button type="button" class="pill-btn" data-prompt="Hilf mir, eine wiederkehrende Aufgabe (Cronjob) für jeden Werktag um 8:30 Uhr anzulegen.">Cronjob planen</button>
+        <button type="button" class="pill-btn" data-i18n="zentrale.chat.chipBriefing" data-prompt="Create a short daily briefing with weather and upcoming tasks.">Daily briefing</button>
+        <button type="button" class="pill-btn" data-i18n="zentrale.chat.chipConnectors" data-prompt="Which connectors and skills are currently configured in Aura?">Active connectors &amp; skills</button>
+        <button type="button" class="pill-btn" data-i18n="zentrale.chat.chipDownloads" data-prompt="Summarize the most important files in my Downloads folder.">Check downloads</button>
+        <button type="button" class="pill-btn" data-i18n="zentrale.chat.chipCron" data-prompt="Help me schedule a recurring cronjob for every weekday at 8:30 AM.">Schedule cronjob</button>
       </div>
     </div>
 
     <div id="zChatMessages" class="zchat-messages hidden"></div>
 
     <form id="zChatForm" class="zchat-composer">
-      <textarea id="zChatInput" rows="1" placeholder="Frag Aura oder gib einen Auftrag …" spellcheck="true"></textarea>
+      <textarea id="zChatInput" rows="1" data-i18n-placeholder="zentrale.chat.placeholder" placeholder="Ask Aura or give a task …" spellcheck="true"></textarea>
       <div class="zchat-composer-bar">
-        <select id="zChatPreset" class="preset-select" title="Freigabe-Modus (Request Review, Default, Auto, Turbo)">
+        <select id="zChatPreset" class="preset-select" data-i18n-title="panel.permBtnTitle" title="Approval mode (Request Review, Default, Auto, Turbo)">
           <option value="request_review">Request Review</option>
           <option value="default">Default</option>
           <option value="auto">Auto</option>
@@ -182,27 +182,27 @@
         </select>
         <span id="zChatModelInfo" class="muted small"></span>
         <span class="grow"></span>
-        <button type="button" id="zChatDeleteBtn" class="pill-btn small danger hidden" title="Diesen Chat aus der Historie löschen">Chat löschen</button>
-        <button type="button" id="zChatClearBtn" class="pill-btn small hidden">Neuer Chat</button>
-        <button type="submit" id="zChatSendBtn" class="primary small">Senden</button>
+        <button type="button" id="zChatDeleteBtn" class="pill-btn small danger hidden" data-i18n="zentrale.chat.delete" title="Delete this chat from history">Delete chat</button>
+        <button type="button" id="zChatClearBtn" class="pill-btn small hidden" data-i18n="zentrale.newChat">New Chat</button>
+        <button type="submit" id="zChatSendBtn" class="primary small" data-i18n="zentrale.chat.send">Send</button>
       </div>
     </form>
   </section>
 
-  <!-- Entdecken (Unified Customize Landing Page wie in Google Gemini) -->
+  <!-- Discover / Customize -->
   <section id="discover" class="page hidden">
     <div class="gem-hero">
-      <h1>Aura anpassen</h1>
-      <p class="lead">Verbinde deine bevorzugten Apps und passe an, wie Aura Aufgaben erledigt.</p>
+      <h1 data-i18n="zentrale.discover.title">Customize Aura</h1>
+      <p class="lead" data-i18n="zentrale.discover.lead">Connect your favorite apps and customize how Aura gets things done.</p>
     </div>
 
     <div class="gem-block">
       <div class="gem-block-head">
         <div>
-          <h2>Connectors</h2>
-          <p class="muted">Apps verknüpfen, um fundiertere Antworten zu erhalten</p>
+          <h2 data-i18n="zentrale.tabConnectors">Connectors</h2>
+          <p class="muted" data-i18n="zentrale.discover.connectorsDesc">Link apps to get richer, grounded answers</p>
         </div>
-        <button type="button" class="pill-btn" data-go-tab="catalog">Alle ansehen</button>
+        <button type="button" class="pill-btn" data-go-tab="catalog" data-i18n="zentrale.discover.viewAll">View all</button>
       </div>
       <div id="discoverConnectors" class="gem-grid"></div>
     </div>
@@ -210,35 +210,35 @@
     <div class="gem-block">
       <div class="gem-block-head">
         <div>
-          <h2>Skills</h2>
-          <p class="muted">Individuelle Fähigkeiten für bestimmte Aufgaben erstellen</p>
+          <h2 data-i18n="zentrale.tabSkills">Skills</h2>
+          <p class="muted" data-i18n="zentrale.discover.skillsDesc">Create custom capabilities for specific tasks</p>
         </div>
         <div class="gem-block-actions">
-          <button type="button" class="pill-btn" id="discoverNewSkill">+ Skill erstellen</button>
-          <button type="button" class="pill-btn" data-go-tab="skills">Alle ansehen</button>
+          <button type="button" class="pill-btn" id="discoverNewSkill" data-i18n="zentrale.discover.newSkill">+ Create skill</button>
+          <button type="button" class="pill-btn" data-go-tab="skills" data-i18n="zentrale.discover.viewAll">View all</button>
         </div>
       </div>
       <div id="discoverSkills" class="gem-grid"></div>
     </div>
   </section>
 
-  <!-- Connectors (Katalog & verbundene Dienste) -->
+  <!-- Connectors -->
   <section id="catalog" class="page hidden">
     <div class="gem-hero-row">
       <div>
-        <h1>Connectors</h1>
-        <p class="lead">Apps verknüpfen, um fundiertere Antworten zu erhalten</p>
+        <h1 data-i18n="zentrale.tabConnectors">Connectors</h1>
+        <p class="lead" data-i18n="zentrale.discover.connectorsDesc">Link apps to get richer, grounded answers</p>
       </div>
       <div class="gem-block-actions">
-        <button type="button" class="pill-btn" id="addCustomConnector">+ Eigener MCP-Server</button>
+        <button type="button" class="pill-btn" id="addCustomConnector" data-i18n="zentrale.catalog.addCustom">+ Custom MCP server</button>
       </div>
     </div>
 
     <search>
       <form id="searchForm" class="gem-search">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="q" type="search" placeholder="Suchen" spellcheck="false" autocomplete="off">
-        <button type="submit" class="pill-btn small">Im MCP-Verzeichnis suchen</button>
+        <input id="q" type="search" data-i18n-placeholder="zentrale.catalog.searchPlaceholder" placeholder="Search" spellcheck="false" autocomplete="off">
+        <button type="submit" class="pill-btn small" data-i18n="zentrale.catalog.searchRegistry">Search MCP Registry</button>
       </form>
     </search>
 
@@ -247,8 +247,8 @@
     <div id="registryBlock" class="gem-block hidden">
       <div class="gem-block-head">
         <div>
-          <h2>Weitere Server im offiziellen MCP-Verzeichnis</h2>
-          <p class="muted small">Gefunden auf registry.modelcontextprotocol.io. Diese Server hat Aura nicht vorab geprüft – jede ihrer Aktionen fragt vorher nach.</p>
+          <h2 data-i18n="zentrale.catalog.registryTitle">More servers in the official MCP Registry</h2>
+          <p class="muted small" data-i18n="zentrale.catalog.registryDesc">Found on registry.modelcontextprotocol.io. Aura has not pre-reviewed these servers — every action asks for approval first.</p>
         </div>
       </div>
       <div id="results" class="gem-grid"></div>
@@ -259,96 +259,96 @@
   <section id="skills" class="page hidden">
     <div class="gem-hero-row">
       <div>
-        <h1>Skills</h1>
-        <p class="lead">Individuelle Fähigkeiten für bestimmte Aufgaben erstellen</p>
+        <h1 data-i18n="zentrale.tabSkills">Skills</h1>
+        <p class="lead" data-i18n="zentrale.discover.skillsDesc">Create custom capabilities for specific tasks</p>
       </div>
       <div class="gem-block-actions">
-        <button type="button" class="pill-btn app-only" data-open="skills">Ordner öffnen</button>
-        <button type="button" id="newSkill" class="pill-btn primary-tonal">+ Skill erstellen</button>
+        <button type="button" class="pill-btn app-only" data-open="skills" data-i18n="zentrale.skills.openFolder">Open folder</button>
+        <button type="button" id="newSkill" class="pill-btn primary-tonal" data-i18n="zentrale.discover.newSkill">+ Create skill</button>
       </div>
     </div>
 
     <search>
       <div class="gem-search">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="skillSearch" type="search" placeholder="Suchen" spellcheck="false" autocomplete="off">
+        <input id="skillSearch" type="search" data-i18n-placeholder="zentrale.catalog.searchPlaceholder" placeholder="Search" spellcheck="false" autocomplete="off">
       </div>
     </search>
 
-    <div class="gem-subhead">Erste Schritte &amp; installierte Skills</div>
+    <div class="gem-subhead" data-i18n="zentrale.skills.subhead">Getting started &amp; installed skills</div>
     <div id="skillList" class="gem-grid"></div>
   </section>
 
-  <!-- Einstellungen & Modelle (Vollständig in die Zentrale integriert) -->
+  <!-- Settings & Models -->
   <section id="settings" class="page hidden">
     <div class="head">
-      <h1>Einstellungen &amp; Modelle</h1>
+      <h1 data-i18n="zentrale.nav.settings">Settings &amp; Models</h1>
       <span class="grow"></span>
       <span id="cfgUpdateStatus" class="muted small"></span>
-      <button type="button" id="cfgCheckUpdate">Nach Updates suchen</button>
+      <button type="button" id="cfgCheckUpdate" data-i18n="zentrale.settings.checkUpdate">Check for updates</button>
       <span id="cfgSaveStatus" class="muted small"></span>
-      <button type="button" id="cfgSaveBtn" class="primary">Speichern</button>
+      <button type="button" id="cfgSaveBtn" class="primary" data-i18n="common.save">Save</button>
     </div>
-    <p class="lead">KI-Modell (Gemini oder lokal über Ollama), API-Key, Kostenbudget, Tastenkürzel und Darstellung.</p>
+    <p class="lead" data-i18n="zentrale.settings.lead">AI model (Gemini or local via Ollama), API key, budget, shortcuts, and appearance.</p>
 
     <div class="card form">
       <div class="row" style="align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px">
-        <h3 style="margin:0">KI-Modell &amp; Anbieter</h3>
-        <span id="cfgHardwareInfo" class="hw-badge">Hardware wird erkannt …</span>
+        <h3 style="margin:0" data-i18n="zentrale.settings.modelCard">AI Model &amp; Provider</h3>
+        <span id="cfgHardwareInfo" class="hw-badge" data-i18n="setup.provider.detecting">Detecting hardware …</span>
       </div>
-      <label for="cfgProvider">Womit soll Aura arbeiten?</label>
+      <label for="cfgProvider" data-i18n="zentrale.settings.providerLabel">Which backend should Aura use?</label>
       <select id="cfgProvider" style="width:100%">
-        <option value="gemini">Gemini (Google API, per API-Key)</option>
-        <option value="ollama">Lokal über Ollama (Gemma, Qwen, DeepSeek … auf deinem PC)</option>
+        <option value="gemini" data-i18n="settings.providerGemini">Gemini (Google, via API key, pay-as-you-go)</option>
+        <option value="ollama" data-i18n="settings.providerOllama">Local via Ollama (Gemma, Qwen, DeepSeek …, free, needs capable hardware)</option>
       </select>
     </div>
 
     <div id="cfgGeminiBlock" class="card form">
-      <h3>Gemini API &amp; Modelle</h3>
+      <h3 data-i18n="zentrale.settings.geminiCard">Gemini API &amp; Models</h3>
       <label for="cfgApiKey">Gemini API-Key</label>
       <div class="row" style="margin-bottom:6px">
         <input id="cfgApiKey" type="password" placeholder="AIza…" spellcheck="false" autocorrect="off" autocapitalize="none">
-        <button type="button" id="cfgTestKey">Testen</button>
+        <button type="button" id="cfgTestKey" data-i18n="common.test">Test</button>
       </div>
       <div id="cfgKeyStatus" class="small muted" role="status" aria-live="polite"></div>
-      <p class="small muted">Key anlegen in <a href="#" data-url="https://aistudio.google.com/apikey">Google AI Studio</a>. Der Schlüssel wird verschlüsselt im System-Schlüsselbund gespeichert.</p>
+      <p class="small muted" data-i18n="zentrale.settings.apiKeyHint">Create a key in Google AI Studio. Your key is stored encrypted in your system keyring.</p>
 
-      <label>Schnellauswahl Chat- &amp; Agent-Modell</label>
+      <label data-i18n="zentrale.settings.quickPick">Quick-pick Chat &amp; Agent model</label>
       <div id="cfgGeminiModelsGrid" class="model-chips"></div>
       <div id="cfgGeminiLockHint" class="small muted hidden" style="margin-bottom:10px"></div>
 
       <div class="settings-grid">
         <div>
-          <label for="cfgChatModel">Chat- &amp; Agent-Modell</label>
+          <label for="cfgChatModel" data-i18n="zentrale.settings.chatModel">Chat &amp; Agent model</label>
           <input id="cfgChatModel" type="text" spellcheck="false" placeholder="gemini-2.5-flash">
         </div>
         <div>
-          <label for="cfgLiveModel">Live-Modell</label>
+          <label for="cfgLiveModel" data-i18n="settings.liveModel">Live model</label>
           <input id="cfgLiveModel" type="text" spellcheck="false">
         </div>
         <div>
-          <label for="cfgRamblerModel">Rambler-Modell</label>
+          <label for="cfgRamblerModel" data-i18n="settings.ramblerModel">Rambler model</label>
           <input id="cfgRamblerModel" type="text" spellcheck="false">
         </div>
         <div>
-          <label for="cfgDictationModel">Spracheingabe-Modell</label>
+          <label for="cfgDictationModel" data-i18n="zentrale.settings.dictationModel">Voice input model</label>
           <input id="cfgDictationModel" type="text" spellcheck="false" placeholder="gemini-3.5-flash-lite">
         </div>
         <div>
-          <label for="cfgLiveVoice">Live-Stimme (z. B. Kore, Puck, Aoede)</label>
+          <label for="cfgLiveVoice" data-i18n="zentrale.settings.liveVoice">Live voice (e.g. Kore, Puck, Aoede)</label>
           <input id="cfgLiveVoice" type="text" spellcheck="false">
         </div>
         <div>
-          <label for="cfgLiveFps">Bildschirmbilder pro Sekunde (Live)</label>
+          <label for="cfgLiveFps" data-i18n="zentrale.settings.liveFps">Screen frames per second (Live)</label>
           <select id="cfgLiveFps" style="width:100%">
-            <option value="0.5">0,5 (sparsam)</option>
-            <option value="1">1 (Standard)</option>
+            <option value="0.5">0.5</option>
+            <option value="1">1 (Default)</option>
             <option value="2">2</option>
           </select>
         </div>
       </div>
 
-      <label for="cfgMonthlyBudget">Monatsbudget in USD (0 = kein Limit)</label>
+      <label for="cfgMonthlyBudget" data-i18n="zentrale.settings.budgetLabel">Monthly budget in USD (0 = unlimited)</label>
       <div class="row" style="margin-bottom:4px;align-items:center">
         <input id="cfgMonthlyBudget" type="text" inputmode="decimal" style="max-width:180px">
         <span id="cfgUsageText" class="small muted"></span>
@@ -356,56 +356,56 @@
     </div>
 
     <div id="cfgOllamaBlock" class="card form hidden">
-      <h3>Lokale Modelle (Ollama &amp; Whisper)</h3>
+      <h3 data-i18n="zentrale.settings.ollamaCard">Local Models (Ollama &amp; Whisper)</h3>
       <div id="cfgOllamaStatus" class="small muted" style="margin-bottom:8px"></div>
-      <label for="cfgOllamaUrl">Ollama-Adresse</label>
+      <label for="cfgOllamaUrl" data-i18n="zentrale.settings.ollamaUrl">Ollama URL</label>
       <div class="row" style="margin-bottom:8px">
         <input id="cfgOllamaUrl" type="text" spellcheck="false" placeholder="http://127.0.0.1:11434">
-        <button type="button" id="cfgOllamaCheck">Erneut prüfen</button>
+        <button type="button" id="cfgOllamaCheck" data-i18n="zentrale.settings.checkAgain">Check again</button>
       </div>
-      <label for="cfgOllamaModel">Modell für Chat, Agent, Rambler und Live</label>
+      <label for="cfgOllamaModel" data-i18n="zentrale.settings.ollamaModel">Model for Chat, Agent, Rambler and Live</label>
       <div class="row" style="margin-bottom:8px">
         <select id="cfgOllamaModel" style="flex:1"></select>
-        <button type="button" id="cfgOllamaPull">Herunterladen</button>
+        <button type="button" id="cfgOllamaPull" data-i18n="zentrale.settings.pull">Download</button>
       </div>
       <div class="settings-grid">
         <div>
-          <label for="cfgOllamaCtx">Kontextlänge (Gedächtnis pro Auftrag)</label>
+          <label for="cfgOllamaCtx" data-i18n="zentrale.settings.ollamaCtx">Context length (memory per task)</label>
           <select id="cfgOllamaCtx" style="width:100%">
-            <option value="8192">8.192 Tokens (wenig Speicher)</option>
-            <option value="16384">16.384 Tokens (Standard)</option>
-            <option value="32768">32.768 Tokens (großer Grafikspeicher)</option>
+            <option value="8192">8,192 Tokens</option>
+            <option value="16384">16,384 Tokens (Default)</option>
+            <option value="32768">32,768 Tokens</option>
           </select>
         </div>
         <div>
-          <label for="cfgWhisperModel">Lokale Spracherkennung (Whisper)</label>
+          <label for="cfgWhisperModel" data-i18n="zentrale.settings.whisper">Local speech recognition (Whisper)</label>
           <select id="cfgWhisperModel" style="width:100%">
-            <option value="onnx-community/whisper-base">Whisper Base (klein &amp; schnell)</option>
-            <option value="onnx-community/whisper-small">Whisper Small (empfohlen)</option>
-            <option value="onnx-community/whisper-large-v3-turbo">Whisper Large v3 Turbo (am genauesten)</option>
+            <option value="onnx-community/whisper-base">Whisper Base</option>
+            <option value="onnx-community/whisper-small">Whisper Small (Default)</option>
+            <option value="onnx-community/whisper-large-v3-turbo">Whisper Large v3 Turbo</option>
           </select>
         </div>
       </div>
     </div>
 
     <div class="card form">
-      <h3>Tastenkürzel</h3>
-      <p class="small muted" style="margin-top:0">Feld anklicken und gewünschte Tastenkombination drücken (z. B. <code>Control+Space</code>). Rücktaste löscht das Kürzel.</p>
+      <h3 data-i18n="zentrale.settings.shortcutsCard">Keyboard Shortcuts</h3>
+      <p class="small muted" style="margin-top:0" data-i18n="zentrale.settings.shortcutsDesc">Click a field and press the desired shortcut (e.g. Control+Space). Backspace clears the shortcut.</p>
       <div class="settings-grid">
         <div>
-          <label for="cfgHotkeyGemini">Aura-Eckfenster öffnen / minimieren</label>
+          <label for="cfgHotkeyGemini" data-i18n="zentrale.settings.hotkeyGemini">Open / minimize corner window</label>
           <input id="cfgHotkeyGemini" class="cfg-hotkey" type="text" readonly>
         </div>
         <div>
-          <label for="cfgHotkeyRambler">Rambler (Diktieren &amp; Text umschreiben)</label>
+          <label for="cfgHotkeyRambler" data-i18n="zentrale.settings.hotkeyRambler">Rambler (dictate &amp; rewrite text)</label>
           <input id="cfgHotkeyRambler" class="cfg-hotkey" type="text" readonly>
         </div>
         <div>
-          <label for="cfgHotkeyLive">Live mit Bildschirm</label>
+          <label for="cfgHotkeyLive" data-i18n="zentrale.settings.hotkeyLive">Live with screen</label>
           <input id="cfgHotkeyLive" class="cfg-hotkey" type="text" readonly>
         </div>
         <div>
-          <label for="cfgHotkeyStop">Notbremse (Agent sofort stoppen)</label>
+          <label for="cfgHotkeyStop" data-i18n="zentrale.settings.hotkeyStop">Emergency stop (stop agent immediately)</label>
           <input id="cfgHotkeyStop" class="cfg-hotkey" type="text" readonly>
         </div>
       </div>
@@ -413,22 +413,22 @@
     </div>
 
     <div class="card form">
-      <h3>Darstellung, Sprache &amp; Systemstart</h3>
+      <h3 data-i18n="zentrale.settings.appearanceCard">Appearance, Language &amp; Startup</h3>
       <div class="settings-grid">
         <div>
-          <label for="cfgThemeSelect">Farbschema der Zentrale</label>
+          <label for="cfgThemeSelect" data-i18n="zentrale.settings.themeLabel">Zentrale color theme</label>
           <select id="cfgThemeSelect" style="width:100%">
-            <option value="dark">Dunkel (Gemini Dark)</option>
-            <option value="light">Hell (Gemini Brightmode)</option>
+            <option value="dark" data-i18n="zentrale.settings.themeDark">Dark (Gemini Dark)</option>
+            <option value="light" data-i18n="zentrale.settings.themeLight">Light (Gemini Brightmode)</option>
           </select>
         </div>
         <div>
-          <label for="cfgPanelCorner">Position des kleinen Eck-Fensters</label>
+          <label for="cfgPanelCorner" data-i18n="zentrale.settings.cornerLabel">Corner window position</label>
           <select id="cfgPanelCorner" style="width:100%">
-            <option value="bottom-right">Unten rechts</option>
-            <option value="bottom-left">Unten links</option>
-            <option value="top-right">Oben rechts</option>
-            <option value="top-left">Oben links</option>
+            <option value="bottom-right" data-i18n="settings.cornerBR">Bottom right</option>
+            <option value="bottom-left" data-i18n="settings.cornerBL">Bottom left</option>
+            <option value="top-right" data-i18n="settings.cornerTR">Top right</option>
+            <option value="top-left" data-i18n="settings.cornerTL">Top left</option>
           </select>
         </div>
         <div>
@@ -453,254 +453,252 @@
           </select>
         </div>
       </div>
-      <label class="switch" style="margin-top:14px"><input type="checkbox" id="cfgGlowStay"><span></span> Bildschirmrand leuchtet, solange das Eck-Fenster offen ist</label>
+      <label class="switch" style="margin-top:14px"><input type="checkbox" id="cfgGlowStay"><span></span> <em style="font-style:normal" data-i18n="zentrale.settings.glowStay">Keep screen edge glowing while corner window is open</em></label>
       <br>
-      <label class="switch" style="margin-top:10px"><input type="checkbox" id="cfgAutostart"><span></span> Aura beim Anmelden automatisch im Hintergrund starten</label>
+      <label class="switch" style="margin-top:10px"><input type="checkbox" id="cfgAutostart"><span></span> <em style="font-style:normal" data-i18n="zentrale.settings.autostart">Start Aura automatically in the background on login</em></label>
     </div>
 
     <div class="card form">
-      <h3>Datenschutz, Telemetrie &amp; Verbesserungsprogramm</h3>
-      <p class="small muted" style="margin-top:0">Du entscheidest transparent (DSGVO-konform), was Aura an deine Aura Admin Console überträgt. Ohne deine Zustimmung bleibt alles rein lokal auf diesem PC.</p>
-      <label class="switch" style="margin-top:8px"><input type="checkbox" id="cfgTelemetryMetrics"><span></span> Stufe 1: Anonyme Nutzungs- &amp; Performance-Statistiken (Latenzen, Tool-Erfolg, OS, RAM/VRAM – keine Chat-Inhalte)</label>
+      <h3 data-i18n="zentrale.settings.privacyCard">Privacy, Telemetry &amp; Improvement Program</h3>
+      <p class="small muted" style="margin-top:0" data-i18n="zentrale.settings.privacyDesc">You transparently decide (GDPR-compliant) what Aura sends to your Aura Admin Console. Without consent, everything stays strictly local.</p>
+      <label class="switch" style="margin-top:8px"><input type="checkbox" id="cfgTelemetryMetrics"><span></span> <em style="font-style:normal" data-i18n="zentrale.settings.telMetrics">Tier 1: Anonymous usage &amp; performance metrics (latencies, tool success, OS, RAM/VRAM — no chat content)</em></label>
       <br>
-      <label class="switch" style="margin-top:10px"><input type="checkbox" id="cfgTelemetryTraces"><span></span> Stufe 2: Geschwärzte Chat- &amp; Agent-Protokolle zur Systemverbesserung (E-Mails, Keys, Passwörter, Pfade &amp; IBANs werden lokal geschwärzt)</label>
-      <label for="cfgAdminApiUrl" style="margin-top:14px">Aura Admin Console URL (Standard: <code>https://aura-prod.tailc7b22c.ts.net</code>)</label>
+      <label class="switch" style="margin-top:10px"><input type="checkbox" id="cfgTelemetryTraces"><span></span> <em style="font-style:normal" data-i18n="zentrale.settings.telTraces">Tier 2: Redacted chat &amp; agent logs to improve Aura (emails, keys, passwords, paths &amp; IBANs are redacted locally)</em></label>
+      <label for="cfgAdminApiUrl" style="margin-top:14px" data-i18n="zentrale.settings.adminUrl">Aura Admin Console URL</label>
       <input id="cfgAdminApiUrl" type="url" placeholder="https://aura-prod.tailc7b22c.ts.net" spellcheck="false" autocorrect="off" autocapitalize="none">
       <div class="row" style="margin-top:12px;align-items:center">
-        <button type="button" id="cfgDeleteRemoteData" class="danger">Alle meine Server-Protokolle löschen (DSGVO)</button>
+        <button type="button" id="cfgDeleteRemoteData" class="danger" data-i18n="zentrale.settings.deleteRemote">Delete all my server logs (GDPR)</button>
         <span id="cfgRemoteDelStatus" class="small muted" role="status" aria-live="polite"></span>
       </div>
     </div>
   </section>
 
-  <!-- Übersicht -->
+  <!-- Overview -->
   <section id="overview" class="page hidden">
-    <div class="head"><h1>Übersicht</h1><span id="verBadge" class="badge" title="Installierte Version"></span></div>
-    <p class="lead">Hier siehst und steuerst du, was Aura als Agent darf und womit es arbeitet.</p>
+    <div class="head"><h1 data-i18n="zentrale.nav.overview">Overview</h1><span id="verBadge" class="badge" title="Installed version"></span></div>
+    <p class="lead" data-i18n="zentrale.overview.lead">See and control what Aura is allowed to do as an agent and which tools it uses.</p>
     <div class="tiles" id="tiles"></div>
     <div class="card">
-      <label class="switch"><input type="checkbox" id="agentOn"><span></span> Aura darf am PC handeln (Agent)</label>
-      <p class="muted small">Ausgeschaltet antwortet Aura nur im Chat, ohne Werkzeuge.</p>
-      <label class="small" for="agentVersion">Agent-Version
+      <label class="switch"><input type="checkbox" id="agentOn"><span></span> <em style="font-style:normal" data-i18n="zentrale.overview.agentOn">Allow Aura to act on this PC (Agent)</em></label>
+      <p class="muted small" data-i18n="zentrale.overview.agentOffHint">When disabled, Aura only replies in chat without using tools.</p>
+      <label class="small" for="agentVersion"><span data-i18n="zentrale.overview.agentVersion">Agent version</span>
         <select id="agentVersion">
-          <option value="v2">v2 (Google ADK, Standard)</option>
-          <option value="v1">v1 (bisheriger Agent)</option>
+          <option value="v2">v2 (Google ADK, Default)</option>
+          <option value="v1">v1 (legacy agent)</option>
         </select>
       </label>
-      <p class="muted small">v2 plant, prüft seine Ergebnisse nach, bedient Browser und Programme und hat ein Gedächtnis. Er nutzt dein gewähltes Modell (lokal über Ollama oder Gemini). Folgenreiches fragt immer vorher; Regeln unter „Regeln“.</p>
+      <p class="muted small" data-i18n="zentrale.overview.agentV2Desc">v2 plans, verifies results, controls browser &amp; apps, and has memory. Sensitive actions always ask first; configure under Rules.</p>
     </div>
     <div class="card">
-      <h3>Zentrale im Browser</h3>
-      <p class="small">Die Zentrale läuft auch in deinem Browser, nur auf diesem PC (<code>127.0.0.1</code>) und mit einem geheimen Zugangslink, der bei jedem Start von Aura neu erzeugt wird.</p>
+      <h3 data-i18n="zentrale.overview.webTitle">Zentrale in Browser</h3>
+      <p class="small" data-i18n="zentrale.overview.webDesc">Zentrale also runs in your local browser (127.0.0.1) using a secret access link regenerated on every Aura startup.</p>
       <p class="small muted" id="webState"></p>
-      <div class="row" style="margin:0"><button type="button" id="openWeb2" class="app-only">Im Browser öffnen</button><button type="button" id="resetWeb">Alle Browser abmelden</button></div>
+      <div class="row" style="margin:0"><button type="button" id="openWeb2" class="app-only" data-i18n="zentrale.openWeb">Open in browser</button><button type="button" id="resetWeb" data-i18n="zentrale.overview.resetWeb">Sign out all browsers</button></div>
     </div>
     <div class="card">
-      <h3>So funktioniert die Freigabe</h3>
-      <p class="small">Jedes Werkzeug hat eine Regel: <b>Standard</b> (ändernde Aktionen fragen, lesende laufen sofort), <b>Immer fragen</b>, <b>Nie fragen</b> oder <b>Aus</b> (das Modell sieht das Werkzeug gar nicht). Die Regeln stellst du unter „Regeln“, „Werkzeuge“ und bei jedem MCP-Server ein.</p>
-      <p class="small muted">Dateien liegen in <code id="auraDir"></code>. <a href="#" data-open="aura">Ordner öffnen</a></p>
+      <h3 data-i18n="zentrale.overview.approvalTitle">How approvals work</h3>
+      <p class="small" data-i18n="zentrale.overview.approvalDesc">Every tool has a policy: Default (modifying actions ask, read-only run immediately), Always ask, Never ask, or Off.</p>
+      <p class="small muted"><code id="auraDir"></code> · <a href="#" data-open="aura" data-i18n="zentrale.skills.openFolder">Open folder</a></p>
     </div>
   </section>
 
-  <!-- Profil -->
+  <!-- Profile -->
   <section id="profile" class="page hidden">
-    <div class="head"><h1>Profil</h1><span class="grow"></span><span id="pStatus" class="muted small"></span><button type="button" id="saveProfile" class="primary">Speichern</button></div>
-    <p class="lead">Was Aura über dich wissen darf, damit Antworten besser passen. Das Profil bleibt auf diesem PC und geht nur als Teil der Anweisung an das Modell, das du nutzt.</p>
+    <div class="head"><h1 data-i18n="zentrale.nav.profile">Profile</h1><span class="grow"></span><span id="pStatus" class="muted small"></span><button type="button" id="saveProfile" class="primary" data-i18n="common.save">Save</button></div>
+    <p class="lead" data-i18n="zentrale.profile.lead">What Aura should know about you for more tailored answers. Stays on this PC and is only sent as context to your chosen model.</p>
     <div class="card form">
-      <label for="pName">Name oder wie Aura dich ansprechen soll</label><input type="text" id="pName" maxlength="200" autocomplete="off">
-      <label for="pLocation">Ort und Zeitzone</label><input type="text" id="pLocation" maxlength="200" placeholder="z. B. Hamburg, MEZ" autocomplete="off">
-      <label>Standort für Wetter und Fragen in der Nähe</label>
+      <label for="pName" data-i18n="zentrale.profile.name">Name or how Aura should address you</label><input type="text" id="pName" maxlength="200" autocomplete="off">
+      <label for="pLocation" data-i18n="zentrale.profile.location">Location &amp; time zone</label><input type="text" id="pLocation" maxlength="200" data-i18n-placeholder="zentrale.profile.locationPlaceholder" placeholder="e.g. Berlin, CET" autocomplete="off">
+      <label data-i18n="zentrale.profile.locModeLabel">Location for weather &amp; nearby queries</label>
       <div class="radio-list" id="pLocationMode">
-        <label><input type="radio" name="locMode" value="device"> Automatisch über das Gerät (GPS / Standortdienst des Systems, sonst ungefähre IP-Ortung)</label>
-        <label><input type="radio" name="locMode" value="ip"> Ungefähr über meine IP-Adresse (Stadt). Dafür fragt Aura bei ipapi.co nach; der Dienst sieht deine IP-Adresse.</label>
-        <label><input type="radio" name="locMode" value="profile"> Nur der Ort oben (nichts wird automatisch ermittelt)</label>
+        <label><input type="radio" name="locMode" value="device"> <span data-i18n="zentrale.profile.locDevice">Automatic via device (OS location service, otherwise approximate IP)</span></label>
+        <label><input type="radio" name="locMode" value="ip"> <span data-i18n="zentrale.profile.locIp">Approximate via my IP address (city, via ipapi.co)</span></label>
+        <label><input type="radio" name="locMode" value="profile"> <span data-i18n="zentrale.profile.locProfile">Only the location above (no automatic lookup)</span></label>
       </div>
-      <label for="pOccupation">Beruf oder Rolle</label><input type="text" id="pOccupation" maxlength="200" placeholder="z. B. Produktmanager, Student, Entwickler" autocomplete="off">
-      <label for="pAbout">Über dich</label><textarea id="pAbout" rows="4" maxlength="2000" placeholder="Woran du arbeitest, Interessen, Geräte, Projekte …"></textarea>
-      <label for="pPrefs">Wie Aura antworten soll</label><textarea id="pPrefs" rows="3" maxlength="2000" placeholder="z. B. kurz und direkt, duzen, Code mit Kommentaren, metrische Einheiten"></textarea>
-      <label class="switch" style="margin-top:16px"><input type="checkbox" id="pShare"><span></span> Profil in Chats und Agent-Aufträgen verwenden</label>
-      <p class="muted small">Bei Gemini wird der Text mit jeder Anfrage an Google gesendet, bei Ollama bleibt er lokal. Schreib hier keine Passwörter oder Schlüssel hinein; dafür gibt es „Schlüssel“.</p>
+      <label for="pOccupation" data-i18n="zentrale.profile.occupation">Role or occupation</label><input type="text" id="pOccupation" maxlength="200" data-i18n-placeholder="zentrale.profile.occupationPlaceholder" placeholder="e.g. Product Manager, Student, Developer" autocomplete="off">
+      <label for="pAbout" data-i18n="zentrale.profile.about">About you</label><textarea id="pAbout" rows="4" maxlength="2000" data-i18n-placeholder="zentrale.profile.aboutPlaceholder" placeholder="What you work on, interests, devices, projects …"></textarea>
+      <label for="pPrefs" data-i18n="zentrale.profile.prefs">How Aura should respond</label><textarea id="pPrefs" rows="3" maxlength="2000" data-i18n-placeholder="zentrale.profile.prefsPlaceholder" placeholder="e.g. concise and direct, code with comments, metric units"></textarea>
+      <label class="switch" style="margin-top:16px"><input type="checkbox" id="pShare"><span></span> <em style="font-style:normal" data-i18n="zentrale.profile.share">Use profile in chats and agent tasks</em></label>
+      <p class="muted small" data-i18n="zentrale.profile.shareHint">Sent with each Gemini request; stays local with Ollama. Never put passwords or API keys here — use Keys &amp; Accounts instead.</p>
     </div>
   </section>
 
-  <!-- Schlüssel -->
+  <!-- Keys & Accounts -->
   <section id="secrets" class="page hidden">
-    <div class="head"><h1>Schlüssel &amp; Konten</h1><span class="grow"></span><button type="button" id="newLogin">Website-Login hinzufügen</button><button type="button" id="newSecret" class="primary">Schlüssel hinzufügen</button></div>
-    <p class="lead">API-Keys, Tokens, Anmeldungen und Passwörter für Gemini, MCP-Server und Dienste. Aura speichert sie verschlüsselt im Schlüsselspeicher deines Systems und zeigt sie nie wieder an; du kannst sie nur ersetzen oder löschen. In einem MCP-Server verwendest du sie als <code>${secret:NAME}</code> in Variablen, Headern oder Argumenten.</p>
+    <div class="head"><h1 data-i18n="zentrale.nav.secrets">Keys &amp; Accounts</h1><span class="grow"></span><button type="button" id="newLogin" data-i18n="zentrale.secrets.addLogin">Add website login</button><button type="button" id="newSecret" class="primary" data-i18n="zentrale.secrets.addSecret">Add key</button></div>
+    <p class="lead" data-i18n="zentrale.secrets.lead">API keys, tokens, logins and passwords for Gemini, MCP servers and services. Stored encrypted in your OS keyring and never shown again.</p>
     <div id="secretProtection" class="card small"></div>
     <div id="secretList" class="list"></div>
   </section>
 
-  <!-- Eingebaute Werkzeuge -->
+  <!-- Built-in Tools -->
   <section id="tools" class="page hidden">
-    <h1>Eingebaute Werkzeuge</h1>
-    <p class="lead">Diese Werkzeuge bringt Aura von Haus aus mit. Genau wie in Antigravity sind Terminal-Befehle nicht einzeln als tausende Werkzeuge aufgelistet, sondern im Werkzeug <code>run_command</code> gebündelt – gesteuert über deine Freigabe-Richtlinie und die Feinregeln unter <a href="#" id="toolsToRulesLink">Regeln</a>.</p>
+    <h1 data-i18n="zentrale.tools.title">Built-in Tools</h1>
+    <p class="lead" data-i18n="zentrale.tools.lead">Tools built directly into Aura. Terminal commands are bundled under run_command and controlled via your approval policy and fine-grained Rules.</p>
     <div id="toolList" class="list"></div>
-    <h2 style="margin-top:28px">Erweiterte Agent-v2-Werkzeuge (System, Browser &amp; Zeitplan)</h2>
-    <p class="muted small" style="margin:0 0 12px">Diese spezialisierten Werkzeuge stehen Agent v2 zusätzlich zur Verfügung. Ihre Sicherheitsstufen (T0 = frei lesend, T1/T2 = fragt bei Änderungen) steuerst du bequem im Menü „Regeln“.</p>
+    <h2 style="margin-top:28px" data-i18n="zentrale.tools.v2Title">Extended Agent v2 Tools (System, Browser &amp; Schedule)</h2>
+    <p class="muted small" style="margin:0 0 12px" data-i18n="zentrale.tools.v2Desc">Specialized tools available to Agent v2. Adjust their security tiers (T0 = read-only, T1/T2 = asks on changes) in Rules.</p>
     <div id="v2ToolList" class="list"></div>
   </section>
 
-  <!-- MCP-Server -->
+  <!-- MCP Servers -->
   <section id="servers" class="page hidden">
-    <div class="head"><h1>MCP-Server</h1><span class="grow"></span>
-      <button type="button" id="reloadServers">Neu verbinden</button>
-      <button type="button" id="addServer" class="primary">Server hinzufügen</button></div>
-    <p class="lead">MCP-Server geben Aura zusätzliche Werkzeuge, z. B. Browser-Steuerung, Kalender oder eigene Skripte. Klicke auf einen Server, um seine einzelnen Werkzeuge aufzuklappen. Gespeichert in <code>~/.aura/mcp.json</code> (<a href="#" data-open="mcp">im Ordner zeigen</a>).</p>
+    <div class="head"><h1 data-i18n="zentrale.nav.servers">MCP Servers</h1><span class="grow"></span>
+      <button type="button" id="reloadServers" data-i18n="zentrale.servers.reconnect">Reconnect</button>
+      <button type="button" id="addServer" class="primary" data-i18n="zentrale.servers.add">Add server</button></div>
+    <p class="lead" data-i18n="zentrale.servers.lead">MCP servers give Aura extra tools such as browser automation, calendars, or custom scripts. Click a server to inspect its tools.</p>
     <div id="serverList"></div>
   </section>
 
-  <!-- Geplante Aufgaben & Cronjobs (AURA-121) -->
+  <!-- Scheduled Tasks & Cronjobs -->
   <section id="tasks" class="page hidden">
     <div class="gem-hero-row">
       <div>
-        <h1>Geplant &amp; Cronjobs</h1>
-        <p class="lead">Aufgaben, die Aura einmalig, täglich, im Intervall oder per klassischem 5-Felder-Cronjob (z. B. <code>0 8 * * 1-5</code>) automatisch im Hintergrund ausführt.</p>
+        <h1 data-i18n="zentrale.tasks.title">Scheduled &amp; Cronjobs</h1>
+        <p class="lead" data-i18n="zentrale.tasks.lead">Tasks that Aura runs automatically in the background — once, daily, on an interval, or via standard 5-field cron (e.g. 0 8 * * 1-5).</p>
       </div>
       <div class="gem-block-actions">
-        <button type="button" id="addBriefing" class="pill-btn">+ Tagesbriefing</button>
-        <button type="button" id="addCronTask" class="pill-btn primary-tonal">+ Aufgabe / Cronjob erstellen</button>
+        <button type="button" id="addBriefing" class="pill-btn" data-i18n="zentrale.tasks.addBriefing">+ Daily briefing</button>
+        <button type="button" id="addCronTask" class="pill-btn primary-tonal" data-i18n="zentrale.tasks.addCron">+ Create task / cronjob</button>
       </div>
     </div>
     <div id="taskList" class="list"></div>
   </section>
 
-  <!-- Anweisungen -->
+  <!-- Instructions -->
   <section id="instructions" class="page hidden">
-    <div class="head"><h1>Anweisungen (AGENTS.md)</h1><span class="grow"></span><span id="mdStatus" class="muted small"></span><button type="button" id="saveMd" class="primary">Speichern</button></div>
-    <p class="lead">Was Aura immer wissen oder beachten soll, z. B. wo deine Dateien liegen oder wie es antworten soll. Text in <code>&lt;!-- --&gt;</code> wird ignoriert.</p>
+    <div class="head"><h1 data-i18n="zentrale.instructions.title">Instructions (AGENTS.md)</h1><span class="grow"></span><span id="mdStatus" class="muted small"></span><button type="button" id="saveMd" class="primary" data-i18n="common.save">Save</button></div>
+    <p class="lead" data-i18n="zentrale.instructions.lead">Things Aura should always know or follow, such as where your files live or how it should respond.</p>
     <textarea id="agentsMd" class="editor" spellcheck="false"></textarea>
   </section>
 
-  <!-- Regeln (Antigravity-Stil: Dropdowns + Feinregeln + TOML-Editor) -->
+  <!-- Rules -->
   <section id="rules" class="page hidden">
     <div class="head">
-      <h1>Regeln &amp; Ausführ-Richtlinien</h1>
+      <h1 data-i18n="zentrale.rules.title">Rules &amp; Execution Policies</h1>
       <span class="grow"></span>
       <span id="ruleStatus" class="muted small"></span>
-      <button type="button" id="addRuleBtn" class="pill-btn primary-tonal">+ Feinregel hinzufügen</button>
+      <button type="button" id="addRuleBtn" class="pill-btn primary-tonal" data-i18n="zentrale.rules.addRule">+ Add rule</button>
     </div>
-    <p class="lead">Lege 1:1 wie im Antigravity Coding Agent fest, welchen Freigabe-Modus Aura nutzt (<b>Request Review</b>, <b>Default</b>, <b>Auto</b> oder <b>Turbo</b>) und verfeinere ihn mit <b>Deny / Ask / Allow</b>-Regeln.</p>
+    <p class="lead" data-i18n="zentrale.rules.lead">Choose Aura’s approval mode (Request Review, Default, Auto, or Turbo) and refine it with Deny / Ask / Allow rules.</p>
 
     <div class="card">
       <div class="head" style="margin-bottom:4px">
-        <h3 style="margin:0">Freigabe-Modus (Permission Preset)</h3>
-        <span class="badge">Vorrang: Deny &gt; Ask &gt; Allow &gt; Preset</span>
+        <h3 style="margin:0" data-i18n="zentrale.rules.presetHead">Approval Mode (Permission Preset)</h3>
+        <span class="badge" data-i18n="zentrale.rules.presetBadge">Priority: Deny &gt; Ask &gt; Allow &gt; Preset</span>
       </div>
-      <p class="muted small" style="margin:0 0 12px">Deine Feinregeln aus <code>policy.toml</code> liegen immer über dem gewählten Modus. Kritische Sicherheitsgrenzen (Zugangsdaten, Systemzerstörung) bleiben immer geschützt.</p>
+      <p class="muted small" style="margin:0 0 12px" data-i18n="zentrale.rules.presetDesc">Your fine-grained rules in policy.toml always override the preset. Critical safety boundaries remain protected.</p>
       <div id="rulesPresetGrid" class="preset-grid"></div>
       <table id="rulesPresetTable" class="preset-table"></table>
     </div>
 
     <div class="card">
-      <h3>Standard-Richtlinien nach Bereich</h3>
-      <p class="muted small" style="margin-top:0">Steuert das Grundverhalten der eingebauten Werkzeuge.</p>
+      <h3 data-i18n="zentrale.rules.quickHead">Default Policies by Category</h3>
+      <p class="muted small" style="margin-top:0" data-i18n="zentrale.rules.quickDesc">Controls the baseline behavior of built-in tools.</p>
       <div id="rulesQuickList" class="list"></div>
     </div>
 
     <div class="card">
       <div class="head" style="margin-bottom:8px">
-        <h3 style="margin:0">Feinregeln für Befehle, Webseiten &amp; MCP-Werkzeuge (<code>policy.toml</code>)</h3>
+        <h3 style="margin:0" data-i18n="zentrale.rules.visualHead">Fine-grained Rules for Commands, Websites &amp; MCP Tools (policy.toml)</h3>
         <span class="grow"></span>
         <span class="muted small" id="rulesFile"></span>
       </div>
-      <p class="muted small" style="margin-top:0">„Immer erlauben“ auf einer Freigabekarte im Chat legt hier automatisch eine Regel an. Du kannst einzelne Befehle (z. B. <code>git status*</code>) oder Webseiten gezielt erlauben, auf Nachfrage setzen oder blockieren.</p>
+      <p class="muted small" style="margin-top:0" data-i18n="zentrale.rules.visualDesc">Clicking "Always allow" on an approval card adds a rule here automatically. You can allow, ask, or block specific commands or sites.</p>
       <div id="rulesVisualList" class="list"></div>
     </div>
 
     <details class="card rules-raw-details">
-      <summary>Erweitert: <code>policy.toml</code> direkt als Text bearbeiten</summary>
+      <summary data-i18n="zentrale.rules.rawSummary">Advanced: edit policy.toml directly as text</summary>
       <div style="margin-top:12px">
         <textarea id="rulesText" class="editor" spellcheck="false" style="min-height:220px"></textarea>
         <div class="row" style="margin:10px 0 0;justify-content:flex-end">
-          <button type="button" id="saveRules" class="primary">TOML speichern</button>
+          <button type="button" id="saveRules" class="primary" data-i18n="zentrale.rules.saveToml">Save TOML</button>
         </div>
       </div>
     </details>
   </section>
 
-  <!-- Gedächtnis (Agent v2) -->
+  <!-- Memory -->
   <section id="memory" class="page hidden">
-    <div class="head"><h1>Gedächtnis</h1><span class="grow"></span><span id="memStatus" class="muted small"></span>
-      <label class="check"><input type="checkbox" id="memPause"> Pausieren</label>
-      <button type="button" id="memClear" class="danger">Alles löschen</button></div>
-    <p class="lead">Was sich Aura über dich und deinen Rechner gemerkt hat, mit Herkunft: selbst gesagt, gelernt, übernommen oder von dir bearbeitet.
-      Zu jeder Anfrage nutzt Aura nur die passenden Einträge. Passwörter und Kontodaten speichert Aura nie.
-      Im Chat kannst du „Inkognito“ einschalten, dann merkt sich Aura aus diesem Chat nichts.</p>
+    <div class="head"><h1 data-i18n="zentrale.nav.memory">Memory</h1><span class="grow"></span><span id="memStatus" class="muted small"></span>
+      <label class="check"><input type="checkbox" id="memPause"> <span data-i18n="zentrale.memory.pause">Pause</span></label>
+      <button type="button" id="memClear" class="danger" data-i18n="zentrale.memory.clearAll">Delete all</button></div>
+    <p class="lead" data-i18n="zentrale.memory.lead">What Aura has remembered about you and your computer. Aura only pulls relevant entries per request and never stores passwords or account credentials.</p>
     <div id="memList" class="list"></div>
   </section>
 
-  <!-- Protokoll -->
+  <!-- Activity Log -->
   <section id="log" class="page hidden">
-    <div class="head"><h1>Aktionsprotokoll</h1><span class="grow"></span><button type="button" data-open="log">Datei im Ordner zeigen (v1)</button><button type="button" id="reloadLog">Aktualisieren</button></div>
-    <p class="lead">Alles, was Aura als Agent getan hat, neueste zuerst.</p>
+    <div class="head"><h1 data-i18n="zentrale.nav.log">Activity Log</h1><span class="grow"></span><button type="button" data-open="log" data-i18n="zentrale.log.openFile">Show file in folder (v1)</button><button type="button" id="reloadLog" data-i18n="zentrale.log.refresh">Refresh</button></div>
+    <p class="lead" data-i18n="zentrale.log.lead">Everything Aura has done as an agent, newest first.</p>
     <h3>Agent v2</h3>
     <div id="auditList"></div>
     <h3>Agent v1</h3>
     <div id="logList"></div>
   </section>
 
-  <!-- Systemprüfung -->
+  <!-- System Check -->
   <section id="doctor" class="page hidden">
-    <div class="head"><h1>Systemprüfung</h1><span class="grow"></span><button type="button" id="runDoctor" class="primary">Erneut prüfen</button></div>
-    <p class="lead">Prüft, ob alles da ist, was der Agent für seine Fähigkeiten braucht.</p>
+    <div class="head"><h1 data-i18n="zentrale.nav.doctor">System Check</h1><span class="grow"></span><button type="button" id="runDoctor" class="primary" data-i18n="zentrale.doctor.run">Check again</button></div>
+    <p class="lead" data-i18n="zentrale.doctor.lead">Checks whether everything the agent needs is available and working.</p>
     <div id="doctorList"></div>
   </section>
 
-  <!-- Chats -->
+  <!-- Saved Chats -->
   <section id="chats" class="page hidden">
-    <div class="head"><h1>Gespeicherte Chats</h1><span class="grow"></span><button type="button" id="deleteAllChats" class="danger hidden">Alle löschen</button></div>
-    <p class="lead">Klicke auf einen Chat, um ihn direkt hier in der Zentrale zu öffnen und weiterzuschreiben.</p>
+    <div class="head"><h1 data-i18n="zentrale.chats.title">Saved Chats</h1><span class="grow"></span><button type="button" id="deleteAllChats" class="danger hidden" data-i18n="zentrale.memory.clearAll">Delete all</button></div>
+    <p class="lead" data-i18n="zentrale.chats.lead">Click a chat to open and continue it directly here in Zentrale.</p>
     <div id="chatList" class="list"></div>
   </section>
 </main>
 
-<!-- Natives Feedback-Modal (<dialog closedby="any">) -->
+<!-- Native Feedback Modal -->
 <dialog id="feedbackDialog" class="native-dlg" closedby="any" aria-labelledby="fbHeading">
   <form id="feedbackForm">
     <div class="native-dlg-head">
-      <h1 id="fbHeading">Feedback an Aura senden</h1>
-      <button type="button" id="fbCloseBtn" class="icon-btn" aria-label="Dialog schließen">✕</button>
+      <h1 id="fbHeading" data-i18n="zentrale.fb.heading">Send feedback to Aura</h1>
+      <button type="button" id="fbCloseBtn" class="icon-btn" aria-label="Close dialog">✕</button>
     </div>
-    <p class="small muted" style="margin:0 0 12px">Dein Feedback landet direkt in der Aura Admin Console (oder als Fallback auf GitHub bzw. zum Kopieren).</p>
+    <p class="small muted" style="margin:0 0 12px" data-i18n="zentrale.fb.desc">Your feedback goes directly to the Aura Admin Console (or falls back to GitHub / clipboard).</p>
     <fieldset class="fb-fieldset">
-      <legend>Worum geht es?</legend>
+      <legend data-i18n="zentrale.fb.legend">What is it about?</legend>
       <div class="fb-radios">
-        <label class="fb-radio"><input type="radio" name="fbKind" value="bug" checked> Fehler melden</label>
-        <label class="fb-radio"><input type="radio" name="fbKind" value="feature"> Idee / Wunsch</label>
-        <label class="fb-radio"><input type="radio" name="fbKind" value="feedback"> Rückmeldung</label>
+        <label class="fb-radio"><input type="radio" name="fbKind" value="bug" checked> <span data-i18n="zentrale.fb.bug">Report a bug</span></label>
+        <label class="fb-radio"><input type="radio" name="fbKind" value="feature"> <span data-i18n="zentrale.fb.feature">Idea / feature request</span></label>
+        <label class="fb-radio"><input type="radio" name="fbKind" value="feedback"> <span data-i18n="zentrale.fb.feedback">General feedback</span></label>
       </div>
     </fieldset>
-    <label for="fbTitleInput">Kurzer Betreff (optional)</label>
-    <input id="fbTitleInput" name="fbTitle" type="text" placeholder="z. B. Kopfhörer-Verbindung unter Windows 11" maxlength="120">
-    <label for="fbMessage">Beschreibung <span aria-hidden="true">*</span></label>
-    <textarea id="fbMessage" name="fbMessage" rows="5" required placeholder="Was hat gut geklappt, was hat gehakt oder was fehlt dir noch?" autofocus></textarea>
+    <label for="fbTitleInput" data-i18n="zentrale.fb.titleLabel">Short subject (optional)</label>
+    <input id="fbTitleInput" name="fbTitle" type="text" data-i18n-placeholder="zentrale.fb.titlePlaceholder" placeholder="e.g. Bluetooth headphones on Windows 11" maxlength="120">
+    <label for="fbMessage" data-i18n="zentrale.fb.msgLabel">Description *</label>
+    <textarea id="fbMessage" name="fbMessage" rows="5" required data-i18n-placeholder="zentrale.fb.msgPlaceholder" placeholder="What worked well, what broke, or what is missing?" autofocus></textarea>
     <label class="check" style="margin-top:10px">
       <input type="checkbox" id="fbSysInfo" name="fbSysInfo" checked>
-      <span>Harmlose Systeminfos anhängen (Aura-Version, Betriebssystem, Modell, RAM/VRAM – keine Schlüssel)</span>
+      <span data-i18n="zentrale.fb.sysInfo">Attach harmless system info (Aura version, OS, model, RAM/VRAM — no keys)</span>
     </label>
     <label class="check" style="margin-top:6px">
       <input type="checkbox" id="fbAttachTrace" name="fbAttachTrace">
-      <span>Aktuellen Chat-Verlauf (automatisch geschwärzt) als Diagnose-Protokoll anhängen</span>
+      <span data-i18n="zentrale.fb.trace">Attach current chat history (automatically redacted) as diagnostic log</span>
     </label>
     <div id="fbStatus" class="small" role="status" aria-live="polite" style="min-height:18px;margin-top:8px"></div>
     <div class="dlg-actions" style="margin-top:12px">
-      <button type="button" id="fbCopyBtn">Text kopieren</button>
+      <button type="button" id="fbCopyBtn" data-i18n="zentrale.fb.copy">Copy text</button>
       <span class="grow"></span>
-      <button type="button" id="fbCancelBtn">Abbrechen</button>
-      <button type="submit" id="fbSubmitBtn" class="primary">Feedback senden</button>
+      <button type="button" id="fbCancelBtn" data-i18n="common.cancel">Cancel</button>
+      <button type="submit" id="fbSubmitBtn" class="primary" data-i18n="zentrale.fb.submit">Send feedback</button>
     </div>
   </form>
 </dialog>
 
 <!-- Dialog -->
 <div id="dlg" class="dlg hidden"><div class="dlg-box"><h2 id="dlgTitle"></h2><div id="dlgBody"></div>
-  <div class="dlg-actions"><span id="dlgError" class="bad small"></span><span class="grow"></span><button type="button" id="dlgCancel">Abbrechen</button><button type="button" id="dlgOk" class="primary">Speichern</button></div></div></div>
+  <div class="dlg-actions"><span id="dlgError" class="bad small"></span><span class="grow"></span><button type="button" id="dlgCancel" data-i18n="common.cancel">Cancel</button><button type="button" id="dlgOk" class="primary" data-i18n="common.save">Save</button></div></div></div>
 
-<!-- Browser: Zugang abgelaufen -->
-<div id="noAccess" class="dlg hidden"><div class="dlg-box"><h2>Kein Zugang</h2>
-  <p>Diese Seite braucht einen frischen Zugangslink. Öffne sie über Aura: Tray-Symbol → „Aura Zentrale im Browser“, oder in der Zentrale „Im Browser öffnen“.</p>
-  <p class="muted small">Der Link gilt nur, solange Aura läuft, und wird bei jedem Start neu erzeugt.</p></div></div>
+<!-- Browser: access expired -->
+<div id="noAccess" class="dlg hidden"><div class="dlg-box"><h2 data-i18n="zentrale.noAccess.title">No access</h2>
+  <p data-i18n="zentrale.noAccess.desc">This page needs a fresh access link. Open it from Aura: tray icon → "Aura Zentrale in browser", or "Open in browser" in Zentrale.</p>
+  <p class="muted small" data-i18n="zentrale.noAccess.hint">The link is only valid while Aura is running and is regenerated on every start.</p></div></div>
 
 <script src="i18n.js"></script>
 <script src="web-shim.js"></script>
