@@ -99,3 +99,60 @@ test('registry results are summarised for the agent', () => {
   assert.strictEqual(r.results[0].description.length, 300);
   assert.deepStrictEqual(c.registrySummary({ error: 'offline' }), { results: [], error: 'offline' });
 });
+
+test('expanded official MCP catalog includes finance, productivity, and dev connectors', () => {
+  const expectedIds = [
+    'stripe',
+    'paypal',
+    'alphavantage',
+    'coingecko',
+    'notion',
+    'linear',
+    'asana',
+    'hubspot',
+    'figma',
+    'sentry',
+    'supabase',
+    'cloudflare',
+    'vercel',
+    'context7'
+  ];
+  for (const id of expectedIds) {
+    const entry = c.byId(id);
+    assert.ok(entry, `catalog should contain ${id}`);
+    assert.strictEqual(entry.status, 'available');
+    assert.ok(
+      entry.config && entry.config.url && entry.config.url.startsWith('https://'),
+      `${id} uses https remote URL`
+    );
+  }
+  // Free public no-auth connector (CoinGecko) builds config cleanly with no credentials:
+  const cgCfg = c.configFor(
+    c.byId('coingecko'),
+    {},
+    (k) => k,
+    () => {}
+  );
+  assert.strictEqual(cgCfg.url, 'https://mcp.coingecko.com/mcp');
+  // Bearer token connector (Cloudflare) puts token into vault reference:
+  const stored = [];
+  const cfCfg = c.configFor(
+    c.byId('cloudflare'),
+    { CLOUDFLARE_API_TOKEN: 'cf_test_token' },
+    (k) => `CF_${k}`,
+    (name, value) => stored.push({ name, value })
+  );
+  assert.strictEqual(cfCfg.headers.Authorization, 'Bearer ${secret:CF_CLOUDFLARE_API_TOKEN}');
+  assert.deepStrictEqual(stored, [{ name: 'CF_CLOUDFLARE_API_TOKEN', value: 'cf_test_token' }]);
+});
+
+test('language setting defaults to English and uses a dropdown in Settings and Zentrale', () => {
+  const fs = require('fs');
+  const path = require('path');
+  const settingsHtml = fs.readFileSync(path.join(__dirname, '..', 'src', 'renderer', 'settings.html'), 'utf8');
+  const zentraleHtml = fs.readFileSync(path.join(__dirname, '..', 'src', 'renderer', 'zentrale.html'), 'utf8');
+  assert.match(settingsHtml, /<select id="language">[\s\S]*<option value="English">English/);
+  assert.match(zentraleHtml, /<select id="cfgLanguage">[\s\S]*<option value="English">English/);
+  assert.match(settingsHtml, /<option value="Deutsch">Deutsch<\/option>/);
+  assert.match(zentraleHtml, /<option value="Deutsch">Deutsch<\/option>/);
+});

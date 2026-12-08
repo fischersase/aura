@@ -28,7 +28,10 @@ function status(el, text, ok) {
 async function load() {
   const s = await window.api.getSettings();
   FIELDS.forEach((f) => {
-    $(f).value = s[f] != null ? String(s[f]) : '';
+    const el = $(f);
+    const val = s[f] != null ? String(s[f]) : '';
+    el.value = val;
+    if (f === 'language' && !el.value) el.value = 'English';
   });
   $('versionLine').textContent = `Version ${s.version}` + (s.session ? ` · Linux (${s.session})` : '');
   $('autostart').checked = !!s.autostart;

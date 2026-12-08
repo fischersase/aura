@@ -250,6 +250,585 @@
         "workspace_drive_read": "T0",
         "*": "T2"
       }
+    },
+    {
+      "id": "stripe",
+      "title": "Stripe (Zahlungen & Finanzen)",
+      "description": "Offizieller Stripe MCP-Server: Zahlungen, Rechnungen, Kunden, Abos, Produkte, Rückerstattungen und Kontostände abfragen und verwalten.",
+      "keywords": [
+        "stripe",
+        "finanzen",
+        "finance",
+        "zahlung",
+        "zahlungen",
+        "payment",
+        "rechnung",
+        "rechnungen",
+        "invoice",
+        "abo",
+        "subscription",
+        "umsatz",
+        "revenue"
+      ],
+      "publisher": "Stripe",
+      "verified": "aura",
+      "status": "available",
+      "homepage": "https://docs.stripe.com/mcp",
+      "review": {
+        "date": "2026-12-08",
+        "source": "Official Stripe Remote MCP Server (OAuth 2.1, hosted by Stripe)",
+        "tools": "retrieve_*/list_*/search_*/fetch_* read (T0); create_*/update_*/cancel_*/finalize_*/refund_* write (T2)"
+      },
+      "config": {
+        "url": "https://mcp.stripe.com",
+        "auth": "oauth"
+      },
+      "credentials": [],
+      "setup": [
+        "Auf „Anmelden“ klicken: der Browser öffnet die offizielle Stripe-Anmeldeseite.",
+        "Mit deinem Stripe-Konto anmelden und die gewünschten Berechtigungen für Aura freigeben."
+      ],
+      "tiers": {
+        "retrieve_*": "T0",
+        "list_*": "T0",
+        "search_*": "T0",
+        "fetch_*": "T0",
+        "get_*": "T0",
+        "*": "T2"
+      }
+    },
+    {
+      "id": "paypal",
+      "title": "PayPal (Zahlungen & Rechnungen)",
+      "description": "Offizieller PayPal MCP-Server: Bestellungen, Rechnungen, Transaktionen, Versandstatus, Streitfälle und Rückerstattungen verwalten.",
+      "keywords": [
+        "paypal",
+        "finanzen",
+        "finance",
+        "zahlung",
+        "zahlungen",
+        "payment",
+        "rechnung",
+        "invoice",
+        "transaktion",
+        "refund"
+      ],
+      "publisher": "PayPal",
+      "verified": "aura",
+      "status": "available",
+      "homepage": "https://mcp.paypal.com",
+      "review": {
+        "date": "2026-12-08",
+        "source": "Official PayPal Remote MCP Server (OAuth 2.1, hosted by PayPal)",
+        "tools": "get_*/list_*/show_* read (T0); create_*/send_*/capture_*/refund_*/cancel_* write (T2)"
+      },
+      "config": {
+        "url": "https://mcp.paypal.com/mcp",
+        "auth": "oauth"
+      },
+      "credentials": [],
+      "setup": [
+        "Auf „Anmelden“ klicken: der Browser öffnet die offizielle PayPal-Anmeldeseite.",
+        "Mit deinem PayPal-Konto anmelden und den Zugriff für Aura freigeben."
+      ],
+      "tiers": {
+        "get_*": "T0",
+        "list_*": "T0",
+        "show_*": "T0",
+        "search_*": "T0",
+        "*": "T2"
+      }
+    },
+    {
+      "id": "alphavantage",
+      "title": "Alpha Vantage (Aktien, ETFs, Devisen & Börse)",
+      "description": "Offizieller Alpha Vantage MCP-Server: Live-Aktienkurse, historische Charts, Bilanzen, Quartalszahlen, Devisen, Krypto und technische Indikatoren.",
+      "keywords": [
+        "aktien",
+        "aktie",
+        "stocks",
+        "stock",
+        "etf",
+        "börse",
+        "finanzen",
+        "finance",
+        "depot",
+        "kurs",
+        "kurse",
+        "forex",
+        "devisen",
+        "alphavantage",
+        "earnings"
+      ],
+      "publisher": "Alpha Vantage",
+      "verified": "aura",
+      "status": "available",
+      "homepage": "https://mcp.alphavantage.co",
+      "review": {
+        "date": "2026-12-08",
+        "source": "Official Alpha Vantage Remote MCP Server (hosted by Alpha Vantage)",
+        "tools": "All market/financial data lookup tools are read-only (T0)"
+      },
+      "config": {
+        "url": "https://mcp.alphavantage.co/mcp",
+        "auth": "oauth"
+      },
+      "credentials": [],
+      "setup": [
+        "Auf „Anmelden“ klicken und den Alpha-Vantage-Zugang (kostenloser Free-Tier verfügbar) im Browser verbinden."
+      ],
+      "tiers": {
+        "*": "T0"
+      }
+    },
+    {
+      "id": "coingecko",
+      "title": "CoinGecko (Krypto-Kurse & Marktdaten)",
+      "description": "Offizieller CoinGecko MCP-Server (kostenlos ohne API-Key): Echtzeit-Kryptokurse, Marktkapitalisierung, Charts, Trends und Coin-Vergleiche.",
+      "keywords": [
+        "coingecko",
+        "krypto",
+        "crypto",
+        "bitcoin",
+        "btc",
+        "ethereum",
+        "eth",
+        "finanzen",
+        "finance",
+        "kurs",
+        "coins",
+        "token"
+      ],
+      "publisher": "CoinGecko",
+      "verified": "aura",
+      "status": "available",
+      "homepage": "https://docs.coingecko.com/docs/mcp-server",
+      "review": {
+        "date": "2026-12-08",
+        "source": "Official CoinGecko Public Remote MCP Server (read-only market data, no key required)",
+        "tools": "All CoinGecko price, chart, trending and market lookup tools are read-only (T0)"
+      },
+      "config": {
+        "url": "https://mcp.coingecko.com/mcp"
+      },
+      "credentials": [],
+      "setup": [
+        "Einfach auf „Verbinden“ klicken – der offizielle CoinGecko-Endpunkt funktioniert direkt kostenlos ohne Passwort oder API-Key."
+      ],
+      "tiers": {
+        "*": "T0"
+      }
+    },
+    {
+      "id": "notion",
+      "title": "Notion (Notizen, Wiki & Datenbanken)",
+      "description": "Offizieller Notion MCP-Server: Seiten und Datenbanken durchsuchen, lesen, anlegen und aktualisieren.",
+      "keywords": [
+        "notion",
+        "notizen",
+        "notes",
+        "wiki",
+        "docs",
+        "datenbank",
+        "database",
+        "wissen"
+      ],
+      "publisher": "Notion",
+      "verified": "aura",
+      "status": "available",
+      "homepage": "https://developers.notion.com/docs/mcp",
+      "review": {
+        "date": "2026-12-08",
+        "source": "Official Notion Remote MCP Server (OAuth 2.1, hosted by Notion)",
+        "tools": "search/fetch/get*/list*/query* read (T0); create*/update*/append*/move*/delete* write (T2)"
+      },
+      "config": {
+        "url": "https://mcp.notion.com/mcp",
+        "auth": "oauth"
+      },
+      "credentials": [],
+      "setup": [
+        "Auf „Anmelden“ klicken: der Browser öffnet die offizielle Notion-Anmeldeseite.",
+        "Workspace auswählen und die Seiten freigeben, auf die Aura zugreifen darf."
+      ],
+      "tiers": {
+        "search*": "T0",
+        "fetch*": "T0",
+        "get*": "T0",
+        "list*": "T0",
+        "query*": "T0",
+        "notion-search": "T0",
+        "notion-fetch": "T0",
+        "notion-get-*": "T0",
+        "*": "T2"
+      }
+    },
+    {
+      "id": "linear",
+      "title": "Linear (Issues & Produkt-Planung)",
+      "description": "Offizieller Linear MCP-Server: Issues, Projekte, Zyklen und Teams durchsuchen, erstellen, kommentieren und aktualisieren.",
+      "keywords": [
+        "linear",
+        "issue",
+        "issues",
+        "ticket",
+        "sprint",
+        "cycle",
+        "projekt",
+        "roadmap"
+      ],
+      "publisher": "Linear",
+      "verified": "aura",
+      "status": "available",
+      "homepage": "https://linear.app/docs/mcp",
+      "review": {
+        "date": "2026-12-08",
+        "source": "Official Linear Remote MCP Server (OAuth 2.1, hosted by Linear)",
+        "tools": "get_*/list_*/search_* read (T0); create_*/update_*/delete_* write (T2)"
+      },
+      "config": {
+        "url": "https://mcp.linear.app/mcp",
+        "auth": "oauth"
+      },
+      "credentials": [],
+      "setup": [
+        "Auf „Anmelden“ klicken und im Browser mit deinem Linear-Konto verbinden."
+      ],
+      "tiers": {
+        "get_*": "T0",
+        "list_*": "T0",
+        "search_*": "T0",
+        "*": "T2"
+      }
+    },
+    {
+      "id": "asana",
+      "title": "Asana (Aufgaben & Projekte)",
+      "description": "Offizieller Asana MCP v2 Server: Aufgaben, Projekte, Portfolios und Team-Aktivitäten abfragen und verwalten.",
+      "keywords": [
+        "asana",
+        "aufgaben",
+        "tasks",
+        "todo",
+        "projekt",
+        "project",
+        "portfolio"
+      ],
+      "publisher": "Asana",
+      "verified": "aura",
+      "status": "available",
+      "homepage": "https://developers.asana.com/docs/mcp-server",
+      "review": {
+        "date": "2026-12-08",
+        "source": "Official Asana Remote MCP v2 Server (OAuth, hosted by Asana)",
+        "tools": "get_*/list_*/search_* read (T0); create_*/update_*/delete_* write (T2)"
+      },
+      "config": {
+        "url": "https://mcp.asana.com/v2/mcp",
+        "auth": "oauth"
+      },
+      "credentials": [],
+      "setup": [
+        "Auf „Anmelden“ klicken und im Browser mit deinem Asana-Konto anmelden."
+      ],
+      "tiers": {
+        "get_*": "T0",
+        "list_*": "T0",
+        "search_*": "T0",
+        "*": "T2"
+      }
+    },
+    {
+      "id": "hubspot",
+      "title": "HubSpot (CRM, Kontakte & Deals)",
+      "description": "Offizieller HubSpot MCP-Server: Kontakte, Unternehmen, Deals, Tickets und Notizen im CRM suchen, lesen und pflegen.",
+      "keywords": [
+        "hubspot",
+        "crm",
+        "kontakte",
+        "contacts",
+        "deals",
+        "sales",
+        "vertrieb",
+        "kunden"
+      ],
+      "publisher": "HubSpot",
+      "verified": "aura",
+      "status": "available",
+      "homepage": "https://developers.hubspot.com/mcp",
+      "review": {
+        "date": "2026-12-08",
+        "source": "Official HubSpot Remote MCP Server (OAuth 2.1 PKCE, hosted by HubSpot)",
+        "tools": "get_*/list_*/search_* read (T0); create_*/update_*/delete_* write (T2)"
+      },
+      "config": {
+        "url": "https://mcp.hubspot.com",
+        "auth": "oauth"
+      },
+      "credentials": [],
+      "setup": [
+        "Auf „Anmelden“ klicken und im Browser deinen HubSpot-Account freigeben."
+      ],
+      "tiers": {
+        "get_*": "T0",
+        "list_*": "T0",
+        "search_*": "T0",
+        "*": "T2"
+      }
+    },
+    {
+      "id": "figma",
+      "title": "Figma (Designs & Komponenten)",
+      "description": "Offizieller Figma MCP-Server: Designs, Frames, Komponenten, Variablen und Styles direkt aus Figma auslesen.",
+      "keywords": [
+        "figma",
+        "design",
+        "ui",
+        "ux",
+        "komponenten",
+        "layout",
+        "prototyp"
+      ],
+      "publisher": "Figma",
+      "verified": "aura",
+      "status": "available",
+      "homepage": "https://developers.figma.com/docs/figma-mcp-server/",
+      "review": {
+        "date": "2026-12-08",
+        "source": "Official Figma Remote MCP Server (OAuth, hosted by Figma)",
+        "tools": "get_*/list_*/search_* read (T0); write/modify tools (T2)"
+      },
+      "config": {
+        "url": "https://mcp.figma.com/mcp",
+        "auth": "oauth"
+      },
+      "credentials": [],
+      "setup": [
+        "Auf „Anmelden“ klicken und im Browser mit deinem Figma-Konto anmelden."
+      ],
+      "tiers": {
+        "get_*": "T0",
+        "list_*": "T0",
+        "search_*": "T0",
+        "*": "T2"
+      }
+    },
+    {
+      "id": "sentry",
+      "title": "Sentry (Fehler- & Performance-Monitoring)",
+      "description": "Offizieller Sentry MCP-Server: Produktionsfehler, Stacktraces, Releases und Performance-Probleme analysieren und triagieren.",
+      "keywords": [
+        "sentry",
+        "fehler",
+        "error",
+        "errors",
+        "crash",
+        "monitoring",
+        "stacktrace",
+        "logs"
+      ],
+      "publisher": "Sentry",
+      "verified": "aura",
+      "status": "available",
+      "homepage": "https://docs.sentry.io/product/sentry-mcp/",
+      "review": {
+        "date": "2026-12-08",
+        "source": "Official Sentry Remote MCP Server (OAuth, hosted by Sentry)",
+        "tools": "get_*/list_*/search_*/find_* read (T0); update_*/resolve_*/create_* write (T2)"
+      },
+      "config": {
+        "url": "https://mcp.sentry.dev/mcp",
+        "auth": "oauth"
+      },
+      "credentials": [],
+      "setup": [
+        "Auf „Anmelden“ klicken und im Browser dein Sentry-Konto verbinden."
+      ],
+      "tiers": {
+        "get_*": "T0",
+        "list_*": "T0",
+        "search_*": "T0",
+        "find_*": "T0",
+        "*": "T2"
+      }
+    },
+    {
+      "id": "supabase",
+      "title": "Supabase (Datenbank, SQL & Edge Functions)",
+      "description": "Offizieller Supabase MCP-Server: Tabellen & Schemas prüfen, SQL ausführen, Migrationen, Logs und Edge Functions verwalten.",
+      "keywords": [
+        "supabase",
+        "postgres",
+        "postgresql",
+        "sql",
+        "datenbank",
+        "database",
+        "backend"
+      ],
+      "publisher": "Supabase",
+      "verified": "aura",
+      "status": "available",
+      "homepage": "https://supabase.com/docs/guides/getting-started/mcp",
+      "review": {
+        "date": "2026-12-08",
+        "source": "Official Supabase Remote MCP Server (OAuth 2.1, hosted by Supabase)",
+        "tools": "list_*/get_*/search_* read (T0); execute_sql/apply_migration/deploy_*/create_*/delete_* write (T2)"
+      },
+      "config": {
+        "url": "https://mcp.supabase.com/mcp",
+        "auth": "oauth"
+      },
+      "credentials": [],
+      "setup": [
+        "Auf „Anmelden“ klicken und im Browser mit deinem Supabase-Konto anmelden."
+      ],
+      "tiers": {
+        "list_*": "T0",
+        "get_*": "T0",
+        "search_*": "T0",
+        "*": "T2"
+      }
+    },
+    {
+      "id": "cloudflare",
+      "title": "Cloudflare (DNS, Workers, R2 & Zero Trust)",
+      "description": "Offizieller Cloudflare MCP-Server: DNS-Einträge, Workers, KV/D1/R2-Speicher und Logs über deinen Cloudflare API-Token verwalten.",
+      "keywords": [
+        "cloudflare",
+        "dns",
+        "domain",
+        "workers",
+        "r2",
+        "kv",
+        "d1",
+        "cdn",
+        "cloud"
+      ],
+      "publisher": "Cloudflare",
+      "verified": "aura",
+      "status": "available",
+      "homepage": "https://developers.cloudflare.com/agents/model-context-protocol/mcp-servers-for-cloudflare/",
+      "review": {
+        "date": "2026-12-08",
+        "source": "Official Cloudflare Remote MCP Server (hosted by Cloudflare, Bearer API Token)",
+        "tools": "get_*/list_*/search_* read (T0); create_*/update_*/delete_*/deploy_* write (T2)"
+      },
+      "config": {
+        "url": "https://mcp.cloudflare.com/mcp",
+        "headers": {
+          "Authorization": "Bearer ${credential:CLOUDFLARE_API_TOKEN}"
+        }
+      },
+      "credentials": [
+        {
+          "name": "CLOUDFLARE_API_TOKEN",
+          "label": "Cloudflare API-Token",
+          "kind": "api-token",
+          "secret": true,
+          "tokenUrl": "https://dash.cloudflare.com/profile/api-tokens",
+          "help": [
+            "Link öffnen und bei Cloudflare anmelden.",
+            "„Create Token“ wählen und nur die benötigten Berechtigungen (z. B. Zone/DNS oder Workers) freigeben.",
+            "Token kopieren und hier einfügen."
+          ]
+        }
+      ],
+      "setup": [
+        "Cloudflare API-Token anlegen, hier einfügen und auf „Verbinden“ klicken."
+      ],
+      "tiers": {
+        "get_*": "T0",
+        "list_*": "T0",
+        "search_*": "T0",
+        "*": "T2"
+      }
+    },
+    {
+      "id": "vercel",
+      "title": "Vercel (Deployments, Logs & Hosting)",
+      "description": "Offizieller Vercel MCP-Server: Deployments, Build-Logs, Projekte, Domains und Analytics direkt prüfen und verwalten.",
+      "keywords": [
+        "vercel",
+        "deployment",
+        "hosting",
+        "nextjs",
+        "frontend",
+        "logs",
+        "cloud"
+      ],
+      "publisher": "Vercel",
+      "verified": "aura",
+      "status": "available",
+      "homepage": "https://vercel.com/docs/mcp/vercel-mcp",
+      "review": {
+        "date": "2026-12-08",
+        "source": "Official Vercel Remote MCP Server (OAuth, hosted by Vercel)",
+        "tools": "get_*/list_*/search_* read (T0); deploy_*/create_*/update_*/delete_* write (T2)"
+      },
+      "config": {
+        "url": "https://mcp.vercel.com",
+        "auth": "oauth"
+      },
+      "credentials": [],
+      "setup": [
+        "Auf „Anmelden“ klicken und im Browser mit deinem Vercel-Konto anmelden."
+      ],
+      "tiers": {
+        "get_*": "T0",
+        "list_*": "T0",
+        "search_*": "T0",
+        "*": "T2"
+      }
+    },
+    {
+      "id": "context7",
+      "title": "Context7 (Aktuelle Entwickler-Doku · Upstash)",
+      "description": "Offizieller Context7 MCP-Server: Lädt tagesaktuelle, versionsgenaue API-Dokumentation und Code-Beispiele für Frameworks & Bibliotheken.",
+      "keywords": [
+        "context7",
+        "upstash",
+        "doku",
+        "docs",
+        "documentation",
+        "bibliothek",
+        "library",
+        "code",
+        "api"
+      ],
+      "publisher": "Upstash",
+      "verified": "aura",
+      "status": "available",
+      "homepage": "https://context7.com",
+      "review": {
+        "date": "2026-12-08",
+        "source": "Official Context7 Remote MCP Server by Upstash (read-only docs lookup, free API key)",
+        "tools": "resolve-library-id / get-library-docs / query-docs are strictly read-only (T0)"
+      },
+      "config": {
+        "url": "https://mcp.context7.com/mcp",
+        "headers": {
+          "Authorization": "Bearer ${credential:CONTEXT7_API_KEY}"
+        }
+      },
+      "credentials": [
+        {
+          "name": "CONTEXT7_API_KEY",
+          "label": "Context7 API-Key (kostenloser Free-Tier)",
+          "kind": "api-token",
+          "secret": true,
+          "tokenUrl": "https://context7.com/dashboard",
+          "help": [
+            "Link öffnen, kostenlos im Context7-Dashboard anmelden und einen API-Key erstellen.",
+            "Den API-Key kopieren und hier einfügen."
+          ]
+        }
+      ],
+      "setup": [
+        "Kostenlosen Context7 API-Key eintragen und auf „Verbinden“ klicken."
+      ],
+      "tiers": {
+        "*": "T0"
+      }
     }
   ]
 }

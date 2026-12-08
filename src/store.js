@@ -6,11 +6,26 @@ const path = require('path');
 const { app, safeStorage } = require('electron');
 const { protectionOf, assertStorable, enableWeakIfAllowed } = require('./keystore');
 
+const SUPPORTED_LANGUAGES = [
+  'English',
+  'Deutsch',
+  'Español',
+  'Français',
+  'Italiano',
+  'Português',
+  'Nederlands',
+  'Polski',
+  'Türkçe',
+  'Русский',
+  'Українська',
+  'العربية',
+  'हिन्दी',
+  '中文 (简体)',
+  '日本語',
+  '한국어'
+];
+
 function defaultLanguage() {
-  try {
-    const loc = Intl.DateTimeFormat().resolvedOptions().locale || '';
-    if (/^de\b/i.test(loc)) return 'Deutsch';
-  } catch {}
   return 'English';
 }
 
@@ -245,6 +260,7 @@ const isLocal = () => load().provider === 'ollama';
 const ready = () => isLocal() || !!getApiKey();
 
 module.exports = {
+  SUPPORTED_LANGUAGES,
   DEFAULTS,
   DEFAULT_PROFILE,
   VALID_PERMISSION_PRESETS,
