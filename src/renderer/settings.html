@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="color-scheme" content="dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
-<title>Aura – Einstellungen</title>
+<title data-i18n="settings.title">Aura – Settings</title>
 <style>
   :root { --bg: #0e0e10; --card: #1e1f20; --text: #e3e3e3; --muted: #8e918f; --blue: #a8c7fa; --line: rgba(255,255,255,.08);
     font-family: "Google Sans", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; color-scheme: dark; --link: #a8c7fa;
@@ -49,35 +49,35 @@
 <main>
   <h1><img src="../../assets/icon.png" alt="">Aura</h1>
   <p class="hint" id="versionLine" style="margin:-2px 0 8px"></p>
-  <p class="lead">Dein Assistent im Googlebook-Stil: Chat, Live und Rambler, mit Gemini oder lokalen Modellen.</p>
+  <p class="lead" data-i18n="settings.lead">Your desktop AI assistant: Chat, Live and Rambler, powered by Gemini or local models.</p>
 
   <section>
-    <h2>KI-Modell</h2>
-    <label for="provider">Womit soll die App arbeiten?</label>
+    <h2 data-i18n="settings.secModel">AI Model</h2>
+    <label for="provider" data-i18n="settings.providerLabel">Which backend should Aura use?</label>
     <select id="provider">
-      <option value="gemini">Gemini (Google, per API-Key, kostet nach Nutzung)</option>
-      <option value="ollama">Lokal über Ollama (Gemma, Qwen, DeepSeek …, kostenlos, braucht gute Hardware)</option>
+      <option value="gemini" data-i18n="settings.providerGemini">Gemini (Google, via API key, pay-as-you-go)</option>
+      <option value="ollama" data-i18n="settings.providerOllama">Local via Ollama (Gemma, Qwen, DeepSeek …, free, needs capable hardware)</option>
     </select>
-    <label for="orchestratorMode">Echtzeit-Orchestrator</label>
+    <label for="orchestratorMode" data-i18n="settings.orchLabel">Real-time Orchestrator</label>
     <select id="orchestratorMode">
-      <option value="auto">Automatisch (Empfohlen · Sofort-Reflex für Geräteeinstellungen, Fast &amp; Reasoning-Routing)</option>
-      <option value="single">Klassisch (immer ein einzelnes Modell für alle Anfragen)</option>
+      <option value="auto" data-i18n="settings.orchAuto">Automatic (Recommended · Instant reflex for device settings, Fast &amp; Reasoning routing)</option>
+      <option value="single" data-i18n="settings.orchSingle">Classic (always use one single model for all requests)</option>
     </select>
-    <div class="check"><input id="localNanoRouter" type="checkbox"><label for="localNanoRouter" style="margin:0">Lokales Mini-Modell (FunctionGemma 270M, falls in Ollama installiert) für natürliche Gerätebefehle nutzen</label></div>
-    <div class="hint">Einfache Einstellungen wie Helligkeit, Lautstärke, Dunkelmodus oder Nachtlicht laufen direkt lokal in &lt; 50 ms; komplexe Aufgaben wechseln automatisch auf das Reasoning-Modell.</div>
+    <div class="check"><input id="localNanoRouter" type="checkbox"><label for="localNanoRouter" style="margin:0" data-i18n="settings.nanoLabel">Use local mini model (FunctionGemma 270M, if installed in Ollama) for natural device commands</label></div>
+    <div class="hint" data-i18n="settings.nanoHint">Simple settings like brightness, volume, dark mode or night light run locally in &lt; 50 ms; complex tasks automatically switch to the reasoning model.</div>
   </section>
 
   <section class="ol-only">
-    <h2>Lokale Modelle</h2>
+    <h2 data-i18n="settings.secLocal">Local Models</h2>
     <div id="ollamaBox"></div>
   </section>
 
   <section class="gem-only">
-    <h2>Gemini API</h2>
+    <h2 data-i18n="settings.secApi">Gemini API</h2>
     <label for="apiKey">API-Key</label>
     <div class="row">
       <input id="apiKey" type="password" placeholder="AIza…" spellcheck="false">
-      <button id="testKey">Testen</button>
+      <button id="testKey" data-i18n="common.test">Test</button>
     </div>
     <div id="keyStatus" class="status"></div>
     <div class="hint">
@@ -89,46 +89,46 @@
   </section>
 
   <section class="gem-only">
-    <h2>Kosten</h2>
+    <h2 data-i18n="settings.secCosts">Costs</h2>
     <div id="usageLine" class="status"></div>
-    <label for="monthlyBudgetUsd">Monatsbudget in USD (die App stoppt Anfragen, wenn es erreicht ist; 0 = kein Limit)</label>
+    <label for="monthlyBudgetUsd" data-i18n="settings.budgetLabel">Monthly budget in USD (Aura pauses requests when reached; 0 = unlimited)</label>
     <input id="monthlyBudgetUsd" type="text" inputmode="decimal">
     <div class="hint">Die App schätzt die Kosten anhand der verbrauchten Tokens. Die echten Zahlen und eine serverseitige Obergrenze findest du unter
       <a href="#" data-url="https://aistudio.google.com/spend">AI Studio → Spend</a> („Monthly spend cap“).</div>
   </section>
 
   <section>
-    <h2>Agent</h2>
-    <div class="check"><input id="agentEnabled" type="checkbox"><label for="agentEnabled" style="margin:0">Aura darf am PC handeln: Programme und Ordner öffnen, Dateien suchen und lesen, Befehle ausführen</label></div>
+    <h2 data-i18n="settings.secAgent">Agent</h2>
+    <div class="check"><input id="agentEnabled" type="checkbox"><label for="agentEnabled" style="margin:0" data-i18n="settings.agentLabel">Allow Aura to act on this PC: open apps &amp; folders, search and read files, run commands</label></div>
     <div class="hint">Lesende Aktionen laufen sofort. Alles, was etwas verändert (Befehle, Dateien schreiben, Programme per Datei starten), musst du im Aura-Fenster erst freigeben.
       Jede Aktion steht im Aktionsprotokoll.</div>
-    <label for="hotkeyStop">Notbremse (bricht den laufenden Auftrag ab; nur aktiv, solange Aura arbeitet)</label>
+    <label for="hotkeyStop" data-i18n="settings.hotkeyStop">Emergency stop (aborts running task; active only while Aura works)</label>
     <input id="hotkeyStop" class="hotkey" type="text" readonly>
-    <div class="row" style="margin-top:10px"><span></span><button id="openLog">Aktionsprotokoll öffnen</button></div>
+    <div class="row" style="margin-top:10px"><span></span><button id="openLog" data-i18n="settings.openLog">Open activity log</button></div>
   </section>
 
   <section>
-    <h2>Erweiterungen</h2>
+    <h2 data-i18n="settings.secExt">Extensions</h2>
     <div class="hint">Wie bei Claude Code oder Gemini CLI: eigene Anweisungen, Skills (Ordner mit <code>SKILL.md</code>, Format von agentskills.io)
       und MCP-Server (<code>mcp.json</code> im Format von Claude Desktop). Installiere nur Skills und Server aus Quellen, denen du vertraust.</div>
-    <div class="row" style="margin-top:10px"><button id="openZentrale" class="primary">Aura Zentrale öffnen</button></div>
+    <div class="row" style="margin-top:10px"><button id="openZentrale" class="primary" data-i18n="settings.openZentrale">Open Aura Zentrale</button></div>
     <div class="row" style="margin-top:10px">
-      <button id="openAgents">Anweisungen (AGENTS.md)</button>
-      <button id="openSkills">Skills-Ordner</button>
-      <button id="openMcp">MCP-Server</button>
+      <button id="openAgents" data-i18n="settings.openAgents">Instructions (AGENTS.md)</button>
+      <button id="openSkills" data-i18n="settings.openSkills">Skills folder</button>
+      <button id="openMcp" data-i18n="settings.openMcp">MCP Servers</button>
     </div>
     <div id="extStatus" class="status"></div>
-    <div class="row"><span></span><button id="reloadExt">Neu laden</button></div>
+    <div class="row"><span></span><button id="reloadExt" data-i18n="common.reload">Reload</button></div>
   </section>
 
   <section>
-    <h2>Tastenkürzel</h2>
-    <div class="hint">Feld anklicken und die gewünschte Kombination drücken. Rücktaste = Kürzel entfernen.</div>
-    <label for="hotkeyGemini">Aura öffnen / schließen</label>
+    <h2 data-i18n="settings.secShortcuts">Keyboard Shortcuts</h2>
+    <div class="hint" data-i18n="settings.shortcutsHint">Click a field and press your desired combination. Backspace = clear shortcut.</div>
+    <label for="hotkeyGemini" data-i18n="settings.hotkeyGemini">Open / close Aura</label>
     <input id="hotkeyGemini" class="hotkey" type="text" readonly>
-    <label for="hotkeyRambler">Rambler (im Textfeld diktieren, markierten Text umschreiben)</label>
+    <label for="hotkeyRambler" data-i18n="settings.hotkeyRambler">Rambler (dictate in text field, rewrite selection)</label>
     <input id="hotkeyRambler" class="hotkey" type="text" readonly>
-    <label for="hotkeyLive">Live mit Bildschirm</label>
+    <label for="hotkeyLive" data-i18n="settings.hotkeyLive">Live with screen</label>
     <input id="hotkeyLive" class="hotkey" type="text" readonly>
     <div id="hotkeyStatus" class="status"></div>
     <div id="linuxKeys" class="hint hidden">Linux: Falls ein Kürzel nicht greift (Wayland), lege es in den Systemeinstellungen als eigenes Tastenkürzel an,
@@ -137,24 +137,24 @@
   </section>
 
   <section class="gem-only">
-    <h2>Gemini-Modelle</h2>
-    <label for="chatModel">Schnelles Chat- &amp; Alltagsmodell (Stufe 2)</label>
+    <h2 data-i18n="settings.secGeminiModels">Gemini Models</h2>
+    <label for="chatModel" data-i18n="settings.chatModel">Fast chat &amp; everyday model (Stage 2)</label>
     <input id="chatModel" type="text" spellcheck="false">
-    <label for="reasoningModel">Reasoning-Modell für komplexe Aufgaben (Stufe 3)</label>
+    <label for="reasoningModel" data-i18n="settings.reasoningModel">Reasoning model for complex tasks (Stage 3)</label>
     <input id="reasoningModel" type="text" spellcheck="false" placeholder="gemini-2.5-pro">
-    <label for="liveModel">Live-Modell</label>
+    <label for="liveModel" data-i18n="settings.liveModel">Live model</label>
     <input id="liveModel" type="text" spellcheck="false">
-    <label for="ramblerModel">Rambler-Modell</label>
+    <label for="ramblerModel" data-i18n="settings.ramblerModel">Rambler model</label>
     <input id="ramblerModel" type="text" spellcheck="false">
-    <label for="dictationModel">Spracheingabe im Chat (Mikrofon-Knopf)</label>
+    <label for="dictationModel" data-i18n="settings.dictationModel">Voice input in chat (microphone button)</label>
     <input id="dictationModel" type="text" spellcheck="false" placeholder="gemini-3.5-flash-lite">
-    <label for="liveVoice">Live-Stimme (leer = Standard, z. B. Kore, Puck, Aoede)</label>
+    <label for="liveVoice" data-i18n="settings.liveVoice">Live voice (empty = default, e.g. Kore, Puck, Aoede)</label>
     <input id="liveVoice" type="text" spellcheck="false">
   </section>
 
   <section>
-    <h2>Sprache</h2>
-    <label for="language">Standard-Fallback-Sprache (Aura antwortet ansonsten immer in deiner Chat-Sprache)</label>
+    <h2 data-i18n="settings.secLanguage">Language</h2>
+    <label for="language" data-i18n="settings.languageLabel">App language &amp; default response language</label>
     <select id="language">
       <option value="English">English (Default)</option>
       <option value="Deutsch">Deutsch</option>
@@ -173,33 +173,34 @@
       <option value="日本語">日本語 (Japanese)</option>
       <option value="한국어">한국어 (Korean)</option>
     </select>
-    <label for="liveFps" class="gem-only">Bildschirmbilder pro Sekunde bei Live</label>
+    <label for="liveFps" class="gem-only" data-i18n="settings.liveFps">Live screen refresh rate</label>
     <select id="liveFps" class="gem-only">
-      <option value="0.5">0,5 (sparsam)</option>
-      <option value="1">1 (Standard)</option>
+      <option value="0.5">0.5</option>
+      <option value="1">1 (Default)</option>
       <option value="2">2</option>
     </select>
   </section>
 
   <section>
-    <h2>Darstellung und Start</h2>
-    <label for="panelCorner">Position des Aura-Fensters</label>
+    <h2 data-i18n="settings.secAppearance">Appearance &amp; Window</h2>
+    <label for="panelCorner" data-i18n="settings.panelCorner">Chat window corner</label>
     <select id="panelCorner">
-      <option value="bottom-right">Unten rechts</option>
-      <option value="bottom-left">Unten links</option>
-      <option value="top-right">Oben rechts</option>
-      <option value="top-left">Oben links</option>
+      <option value="bottom-right">Bottom right</option>
+      <option value="bottom-left">Bottom left</option>
+      <option value="top-right">Top right</option>
+      <option value="top-left">Top left</option>
     </select>
- <div class="check"><input id="glowStay" type="checkbox"><label for="glowStay" style="margin:0">Bildschirmrand leuchtet, solange Aura offen ist (sonst nur kurz)</label></div>
-    <div class="check"><input id="autostart" type="checkbox"><label for="autostart" style="margin:0">Beim Anmelden automatisch starten</label></div>
+    <div class="check"><input id="glowStay" type="checkbox"><label for="glowStay" style="margin:0" data-i18n="settings.glowStay">Keep screen edge glowing while window is open</label></div>
+    <div class="check"><input id="autostart" type="checkbox"><label for="autostart" style="margin:0" data-i18n="settings.autostart">Start automatically on login</label></div>
   </section>
 
   <footer>
-    <button id="close">Schließen</button>
-    <button id="save" class="primary">Speichern</button>
+    <button id="close" data-i18n="common.close">Close</button>
+    <button id="save" class="primary" data-i18n="common.save">Save</button>
   </footer>
   <div id="saveStatus" class="status" style="text-align:right"></div>
 </main>
+<script src="i18n.js"></script>
 <script src="ollama-ui.js"></script>
 <script src="settings.js"></script>
 </body>

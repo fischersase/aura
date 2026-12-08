@@ -5,7 +5,7 @@
 <meta name="color-scheme" content="dark light">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
 <meta name="referrer" content="no-referrer">
-<title>Aura Zentrale</title>
+<title data-i18n="zentrale.title">Aura Zentrale</title>
 <link rel="stylesheet" href="zentrale.css">
 </head>
 <body>
@@ -15,109 +15,109 @@
       <img src="../../assets/icon.png" alt="">
       <span>Aura</span>
     </button>
-    <button type="button" class="icon-btn" id="navSearchBtn" title="Connectors &amp; Skills durchsuchen">
+    <button type="button" class="icon-btn" id="navSearchBtn" data-i18n-title="zentrale.searchTitle" title="Search connectors &amp; skills">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
     </button>
   </div>
 
   <button type="button" id="navNewChat" class="new-chat-btn">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-    <span>Neuer Chat</span>
+    <span data-i18n="zentrale.newChat">New Chat</span>
   </button>
 
   <div class="nav-scroll">
     <div class="nav-group">
       <button type="button" data-page="chat" class="on">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-        <span>Chat</span>
+        <span data-i18n="zentrale.nav.chat">Chat</span>
       </button>
       <button type="button" data-page="overview">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-        <span>Übersicht</span>
+        <span data-i18n="zentrale.nav.overview">Overview</span>
       </button>
       <button type="button" data-page="tasks">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-        <span>Geplant</span>
+        <span data-i18n="zentrale.nav.tasks">Scheduled</span>
       </button>
       <button type="button" data-page="discover" id="navCustomize">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
-        <span>Anpassen</span>
+        <span data-i18n="zentrale.nav.discover">Customize</span>
       </button>
       <button type="button" data-page="settings">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.05 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-        <span>Einstellungen &amp; Modelle</span>
+        <span data-i18n="zentrale.nav.settings">Settings &amp; Models</span>
       </button>
     </div>
 
     <div class="nav-more-wrap">
       <button type="button" id="moreToggle" class="nav-more-btn" aria-expanded="false">
-        <span>Mehr</span>
+        <span data-i18n="zentrale.nav.more">More</span>
         <svg viewBox="0 0 24 24" class="chev" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
       </button>
       <div id="moreMenu" class="nav-sub hidden">
         <button type="button" data-page="servers">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><circle cx="7" cy="7" r="1"/><circle cx="7" cy="17" r="1"/></svg>
-          <span>MCP-Server</span>
+          <span data-i18n="zentrale.nav.servers">MCP Servers</span>
         </button>
         <button type="button" data-page="tools">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4l-6 6a2 2 0 0 0 2.8 2.8l6-6a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.8-2.8 2.6-2.6z"/></svg>
-          <span>Werkzeuge</span>
+          <span data-i18n="zentrale.nav.tools">Tools</span>
         </button>
         <button type="button" data-page="rules">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          <span>Regeln</span>
+          <span data-i18n="zentrale.nav.rules">Rules</span>
         </button>
         <button type="button" data-page="instructions">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
-          <span>Anweisungen</span>
+          <span data-i18n="zentrale.nav.instructions">Instructions</span>
         </button>
         <button type="button" data-page="memory">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a7 7 0 0 0-7 7c0 2.5 1.3 4.7 3.3 6v3a2 2 0 0 0 2 2h3.4a2 2 0 0 0 2-2v-3c2-1.3 3.3-3.5 3.3-6a7 7 0 0 0-7-7z"/></svg>
-          <span>Gedächtnis</span>
+          <span data-i18n="zentrale.nav.memory">Memory</span>
         </button>
         <button type="button" data-page="secrets">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m10.85 12.15 8.15-8.15M16 7l3 3M19 4l2 2"/></svg>
-          <span>Schlüssel &amp; Konten</span>
+          <span data-i18n="zentrale.nav.secrets">Keys &amp; Accounts</span>
         </button>
         <button type="button" data-page="log">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>
-          <span>Aktionsprotokoll</span>
+          <span data-i18n="zentrale.nav.log">Activity Log</span>
         </button>
         <button type="button" data-page="doctor">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
-          <span>Systemprüfung</span>
+          <span data-i18n="zentrale.nav.doctor">System Check</span>
         </button>
         <button type="button" data-page="profile">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.8-3.8 5-6 8-6s6.2 2.2 8 6"/></svg>
-          <span>Profil</span>
+          <span data-i18n="zentrale.nav.profile">Profile</span>
         </button>
       </div>
     </div>
 
     <div class="nav-chats-section">
       <div class="nav-section-head">
-        <span>Alle</span>
-        <button type="button" data-page="chats" class="nav-section-link" title="Alle gespeicherten Chats verwalten">Verwalten</button>
+        <span data-i18n="zentrale.chatsAll">All</span>
+        <button type="button" data-page="chats" class="nav-section-link" data-i18n="zentrale.chatsManage" title="Manage saved chats">Manage</button>
       </div>
       <div id="sidebarChats" class="sidebar-chats"></div>
     </div>
   </div>
 
   <div class="nav-footer">
-    <button type="button" class="nav-loc" id="navProfileLoc" title="Profil &amp; Standort bearbeiten">
+    <button type="button" class="nav-loc" id="navProfileLoc" title="Edit profile &amp; location">
       <span class="loc-dot" aria-hidden="true"></span>
-      <span id="navLocText">Aus deinem Profil</span>
+      <span id="navLocText" data-i18n="zentrale.fromProfile">From your profile</span>
     </button>
     <div class="nav-footer-row">
-      <button type="button" id="openFeedbackBtn" title="Fehler melden, Idee vorschlagen oder Feedback senden">
+      <button type="button" id="openFeedbackBtn" title="Report a bug, suggest an idea, or send feedback">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-4 4V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2z"/><path d="M9 9h6M9 13h4"/></svg>
-        <span>Feedback geben</span>
+        <span data-i18n="zentrale.feedback">Send feedback</span>
       </button>
     </div>
     <div class="nav-footer-row">
-      <button type="button" id="openWeb" class="app-only" title="Öffnet die Zentrale in deinem Standardbrowser">
+      <button type="button" id="openWeb" class="app-only" title="Open Zentrale in your default browser">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
-        <span>Im Browser öffnen</span>
+        <span data-i18n="zentrale.openWeb">Open in browser</span>
       </button>
     </div>
     <div id="ver" class="muted small nav-ver"></div>
@@ -432,7 +432,7 @@
           </select>
         </div>
         <div>
-          <label for="cfgLanguage">Standard-Sprache</label>
+          <label for="cfgLanguage" data-i18n="zentrale.cfgLanguageLabel">App &amp; Default Language</label>
           <select id="cfgLanguage">
             <option value="English">English (Default)</option>
             <option value="Deutsch">Deutsch</option>
@@ -702,6 +702,7 @@
   <p>Diese Seite braucht einen frischen Zugangslink. Öffne sie über Aura: Tray-Symbol → „Aura Zentrale im Browser“, oder in der Zentrale „Im Browser öffnen“.</p>
   <p class="muted small">Der Link gilt nur, solange Aura läuft, und wird bei jedem Start neu erzeugt.</p></div></div>
 
+<script src="i18n.js"></script>
 <script src="web-shim.js"></script>
 <script src="zentrale.js"></script>
 </body>

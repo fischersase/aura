@@ -10,6 +10,20 @@ let keyOk = false;
 let hasKey = false;
 let olPanel = null;
 let settings = {};
+let currentLang = typeof AuraI18n !== 'undefined' ? AuraI18n.detectSystemLanguage() : 'English';
+
+const tr = (key, vars) => (typeof AuraI18n !== 'undefined' ? AuraI18n.t(key, currentLang, vars) : key);
+
+function applyLanguage(lang) {
+  currentLang = typeof AuraI18n !== 'undefined' ? AuraI18n.normalizeLanguage(lang) : lang || 'English';
+  if (typeof AuraI18n !== 'undefined') AuraI18n.applyDom(document, currentLang);
+  if ($('setupLanguage')) {
+    $('setupLanguage').value = currentLang;
+    if (!$('setupLanguage').value) $('setupLanguage').value = 'English';
+  }
+  $('next').textContent =
+    step === 0 ? tr('setup.welcome.start') : step === flow().length - 1 ? tr('common.finish') : tr('common.next');
+}
 
 const flow = () => FLOWS[provider];
 
@@ -30,7 +44,8 @@ function show(i) {
     .map((_, n) => `<i class="${n <= i ? 'on' : ''}"${n === i ? ' aria-current="step"' : ''}></i>`)
     .join('');
   $('back').style.visibility = i === 0 ? 'hidden' : 'visible';
-  $('next').textContent = i === 0 ? "Los geht's" : i === flow().length - 1 ? 'Fertig' : 'Weiter';
+  $('next').textContent =
+    i === 0 ? tr('setup.welcome.start') : i === flow().length - 1 ? tr('common.finish') : tr('common.next');
   if (name === 'key') {
     setTimeout(() => $('apiKey').focus(), 50);
     checkClipboardForKey();
@@ -69,11 +84,7 @@ async function pasteAndTestFromClipboard() {
   if (!window.api.readClipboardKey) return;
   const r = await window.api.readClipboardKey();
   if (!r || !r.found || !r.key) {
-    status(
-      $('keyStatus'),
-      'In der Zwischenablage wurde kein Gemini-Key (beginnt mit „AIza“) gefunden. Bitte zuerst in Google AI Studio kopieren.',
-      false
-    );
+    status($('keyStatus'), tr('setup.key.noClip'), false);
     return;
   }
   $('apiKey').value = r.key;
@@ -86,28 +97,24 @@ async function testKey() {
   const key = $('apiKey').value.trim();
   if (!key && hasKey) {
     keyOk = true;
-    status($('keyStatus'), 'Gespeicherter Key wird weiterverwendet.', true);
+    status($('keyStatus'), tr('setup.key.keepExisting'), true);
     return true;
   }
   if (!key) {
-    status($('keyStatus'), 'Bitte den Key einfügen (beginnt mit „AIza“).', false);
+    status($('keyStatus'), tr('setup.key.missing'), false);
     $('apiKey').setAttribute('aria-invalid', 'true');
     return false;
   }
   if (!/^AIza[0-9A-Za-z_-]{15,}$/.test(key)) {
-    status(
-      $('keyStatus'),
-      'Das sieht noch nicht wie ein Gemini API-Key aus – er beginnt immer mit „AIza“ (ohne Leerzeichen).',
-      false
-    );
+    status($('keyStatus'), tr('setup.key.invalid'), false);
     $('apiKey').setAttribute('aria-invalid', 'true');
     return false;
   }
   $('apiKey').removeAttribute('aria-invalid');
-  status($('keyStatus'), 'Prüfe Verbindung zu Google Gemini …');
+  status($('keyStatus'), tr('setup.key.checking'));
   const r = await window.api.testKey(key);
   keyOk = r.ok;
-  status($('keyStatus'), r.ok ? 'Key funktioniert und ist verschlüsselt gespeichert!' : 'Fehler: ' + r.message, r.ok);
+  status($('keyStatus'), r.ok ? tr('setup.key.ok') : r.message, r.ok);
   if (!r.ok) {
     $('apiKey').setAttribute('aria-invalid', 'true');
     return false;
@@ -147,6 +154,7 @@ window.addEventListener('focus', () => {
 $('back').onclick = () => show(Math.max(0, step - 1));
 $('next').onclick = async () => {
   const name = flow()[step];
+  if (name === 'welcome') await window.api.saveSettings({ language: currentLang });
   if (name === 'provider') await window.api.saveSettings({ provider });
   if (name === 'key' && !keyOk && !(await testKey())) return;
   if (name === 'budget') {
@@ -177,11 +185,22 @@ document.addEventListener('click', (e) => {
   }
 });
 
+if ($('setupLanguage')) {
+  $('setupLanguage').addEventListener('change', () => {
+    const lang = $('setupLanguage').value;
+    applyLanguage(lang);
+    window.api.saveSettings({ language: currentLang }).catch(() => {});
+  });
+}
+
+applyLanguage(currentLang);
+
 window.api.getSettings().then((s) => {
   settings = s;
   hasKey = s.hasApiKey;
+  applyLanguage(s.language || currentLang);
   pickProvider(s.provider === 'ollama' ? 'ollama' : 'gemini');
-  if (hasKey) $('apiKey').placeholder = '•••••••• (gespeichert – leer lassen zum Behalten)';
+  if (hasKey) $('apiKey').placeholder = tr('settings.keySavedPlaceholder');
   $('budget').value = String(s.monthlyBudgetUsd ?? 10);
   $('autostart').checked = s.autostart !== false;
   $('linuxDone').classList.toggle('hidden', s.platform !== 'linux');
@@ -193,7 +212,7 @@ window.api.getSettings().then((s) => {
 if (window.api.hardwareInfo) {
   window.api.hardwareInfo().then((hw) => {
     if (!hw) return;
-    if ($('hwBanner')) $('hwBanner').textContent = `Dein PC: ${hw.summary}`;
+    if ($('hwBanner')) $('hwBanner').textContent = tr('setup.provider.yourPc', { summary: hw.summary });
     const vram = Number(hw.vramGb || 0);
     const ram = Number(hw.ramGb || 0);
     const canLocal = vram >= 4 || ram >= 8;

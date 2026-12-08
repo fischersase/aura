@@ -1,5 +1,7 @@
 const $ = (id) => document.getElementById(id);
 let info = null;
+let currentLang = typeof AuraI18n !== 'undefined' ? AuraI18n.detectSystemLanguage() : 'English';
+const tr = (k, vars) => (typeof AuraI18n !== 'undefined' ? AuraI18n.t(k, currentLang, vars) : k);
 
 function fmtMb(bytes) {
   return bytes ? `${(bytes / 1e6).toFixed(1)} MB` : '';
@@ -11,16 +13,17 @@ window.api.onProgress((p) => {
   const st = $('status');
   st.className = 'status';
   if (p.stage === 'verify') {
-    st.textContent = 'Prüfe SHA-256 Signatur …';
+    st.textContent = tr('update.verify');
   } else if (p.stage === 'install') {
-    st.textContent =
-      info && info.platform === 'linux'
-        ? 'Installiere Update (System-Passwort ggf. bestätigen) …'
-        : 'Installiere Update …';
+    st.textContent = info && info.platform === 'linux' ? tr('update.installingLinux') : tr('update.installing');
   } else if (p.total > 0) {
-    st.textContent = `Lade herunter … ${fmtMb(p.received)} von ${fmtMb(p.total)} (${p.percent} %)`;
+    st.textContent = tr('update.downloading', {
+      received: fmtMb(p.received),
+      total: fmtMb(p.total),
+      percent: p.percent
+    });
   } else {
-    st.textContent = `Lade herunter … ${fmtMb(p.received)}`;
+    st.textContent = tr('update.downloadingUnknown', { received: fmtMb(p.received) });
   }
 });
 
@@ -45,33 +48,31 @@ $('installBtn').onclick = async () => {
   $('skipBtn').disabled = true;
   $('progressWrap').classList.remove('hidden');
   $('status').className = 'status';
-  $('status').textContent = 'Starte Download von GitHub Releases …';
+  $('status').textContent = tr('update.starting');
   const res = await window.api.installUpdate();
   if (!res || !res.ok) {
     $('status').className = 'status bad';
-    $('status').textContent = (res && res.error) || 'Download fehlgeschlagen.';
+    $('status').textContent = (res && res.error) || tr('update.failed');
     $('installBtn').disabled = false;
     $('laterBtn').disabled = false;
     $('skipBtn').disabled = false;
     return;
   }
   $('status').className = 'status ok';
-  $('status').textContent =
-    info.platform === 'linux'
-      ? 'Update installiert – Aura startet jetzt neu …'
-      : 'Installer gestartet – Aura wird für das Update beendet …';
+  $('status').textContent = info.platform === 'linux' ? tr('update.doneLinux') : tr('update.doneWin');
 };
 
 window.api.getUpdateInfo().then((data) => {
   info = data;
   if (!info) return;
-  $('verLine').innerHTML = `Installiert: v${info.currentVersion} → Neu: <strong>v${info.latestVersion}</strong>${
-    info.sizeBytes ? ` · ${fmtMb(info.sizeBytes)}` : ''
-  }`;
-  $('notes').textContent = info.notes || `Aura v${info.latestVersion} steht auf GitHub Releases zum Download bereit.`;
+  if (info.language) currentLang = info.language;
+  if (typeof AuraI18n !== 'undefined') AuraI18n.applyDom(document, currentLang);
+  const verText = tr('update.verLine', { current: info.currentVersion, latest: info.latestVersion });
+  $('verLine').textContent = verText + (info.sizeBytes ? ` · ${fmtMb(info.sizeBytes)}` : '');
+  $('notes').textContent = info.notes || tr('update.readyNotes', { latest: info.latestVersion });
   const canInstall =
     typeof info.canDirectInstall === 'boolean'
       ? info.canDirectInstall
       : (info.platform === 'win32' || info.platform === 'linux') && !!info.downloadUrl;
-  $('installBtn').textContent = canInstall ? 'Herunterladen & installieren' : 'Release auf GitHub öffnen';
+  $('installBtn').textContent = canInstall ? tr('update.install') : tr('update.openGithub');
 });

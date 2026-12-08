@@ -13,12 +13,12 @@
 
   <!-- Minimierte Leiste in der unteren rechten Ecke -->
   <div id="minimizedBar" class="min-bar">
-    <button type="button" id="restoreBtn" class="min-main" title="Chat öffnen (Strg+Leertaste)">
+    <button type="button" id="restoreBtn" class="min-main" data-i18n-title="panel.restoreTitle" title="Open chat">
       <svg class="spark" viewBox="0 0 24 24"><use href="#spark"/></svg>
-      <span id="minTitle" class="min-title">Aura · Weiterfragen …</span>
+      <span id="minTitle" class="min-title" data-i18n="panel.minTitle">Aura · Continue asking …</span>
       <svg class="min-expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14l5-5 5 5"/></svg>
     </button>
-    <button type="button" id="minCloseBtn" class="icon min-close" title="Ganz schließen"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <button type="button" id="minCloseBtn" class="icon min-close" data-i18n-title="panel.minClose" title="Close completely"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
 
   <!-- Chat -->
@@ -26,74 +26,74 @@
     <header id="chatHeader">
       <span class="brand"><svg class="spark" viewBox="0 0 24 24"><use href="#spark"/></svg>Aura<span id="appVer" class="ver" title="Installierte Version"></span></span>
       <span class="spacer"></span>
-      <button id="openZentrale" class="icon" title="Aura anpassen: Connectors, Skills &amp; Zentrale"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg></button>
-      <button id="newChat" class="icon" title="Neuer Chat"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
-      <button id="deleteCurrentChat" class="icon hidden" title="Diesen Chat löschen"><svg viewBox="0 0 24 24"><path d="M5 7h14M10 11v6M14 11v6M6 7l1 12h10l1-12M9 7V4h6v3"/></svg></button>
-      <button id="sizeBtn" class="icon" title="Größer"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
-      <button id="feedbackBtn" class="icon" title="Feedback geben"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H8l-4 4V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2z"/><path d="M9 9h6M9 13h4"/></svg></button>
-      <button id="openSettings" class="icon" title="Einstellungen"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
-      <button id="minimizeBtn" class="icon" title="Minimieren (unten rechts anheften)"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
-      <button id="closeBtn" class="icon" title="Schließen"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <button id="openZentrale" class="icon" data-i18n-title="panel.openZentrale" title="Customize Aura: Connectors, Skills &amp; Zentrale"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg></button>
+      <button id="newChat" class="icon" data-i18n-title="panel.newChat" title="New chat"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+      <button id="deleteCurrentChat" class="icon hidden" data-i18n-title="panel.deleteChat" title="Delete this chat"><svg viewBox="0 0 24 24"><path d="M5 7h14M10 11v6M14 11v6M6 7l1 12h10l1-12M9 7V4h6v3"/></svg></button>
+      <button id="sizeBtn" class="icon" data-i18n-title="panel.enlarge" title="Resize"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
+      <button id="feedbackBtn" class="icon" data-i18n-title="panel.feedback" title="Send feedback"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H8l-4 4V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2z"/><path d="M9 9h6M9 13h4"/></svg></button>
+      <button id="openSettings" class="icon" data-i18n-title="panel.settings" title="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+      <button id="minimizeBtn" class="icon" data-i18n-title="panel.minimize" title="Minimize (dock bottom-right)"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+      <button id="closeBtn" class="icon" data-i18n-title="panel.close" title="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </header>
     <div id="inbox" class="hidden" aria-live="polite"></div>
     <div id="messages"></div>
     <div id="permMenu" class="perm-menu hidden" role="menu">
-      <div class="perm-menu-head">Freigabe-Modus</div>
+      <div class="perm-menu-head" data-i18n="panel.permHead">Approval mode</div>
       <button type="button" class="perm-opt" data-preset="request_review">
-        <span class="perm-opt-main"><b>Request Review</b><small>Immer vor Befehlen &amp; Änderungen fragen</small></span>
+        <span class="perm-opt-main"><b>Request Review</b><small data-i18n="panel.permReviewDesc">Always ask before commands &amp; changes</small></span>
         <span class="perm-check">✓</span>
       </button>
       <button type="button" class="perm-opt" data-preset="default">
-        <span class="perm-opt-main"><b>Default</b><small>Vor sensiblen Aktionen fragen</small></span>
+        <span class="perm-opt-main"><b>Default</b><small data-i18n="panel.permDefaultDesc">Ask before sensitive actions</small></span>
         <span class="perm-check">✓</span>
       </button>
       <button type="button" class="perm-opt" data-preset="auto">
-        <span class="perm-opt-main"><b>Auto</b><small>Sicher automatisch, riskant nachfragen</small></span>
+        <span class="perm-opt-main"><b>Auto</b><small data-i18n="panel.permAutoDesc">Auto-approve safe actions, ask for risky ones</small></span>
         <span class="perm-check">✓</span>
       </button>
       <button type="button" class="perm-opt" data-preset="turbo">
-        <span class="perm-opt-main"><b>Turbo</b><small>Alles ohne Rückfrage erlauben</small></span>
+        <span class="perm-opt-main"><b>Turbo</b><small data-i18n="panel.permTurboDesc">Allow everything without asking</small></span>
         <span class="perm-check">✓</span>
       </button>
       <div class="perm-sep"></div>
-      <button type="button" id="permManage" class="perm-manage">Regeln bearbeiten (Allow / Ask / Deny) …</button>
+      <button type="button" id="permManage" class="perm-manage" data-i18n="panel.permManage">Edit rules (Allow / Ask / Deny) …</button>
     </div>
     <div id="modelMenu" class="perm-menu model-menu hidden" role="menu">
       <div class="model-menu-top">
-        <span class="perm-menu-head">Modell wählen</span>
-        <button type="button" id="modelRefresh" class="model-refresh" title="Verfügbare Modelle live über Gemini-API &amp; Ollama aktualisieren">↻ Aktualisieren</button>
+        <span class="perm-menu-head" data-i18n="panel.modelHead">Choose model</span>
+        <button type="button" id="modelRefresh" class="model-refresh" data-i18n="panel.modelRefresh" data-i18n-title="panel.modelRefreshTitle" title="Refresh available models live from Gemini API &amp; Ollama">↻ Refresh</button>
       </div>
       <div id="modelMenuBody" class="model-menu-body"></div>
     </div>
-    <div id="resizeGrip" title="Ziehen, um die Größe zu ändern"></div>
+    <div id="resizeGrip" data-i18n-title="panel.resizeGrip" title="Drag to resize"></div>
     <form id="composer" autocomplete="off">
-      <textarea id="input" rows="2" placeholder="Aura fragen …"></textarea>
+      <textarea id="input" rows="2" data-i18n-placeholder="panel.inputPlaceholder" placeholder="Ask Aura …"></textarea>
       <div class="tools">
-        <button type="button" id="screenToggle" class="chip icon-chip" title="Bildschirm mitschicken">
-          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>Bildschirm</span>
+        <button type="button" id="screenToggle" class="chip icon-chip" data-i18n-title="panel.screenTitle" title="Include screenshot">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span data-i18n="panel.screen">Screen</span>
         </button>
-        <button type="button" id="modelBtn" class="chip model-chip" title="KI-Modell direkt im Chat wechseln (live aus Gemini-API &amp; Ollama)">
+        <button type="button" id="modelBtn" class="chip model-chip" data-i18n-title="panel.modelBtnTitle" title="Switch AI model directly in chat (live from Gemini API &amp; Ollama)">
           <svg viewBox="0 0 24 24"><path d="M12 3l2.2 6.2L20 12l-5.8 2.8L12 21l-2.2-6.2L4 12l5.8-2.8z"/></svg><span id="modelLabel">Auto</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg>
         </button>
-        <button type="button" id="permBtn" class="chip perm-chip icon-chip" title="Freigabe-Modus wählen (Request Review, Default, Auto, Turbo)">
+        <button type="button" id="permBtn" class="chip perm-chip icon-chip" data-i18n-title="panel.permBtnTitle" title="Choose approval mode (Request Review, Default, Auto, Turbo)">
           <svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/></svg><span id="permLabel">Default</span>
         </button>
-        <button type="button" id="incognitoBtn" class="chip icon-chip" title="Inkognito: Aura merkt sich aus diesem Chat nichts und speichert ihn nicht">
+        <button type="button" id="incognitoBtn" class="chip icon-chip" data-i18n-title="panel.incognitoTitle" title="Incognito: Aura will not remember or save this chat">
           <svg viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 5.1A10 10 0 0 1 12 5c5 0 9 4.5 10 7a13 13 0 0 1-3 4M6.6 6.6C4.4 8 2.9 10 2 12c1 2.5 5 7 10 7a9.6 9.6 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
         </button>
-        <button type="button" id="historyBtn" class="chip icon-chip" title="Frühere Chats">
+        <button type="button" id="historyBtn" class="chip icon-chip" data-i18n-title="panel.historyTitle" title="Previous chats">
           <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>
         </button>
         <span class="spacer"></span>
         <span id="recInfo" class="rec-info hidden" aria-live="polite"></span>
         <button type="button" id="cost" class="cost"><span>…</span><b><i></i></b></button>
-        <button type="button" id="micBtn" class="mic-btn" title="Spracheingabe: sprechen, dann nochmal drücken zum Senden">
+        <button type="button" id="micBtn" class="mic-btn" data-i18n-title="panel.micTitle" title="Voice input: speak, then press again to send">
           <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
         </button>
-        <button type="button" id="liveBtn" class="live-btn" title="Live">
+        <button type="button" id="liveBtn" class="live-btn" data-i18n-title="panel.liveTitle" title="Live">
           <svg viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg>
         </button>
-        <button type="submit" id="sendBtn" class="send-btn" title="Senden" disabled>
+        <button type="submit" id="sendBtn" class="send-btn" data-i18n-title="panel.sendTitle" title="Send" disabled>
           <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </button>
       </div>
@@ -103,8 +103,8 @@
   <!-- Frühere Chats -->
   <section id="historyView" class="hidden">
     <header>
-      <button id="historyBack" class="icon" title="Zurück"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
-      <span class="brand">Frühere Chats</span>
+      <button id="historyBack" class="icon" data-i18n-title="common.back" title="Back"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <span class="brand" data-i18n="panel.historyTitle">Previous chats</span>
       <span class="spacer"></span>
       <button id="historyClearAll" class="icon hidden" title="Alle gespeicherten Chats löschen"><svg viewBox="0 0 24 24"><path d="M5 7h14M10 11v6M14 11v6M6 7l1 12h10l1-12M9 7V4h6v3"/></svg></button>
       <button id="historyClose" class="icon" title="Schließen (Esc)"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -143,6 +143,7 @@
   </defs>
 </svg>
 
+<script src="i18n.js"></script>
 <script src="screen-grab.js"></script>
 <script src="audio.js"></script>
 <script src="live.js"></script>

@@ -19,6 +19,13 @@ const FIELDS = [
 ];
 let keyTouched = false;
 let olPanel = null;
+let currentLang = typeof AuraI18n !== 'undefined' ? AuraI18n.detectSystemLanguage() : 'English';
+const tr = (k, vars) => (typeof AuraI18n !== 'undefined' ? AuraI18n.t(k, currentLang, vars) : k);
+
+function applyLanguage(lang) {
+  currentLang = typeof AuraI18n !== 'undefined' ? AuraI18n.normalizeLanguage(lang) : lang || 'English';
+  if (typeof AuraI18n !== 'undefined') AuraI18n.applyDom(document, currentLang);
+}
 
 function status(el, text, ok) {
   el.textContent = text;
@@ -33,13 +40,14 @@ async function load() {
     el.value = val;
     if (f === 'language' && !el.value) el.value = 'English';
   });
+  applyLanguage($('language').value || s.language || 'English');
   $('versionLine').textContent = `Version ${s.version}` + (s.session ? ` · Linux (${s.session})` : '');
   $('autostart').checked = !!s.autostart;
   $('glowStay').checked = !!s.glowStay;
   $('agentEnabled').checked = !!s.agentEnabled;
   if ($('localNanoRouter')) $('localNanoRouter').checked = s.localNanoRouter !== false;
-  $('apiKey').placeholder = s.hasApiKey ? '•••••••• (gespeichert)' : 'AIza…';
-  if (!s.hasApiKey) status($('keyStatus'), 'Bitte zuerst einen Gemini API-Key eintragen.', false);
+  $('apiKey').placeholder = s.hasApiKey ? tr('settings.keySavedPlaceholder') : 'AIza…';
+  if (!s.hasApiKey) status($('keyStatus'), tr('settings.needKey'), false);
   if (!olPanel) olPanel = OllamaPanel($('ollamaBox'), s);
   $('linuxKeys').classList.toggle('hidden', s.platform !== 'linux');
   applyProvider();
@@ -51,6 +59,17 @@ function applyProvider() {
   if (local && olPanel) olPanel.check();
 }
 $('provider').addEventListener('change', applyProvider);
+$('language').addEventListener('change', () => {
+  applyLanguage($('language').value);
+});
+if (window.api.onSettingsChanged) {
+  window.api.onSettingsChanged((patch) => {
+    if (patch && patch.language) {
+      $('language').value = patch.language;
+      applyLanguage(patch.language);
+    }
+  });
+}
 
 // Tastenkombination aufnehmen → Electron-Accelerator ("Control+Alt+G")
 const KEYMAP = {
@@ -100,9 +119,9 @@ $('apiKey').addEventListener('input', () => {
 });
 
 $('testKey').onclick = async () => {
-  status($('keyStatus'), 'Prüfe …');
+  status($('keyStatus'), tr('common.checking'));
   const r = await window.api.testKey($('apiKey').value);
-  status($('keyStatus'), r.ok ? 'Key funktioniert.' : 'Fehler: ' + r.message, r.ok);
+  status($('keyStatus'), r.ok ? tr('settings.keyOk') : r.message, r.ok);
 };
 
 $('save').onclick = async () => {
@@ -137,7 +156,7 @@ $('save').onclick = async () => {
     return;
   }
   const ready = r.settings.provider === 'ollama' || r.settings.hasApiKey;
-  status($('saveStatus'), ready ? 'Gespeichert.' : 'Gespeichert, aber noch kein API-Key.', ready);
+  status($('saveStatus'), ready ? tr('common.saved') : tr('settings.savedNoKey'), ready);
 };
 
 function showUsage(u) {

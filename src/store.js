@@ -5,28 +5,14 @@ const fs = require('fs');
 const path = require('path');
 const { app, safeStorage } = require('electron');
 const { protectionOf, assertStorable, enableWeakIfAllowed } = require('./keystore');
-
-const SUPPORTED_LANGUAGES = [
-  'English',
-  'Deutsch',
-  'Español',
-  'Français',
-  'Italiano',
-  'Português',
-  'Nederlands',
-  'Polski',
-  'Türkçe',
-  'Русский',
-  'Українська',
-  'العربية',
-  'हिन्दी',
-  '中文 (简体)',
-  '日本語',
-  '한국어'
-];
+const { SUPPORTED_LANGUAGES, detectSystemLanguage } = require('./renderer/i18n');
 
 function defaultLanguage() {
-  return 'English';
+  let appLocale = '';
+  try {
+    if (app && typeof app.getLocale === 'function') appLocale = app.getLocale() || '';
+  } catch {}
+  return detectSystemLanguage(appLocale);
 }
 
 const DEFAULTS = {
@@ -126,11 +112,13 @@ function restoreOsCryptKey() {
 /** @returns {Record<string, any>} */
 function load() {
   if (cache) return cache;
-  let loaded;
+  let parsed = null;
   try {
-    loaded = { ...DEFAULTS, ...JSON.parse(fs.readFileSync(file(), 'utf8')) };
-  } catch {
-    loaded = { ...DEFAULTS };
+    parsed = JSON.parse(fs.readFileSync(file(), 'utf8'));
+  } catch {}
+  const loaded = { ...DEFAULTS, ...(parsed || {}) };
+  if (!parsed || !parsed.language) {
+    loaded.language = defaultLanguage();
   }
   cache = loaded;
   return loaded;

@@ -17,6 +17,7 @@ const {
 const fs = require('fs');
 const path = require('path');
 const store = require('./store');
+const i18n = require('./renderer/i18n');
 const gemini = require('./gemini');
 const ollama = require('./ollama');
 const hardware = require('./hardware');
@@ -409,7 +410,7 @@ async function checkAndShowUpdate({ manual = false } = {}) {
 }
 
 ipcMain.handle('update:check', () => checkAndShowUpdate({ manual: true }));
-ipcMain.handle('update:getInfo', () => pendingUpdate);
+ipcMain.handle('update:getInfo', () => (pendingUpdate ? { ...pendingUpdate, language: store.load().language } : null));
 ipcMain.on('update:later', () => {
   if (updateWin && !updateWin.isDestroyed()) updateWin.close();
 });
@@ -1002,7 +1003,8 @@ function saveSettingsPatch(patch) {
     rest.reasoningModel !== undefined ||
     rest.ollamaModel !== undefined ||
     rest.orchestratorMode !== undefined ||
-    rest.autoLatestModels !== undefined
+    rest.autoLatestModels !== undefined ||
+    rest.language !== undefined
   ) {
     const cur = store.load();
     const syncPayload = {
@@ -1012,7 +1014,8 @@ function saveSettingsPatch(patch) {
       reasoningModel: cur.reasoningModel,
       ollamaModel: cur.ollamaModel,
       orchestratorMode: cur.orchestratorMode,
-      autoLatestModels: cur.autoLatestModels !== false
+      autoLatestModels: cur.autoLatestModels !== false,
+      language: cur.language
     };
     if (panel && !panel.isDestroyed()) panel.webContents.send('settings:changed', syncPayload);
     if (typeof zentrale.notifySettings === 'function') zentrale.notifySettings(syncPayload);
@@ -2712,31 +2715,38 @@ function createTray() {
   tray = new Tray(img);
   tray.setToolTip(`Aura ${app.getVersion()}`);
   const s = () => store.load();
-  const menu = () =>
-    Menu.buildFromTemplate([
-      { label: `Aura öffnen\t${s().hotkeyGemini}`, click: () => openPanel() },
-      { label: `Live\t${s().hotkeyLive}`, click: () => toggleLive() },
+  const menu = () => {
+    const cur = s();
+    const lang = cur.language;
+    const t = (k, vars) => i18n.t(k, lang, vars);
+    return Menu.buildFromTemplate([
+      { label: `${t('tray.openAura')}\t${cur.hotkeyGemini}`, click: () => openPanel() },
+      { label: `${t('tray.live')}\t${cur.hotkeyLive}`, click: () => toggleLive() },
       ...(ramblerState.recording || ramblerState.processing
-        ? [{ label: 'Rambler stoppen\tEsc', click: () => cancelRambler() }]
-        : [{ label: `Rambler: ${s().hotkeyRambler} im Textfeld`, enabled: false }]),
+        ? [{ label: `${t('tray.stopRambler')}\tEsc`, click: () => cancelRambler() }]
+        : [{ label: t('tray.ramblerHint', { hotkey: cur.hotkeyRambler }), enabled: false }]),
       { type: 'separator' },
       store.isLocal()
-        ? { label: `Lokal über Ollama: ${s().ollamaModel}`, enabled: false }
+        ? { label: t('tray.localOllama', { model: cur.ollamaModel }), enabled: false }
         : {
-            label: `Diesen Monat: ≈ ${usageSummary().costUsd.toFixed(2)} $ von ${Number(s().monthlyBudgetUsd).toFixed(2)} $`,
+            label: t('tray.monthlyCost', {
+              cost: usageSummary().costUsd.toFixed(2),
+              budget: Number(cur.monthlyBudgetUsd).toFixed(2)
+            }),
             enabled: false
           },
-      ...(agentRuns > 0 ? [{ label: `Agent stoppen\t${s().hotkeyStop}`, click: () => stopAgent() }] : []),
-      { label: 'Aura Zentrale (Werkzeuge, MCP, Skills) …', click: () => zentrale.open(ICON) },
-      { label: 'Aura Zentrale im Browser …', click: () => web.open() },
-      { label: 'Einstellungen …', click: () => openSettings() },
-      { label: 'Einrichtung erneut starten …', click: () => openSetup() },
-      { label: 'Feedback geben …', click: () => zentrale.open(ICON, { feedback: true }) },
-      { label: 'Nach Updates suchen …', click: () => checkAndShowUpdate({ manual: true }) },
+      ...(agentRuns > 0 ? [{ label: `${t('tray.stopAgent')}\t${cur.hotkeyStop}`, click: () => stopAgent() }] : []),
+      { label: t('tray.zentrale'), click: () => zentrale.open(ICON) },
+      { label: t('tray.zentraleWeb'), click: () => web.open() },
+      { label: t('tray.settings'), click: () => openSettings() },
+      { label: t('tray.setup'), click: () => openSetup() },
+      { label: t('tray.feedback'), click: () => zentrale.open(ICON, { feedback: true }) },
+      { label: t('tray.checkUpdate'), click: () => checkAndShowUpdate({ manual: true }) },
       { type: 'separator' },
-      { label: `Version ${app.getVersion()}`, enabled: false },
-      { label: 'Beenden', click: () => app.quit() }
+      { label: t('tray.version', { version: app.getVersion() }), enabled: false },
+      { label: t('tray.quit'), click: () => app.quit() }
     ]);
+  };
   tray.on('click', () => openPanel());
   tray.on('right-click', () => tray.popUpContextMenu(menu()));
 }
