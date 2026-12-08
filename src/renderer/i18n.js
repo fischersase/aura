@@ -259,6 +259,12 @@
       'panel.micTitle': 'Voice input: speak, then press again to send',
       'panel.liveTitle': 'Live',
       'panel.sendTitle': 'Send',
+      'panel.historyClearAll': 'Delete all saved chats',
+      'panel.historyClose': 'Close (Esc)',
+      'panel.liveConnecting': 'Connecting …',
+      'panel.liveScreenTitle': 'Toggle screen sharing',
+      'panel.liveMuteTitle': 'Mute microphone',
+      'panel.liveEndTitle': 'End Live',
 
       // Settings
       'settings.title': 'Aura – Settings',
@@ -276,13 +282,21 @@
         'Simple settings like brightness, volume, dark mode or night light run locally in < 50 ms; complex tasks automatically switch to the reasoning model.',
       'settings.secLocal': 'Local Models',
       'settings.secApi': 'Gemini API',
+      'settings.apiHint':
+        'Create a key in Google AI Studio. With Google AI Pro you get $10/month cloud credit for the Gemini API.',
       'settings.secCosts': 'Costs',
       'settings.budgetLabel': 'Monthly budget in USD (Aura pauses requests when reached; 0 = unlimited)',
+      'settings.budgetHint':
+        'Aura estimates costs from token usage. View actual usage and set a server-side spend cap in Google AI Studio → Spend.',
       'settings.secAgent': 'Agent',
       'settings.agentLabel': 'Allow Aura to act on this PC: open apps & folders, search and read files, run commands',
+      'settings.agentHint':
+        'Read-only actions run immediately. Anything that modifies files or runs commands asks for your approval first. Every action is logged.',
       'settings.hotkeyStop': 'Emergency stop (aborts running task; active only while Aura works)',
       'settings.openLog': 'Open activity log',
       'settings.secExt': 'Extensions',
+      'settings.extHint':
+        'Like Claude Code or Gemini CLI: custom instructions, Skills (folders with SKILL.md) and MCP servers (mcp.json). Only install extensions from trusted sources.',
       'settings.openZentrale': 'Open Aura Zentrale',
       'settings.openAgents': 'Instructions (AGENTS.md)',
       'settings.openSkills': 'Skills folder',
@@ -292,6 +306,8 @@
       'settings.hotkeyGemini': 'Open / close Aura',
       'settings.hotkeyRambler': 'Rambler (dictate in text field, rewrite selection)',
       'settings.hotkeyLive': 'Live with screen',
+      'settings.linuxKeysHint':
+        'Linux (Wayland): if a global shortcut does not trigger, add a custom shortcut in system settings using "aura --toggle", "--live", or "--rambler".',
       'settings.secGeminiModels': 'Gemini Models',
       'settings.chatModel': 'Fast chat & everyday model (Stage 2)',
       'settings.reasoningModel': 'Reasoning model for complex tasks (Stage 3)',
@@ -303,6 +319,10 @@
       'settings.languageLabel': 'App language & default response language',
       'settings.secAppearance': 'Appearance & Window',
       'settings.panelCorner': 'Chat window corner',
+      'settings.cornerBR': 'Bottom right',
+      'settings.cornerBL': 'Bottom left',
+      'settings.cornerTR': 'Top right',
+      'settings.cornerTL': 'Top left',
       'settings.liveFps': 'Live screen refresh rate',
       'settings.glowStay': 'Keep screen edge glowing while window is open',
       'settings.secBehavior': 'Behavior',
@@ -337,6 +357,175 @@
       'zentrale.feedback': 'Send feedback',
       'zentrale.openWeb': 'Open in browser',
       'zentrale.cfgLanguageLabel': 'App & Default Language',
+      'zentrale.topModelTitle': 'Switch AI model & settings',
+      'zentrale.tabDiscover': 'Discover',
+      'zentrale.tabConnectors': 'Connectors',
+      'zentrale.tabSkills': 'Skills',
+      'zentrale.themeToggleTitle': 'Appearance: toggle Light / Dark',
+      'zentrale.chat.greet': 'Hello! How can I help you today?',
+      'zentrale.chat.lead': 'Write directly here in Zentrale or switch here anytime from the compact corner window.',
+      'zentrale.chat.chipBriefing': 'Daily briefing',
+      'zentrale.chat.chipConnectors': 'Active connectors & skills',
+      'zentrale.chat.chipDownloads': 'Check downloads',
+      'zentrale.chat.chipCron': 'Schedule cronjob',
+      'zentrale.chat.placeholder': 'Ask Aura or give a task …',
+      'zentrale.chat.delete': 'Delete chat',
+      'zentrale.chat.send': 'Send',
+      'zentrale.discover.title': 'Customize Aura',
+      'zentrale.discover.lead': 'Connect your favorite apps and customize how Aura gets things done.',
+      'zentrale.discover.connectorsDesc': 'Link apps to get richer, grounded answers',
+      'zentrale.discover.skillsDesc': 'Create custom capabilities for specific tasks',
+      'zentrale.discover.viewAll': 'View all',
+      'zentrale.discover.newSkill': '+ Create skill',
+      'zentrale.catalog.addCustom': '+ Custom MCP server',
+      'zentrale.catalog.searchPlaceholder': 'Search',
+      'zentrale.catalog.searchRegistry': 'Search MCP Registry',
+      'zentrale.catalog.registryTitle': 'More servers in the official MCP Registry',
+      'zentrale.catalog.registryDesc':
+        'Found on registry.modelcontextprotocol.io. Aura has not pre-reviewed these servers — every action asks for approval first.',
+      'zentrale.skills.openFolder': 'Open folder',
+      'zentrale.skills.subhead': 'Getting started & installed skills',
+      'zentrale.settings.checkUpdate': 'Check for updates',
+      'zentrale.settings.lead': 'AI model (Gemini or local via Ollama), API key, budget, shortcuts, and appearance.',
+      'zentrale.settings.modelCard': 'AI Model & Provider',
+      'zentrale.settings.providerLabel': 'Which backend should Aura use?',
+      'zentrale.settings.geminiCard': 'Gemini API & Models',
+      'zentrale.settings.apiKeyHint':
+        'Create a key in Google AI Studio. Your key is stored encrypted in your system keyring.',
+      'zentrale.settings.quickPick': 'Quick-pick Chat & Agent model',
+      'zentrale.settings.chatModel': 'Chat & Agent model',
+      'zentrale.settings.dictationModel': 'Voice input model',
+      'zentrale.settings.liveVoice': 'Live voice (e.g. Kore, Puck, Aoede)',
+      'zentrale.settings.liveFps': 'Screen frames per second (Live)',
+      'zentrale.settings.budgetLabel': 'Monthly budget in USD (0 = unlimited)',
+      'zentrale.settings.ollamaCard': 'Local Models (Ollama & Whisper)',
+      'zentrale.settings.ollamaUrl': 'Ollama URL',
+      'zentrale.settings.checkAgain': 'Check again',
+      'zentrale.settings.ollamaModel': 'Model for Chat, Agent, Rambler and Live',
+      'zentrale.settings.pull': 'Download',
+      'zentrale.settings.ollamaCtx': 'Context length (memory per task)',
+      'zentrale.settings.whisper': 'Local speech recognition (Whisper)',
+      'zentrale.settings.shortcutsCard': 'Keyboard Shortcuts',
+      'zentrale.settings.shortcutsDesc':
+        'Click a field and press the desired shortcut (e.g. Control+Space). Backspace clears the shortcut.',
+      'zentrale.settings.hotkeyGemini': 'Open / minimize corner window',
+      'zentrale.settings.hotkeyRambler': 'Rambler (dictate & rewrite text)',
+      'zentrale.settings.hotkeyLive': 'Live with screen',
+      'zentrale.settings.hotkeyStop': 'Emergency stop (stop agent immediately)',
+      'zentrale.settings.appearanceCard': 'Appearance, Language & Startup',
+      'zentrale.settings.themeLabel': 'Zentrale color theme',
+      'zentrale.settings.themeDark': 'Dark (Gemini Dark)',
+      'zentrale.settings.themeLight': 'Light (Gemini Brightmode)',
+      'zentrale.settings.cornerLabel': 'Corner window position',
+      'zentrale.settings.glowStay': 'Keep screen edge glowing while corner window is open',
+      'zentrale.settings.autostart': 'Start Aura automatically in the background on login',
+      'zentrale.settings.privacyCard': 'Privacy, Telemetry & Improvement Program',
+      'zentrale.settings.privacyDesc':
+        'You transparently decide (GDPR-compliant) what Aura sends to your Aura Admin Console. Without consent, everything stays strictly local.',
+      'zentrale.settings.telMetrics':
+        'Tier 1: Anonymous usage & performance metrics (latencies, tool success, OS, RAM/VRAM — no chat content)',
+      'zentrale.settings.telTraces':
+        'Tier 2: Redacted chat & agent logs to improve Aura (emails, keys, passwords, paths & IBANs are redacted locally)',
+      'zentrale.settings.adminUrl': 'Aura Admin Console URL',
+      'zentrale.settings.deleteRemote': 'Delete all my server logs (GDPR)',
+      'zentrale.overview.lead': 'See and control what Aura is allowed to do as an agent and which tools it uses.',
+      'zentrale.overview.agentOn': 'Allow Aura to act on this PC (Agent)',
+      'zentrale.overview.agentOffHint': 'When disabled, Aura only replies in chat without using tools.',
+      'zentrale.overview.agentVersion': 'Agent version',
+      'zentrale.overview.agentV2Desc':
+        'v2 plans, verifies results, controls browser & apps, and has memory. Sensitive actions always ask first; configure under Rules.',
+      'zentrale.overview.webTitle': 'Zentrale in Browser',
+      'zentrale.overview.webDesc':
+        'Zentrale also runs in your local browser (127.0.0.1) using a secret access link regenerated on every Aura startup.',
+      'zentrale.overview.resetWeb': 'Sign out all browsers',
+      'zentrale.overview.approvalTitle': 'How approvals work',
+      'zentrale.overview.approvalDesc':
+        'Every tool has a policy: Default (modifying actions ask, read-only run immediately), Always ask, Never ask, or Off.',
+      'zentrale.profile.lead':
+        'What Aura should know about you for more tailored answers. Stays on this PC and is only sent as context to your chosen model.',
+      'zentrale.profile.name': 'Name or how Aura should address you',
+      'zentrale.profile.location': 'Location & time zone',
+      'zentrale.profile.locationPlaceholder': 'e.g. Berlin, CET',
+      'zentrale.profile.locModeLabel': 'Location for weather & nearby queries',
+      'zentrale.profile.locDevice': 'Automatic via device (OS location service, otherwise approximate IP)',
+      'zentrale.profile.locIp': 'Approximate via my IP address (city, via ipapi.co)',
+      'zentrale.profile.locProfile': 'Only the location above (no automatic lookup)',
+      'zentrale.profile.occupation': 'Role or occupation',
+      'zentrale.profile.occupationPlaceholder': 'e.g. Product Manager, Student, Developer',
+      'zentrale.profile.about': 'About you',
+      'zentrale.profile.aboutPlaceholder': 'What you work on, interests, devices, projects …',
+      'zentrale.profile.prefs': 'How Aura should respond',
+      'zentrale.profile.prefsPlaceholder': 'e.g. concise and direct, code with comments, metric units',
+      'zentrale.profile.share': 'Use profile in chats and agent tasks',
+      'zentrale.profile.shareHint':
+        'Sent with each Gemini request; stays local with Ollama. Never put passwords or API keys here — use Keys & Accounts instead.',
+      'zentrale.secrets.addLogin': 'Add website login',
+      'zentrale.secrets.addSecret': 'Add key',
+      'zentrale.secrets.lead':
+        'API keys, tokens, logins and passwords for Gemini, MCP servers and services. Stored encrypted in your OS keyring and never shown again.',
+      'zentrale.tools.title': 'Built-in Tools',
+      'zentrale.tools.lead':
+        'Tools built directly into Aura. Terminal commands are bundled under run_command and controlled via your approval policy and fine-grained Rules.',
+      'zentrale.tools.v2Title': 'Extended Agent v2 Tools (System, Browser & Schedule)',
+      'zentrale.tools.v2Desc':
+        'Specialized tools available to Agent v2. Adjust their security tiers (T0 = read-only, T1/T2 = asks on changes) in Rules.',
+      'zentrale.servers.reconnect': 'Reconnect',
+      'zentrale.servers.add': 'Add server',
+      'zentrale.servers.lead':
+        'MCP servers give Aura extra tools such as browser automation, calendars, or custom scripts. Click a server to inspect its tools.',
+      'zentrale.tasks.title': 'Scheduled & Cronjobs',
+      'zentrale.tasks.lead':
+        'Tasks that Aura runs automatically in the background — once, daily, on an interval, or via standard 5-field cron (e.g. 0 8 * * 1-5).',
+      'zentrale.tasks.addBriefing': '+ Daily briefing',
+      'zentrale.tasks.addCron': '+ Create task / cronjob',
+      'zentrale.instructions.title': 'Instructions (AGENTS.md)',
+      'zentrale.instructions.lead':
+        'Things Aura should always know or follow, such as where your files live or how it should respond.',
+      'zentrale.rules.title': 'Rules & Execution Policies',
+      'zentrale.rules.addRule': '+ Add rule',
+      'zentrale.rules.lead':
+        'Choose Aura’s approval mode (Request Review, Default, Auto, or Turbo) and refine it with Deny / Ask / Allow rules.',
+      'zentrale.rules.presetHead': 'Approval Mode (Permission Preset)',
+      'zentrale.rules.presetBadge': 'Priority: Deny > Ask > Allow > Preset',
+      'zentrale.rules.presetDesc':
+        'Your fine-grained rules in policy.toml always override the preset. Critical safety boundaries remain protected.',
+      'zentrale.rules.quickHead': 'Default Policies by Category',
+      'zentrale.rules.quickDesc': 'Controls the baseline behavior of built-in tools.',
+      'zentrale.rules.visualHead': 'Fine-grained Rules for Commands, Websites & MCP Tools (policy.toml)',
+      'zentrale.rules.visualDesc':
+        'Clicking "Always allow" on an approval card adds a rule here automatically. You can allow, ask, or block specific commands or sites.',
+      'zentrale.rules.rawSummary': 'Advanced: edit policy.toml directly as text',
+      'zentrale.rules.saveToml': 'Save TOML',
+      'zentrale.memory.pause': 'Pause',
+      'zentrale.memory.clearAll': 'Delete all',
+      'zentrale.memory.lead':
+        'What Aura has remembered about you and your computer. Aura only pulls relevant entries per request and never stores passwords or account credentials.',
+      'zentrale.log.openFile': 'Show file in folder (v1)',
+      'zentrale.log.refresh': 'Refresh',
+      'zentrale.log.lead': 'Everything Aura has done as an agent, newest first.',
+      'zentrale.doctor.run': 'Check again',
+      'zentrale.doctor.lead': 'Checks whether everything the agent needs is available and working.',
+      'zentrale.chats.title': 'Saved Chats',
+      'zentrale.chats.lead': 'Click a chat to open and continue it directly here in Zentrale.',
+      'zentrale.fb.heading': 'Send feedback to Aura',
+      'zentrale.fb.desc':
+        'Your feedback goes directly to the Aura Admin Console (or falls back to GitHub / clipboard).',
+      'zentrale.fb.legend': 'What is it about?',
+      'zentrale.fb.bug': 'Report a bug',
+      'zentrale.fb.feature': 'Idea / feature request',
+      'zentrale.fb.feedback': 'General feedback',
+      'zentrale.fb.titleLabel': 'Short subject (optional)',
+      'zentrale.fb.titlePlaceholder': 'e.g. Bluetooth headphones on Windows 11',
+      'zentrale.fb.msgLabel': 'Description *',
+      'zentrale.fb.msgPlaceholder': 'What worked well, what broke, or what is missing?',
+      'zentrale.fb.sysInfo': 'Attach harmless system info (Aura version, OS, model, RAM/VRAM — no keys)',
+      'zentrale.fb.trace': 'Attach current chat history (automatically redacted) as diagnostic log',
+      'zentrale.fb.copy': 'Copy text',
+      'zentrale.fb.submit': 'Send feedback',
+      'zentrale.noAccess.title': 'No access',
+      'zentrale.noAccess.desc':
+        'This page needs a fresh access link. Open it from Aura: tray icon → "Aura Zentrale in browser", or "Open in browser" in Zentrale.',
+      'zentrale.noAccess.hint': 'The link is only valid while Aura is running and is regenerated on every start.',
 
       // Update popup
       'update.title': 'Aura – Update available',
@@ -489,6 +678,12 @@
       'panel.micTitle': 'Spracheingabe: sprechen, dann nochmal drücken zum Senden',
       'panel.liveTitle': 'Live',
       'panel.sendTitle': 'Senden',
+      'panel.historyClearAll': 'Alle gespeicherten Chats löschen',
+      'panel.historyClose': 'Schließen (Esc)',
+      'panel.liveConnecting': 'Verbinde …',
+      'panel.liveScreenTitle': 'Bildschirmfreigabe an/aus',
+      'panel.liveMuteTitle': 'Mikrofon stumm',
+      'panel.liveEndTitle': 'Live beenden',
 
       'settings.title': 'Aura – Einstellungen',
       'settings.lead': 'Dein Assistent im Googlebook-Stil: Chat, Live und Rambler, mit Gemini oder lokalen Modellen.',
@@ -505,14 +700,22 @@
         'Einfache Einstellungen wie Helligkeit, Lautstärke, Dunkelmodus oder Nachtlicht laufen direkt lokal in < 50 ms; komplexe Aufgaben wechseln automatisch auf das Reasoning-Modell.',
       'settings.secLocal': 'Lokale Modelle',
       'settings.secApi': 'Gemini API',
+      'settings.apiHint':
+        'Key anlegen in Google AI Studio. Mit Google AI Pro bekommst du monatlich 10 $ Cloud-Guthaben für die Gemini API.',
       'settings.secCosts': 'Kosten',
       'settings.budgetLabel': 'Monatsbudget in USD (die App stoppt Anfragen, wenn es erreicht ist; 0 = kein Limit)',
+      'settings.budgetHint':
+        'Die App schätzt die Kosten anhand der verbrauchten Tokens. Die echten Zahlen und eine serverseitige Obergrenze findest du unter AI Studio → Spend.',
       'settings.secAgent': 'Agent',
       'settings.agentLabel':
         'Aura darf am PC handeln: Programme und Ordner öffnen, Dateien suchen und lesen, Befehle ausführen',
+      'settings.agentHint':
+        'Lesende Aktionen laufen sofort. Alles, was etwas verändert, musst du im Aura-Fenster erst freigeben. Jede Aktion steht im Aktionsprotokoll.',
       'settings.hotkeyStop': 'Notbremse (bricht den laufenden Auftrag ab; nur aktiv, solange Aura arbeitet)',
       'settings.openLog': 'Aktionsprotokoll öffnen',
       'settings.secExt': 'Erweiterungen',
+      'settings.extHint':
+        'Wie bei Claude Code oder Gemini CLI: eigene Anweisungen, Skills (Ordner mit SKILL.md) und MCP-Server (mcp.json). Installiere nur Erweiterungen aus vertrauenswürdigen Quellen.',
       'settings.openZentrale': 'Aura Zentrale öffnen',
       'settings.openAgents': 'Anweisungen (AGENTS.md)',
       'settings.openSkills': 'Skills-Ordner',
@@ -522,6 +725,8 @@
       'settings.hotkeyGemini': 'Aura öffnen / schließen',
       'settings.hotkeyRambler': 'Rambler (im Textfeld diktieren, markierten Text umschreiben)',
       'settings.hotkeyLive': 'Live mit Bildschirm',
+      'settings.linuxKeysHint':
+        'Linux (Wayland): Falls ein Kürzel nicht greift, lege es in den Systemeinstellungen mit „aura --toggle“, „--live“ oder „--rambler“ an.',
       'settings.secGeminiModels': 'Gemini-Modelle',
       'settings.chatModel': 'Schnelles Chat- & Alltagsmodell (Stufe 2)',
       'settings.reasoningModel': 'Reasoning-Modell für komplexe Aufgaben (Stufe 3)',
@@ -533,6 +738,10 @@
       'settings.languageLabel': 'App-Sprache & Standard-Antwortsprache',
       'settings.secAppearance': 'Darstellung & Fenster',
       'settings.panelCorner': 'Ecke für das Chat-Fenster',
+      'settings.cornerBR': 'Unten rechts',
+      'settings.cornerBL': 'Unten links',
+      'settings.cornerTR': 'Oben rechts',
+      'settings.cornerTL': 'Oben links',
       'settings.liveFps': 'Bildrate für Live-Bildschirm',
       'settings.glowStay': 'Bildschirmrand leuchtet, solange das Fenster offen ist',
       'settings.secBehavior': 'Verhalten',
@@ -566,6 +775,180 @@
       'zentrale.feedback': 'Feedback geben',
       'zentrale.openWeb': 'Im Browser öffnen',
       'zentrale.cfgLanguageLabel': 'App- & Standardsprache',
+      'zentrale.topModelTitle': 'KI-Modell & Einstellungen wechseln',
+      'zentrale.tabDiscover': 'Entdecken',
+      'zentrale.tabConnectors': 'Connectors',
+      'zentrale.tabSkills': 'Skills',
+      'zentrale.themeToggleTitle': 'Darstellung: Hell / Dunkel umschalten',
+      'zentrale.chat.greet': 'Hallo! Wie kann ich dir heute helfen?',
+      'zentrale.chat.lead':
+        'Schreibe direkt hier in der Zentrale oder wechsle jederzeit aus dem kleinen Eck-Fenster hierher.',
+      'zentrale.chat.chipBriefing': 'Tagesbriefing',
+      'zentrale.chat.chipConnectors': 'Aktive Connectors & Skills',
+      'zentrale.chat.chipDownloads': 'Downloads prüfen',
+      'zentrale.chat.chipCron': 'Cronjob planen',
+      'zentrale.chat.placeholder': 'Frag Aura oder gib einen Auftrag …',
+      'zentrale.chat.delete': 'Chat löschen',
+      'zentrale.chat.send': 'Senden',
+      'zentrale.discover.title': 'Aura anpassen',
+      'zentrale.discover.lead': 'Verbinde deine bevorzugten Apps und passe an, wie Aura Aufgaben erledigt.',
+      'zentrale.discover.connectorsDesc': 'Apps verknüpfen, um fundiertere Antworten zu erhalten',
+      'zentrale.discover.skillsDesc': 'Individuelle Fähigkeiten für bestimmte Aufgaben erstellen',
+      'zentrale.discover.viewAll': 'Alle ansehen',
+      'zentrale.discover.newSkill': '+ Skill erstellen',
+      'zentrale.catalog.addCustom': '+ Eigener MCP-Server',
+      'zentrale.catalog.searchPlaceholder': 'Suchen',
+      'zentrale.catalog.searchRegistry': 'Im MCP-Verzeichnis suchen',
+      'zentrale.catalog.registryTitle': 'Weitere Server im offiziellen MCP-Verzeichnis',
+      'zentrale.catalog.registryDesc':
+        'Gefunden auf registry.modelcontextprotocol.io. Diese Server hat Aura nicht vorab geprüft – jede ihrer Aktionen fragt vorher nach.',
+      'zentrale.skills.openFolder': 'Ordner öffnen',
+      'zentrale.skills.subhead': 'Erste Schritte & installierte Skills',
+      'zentrale.settings.checkUpdate': 'Nach Updates suchen',
+      'zentrale.settings.lead':
+        'KI-Modell (Gemini oder lokal über Ollama), API-Key, Kostenbudget, Tastenkürzel und Darstellung.',
+      'zentrale.settings.modelCard': 'KI-Modell & Anbieter',
+      'zentrale.settings.providerLabel': 'Womit soll Aura arbeiten?',
+      'zentrale.settings.geminiCard': 'Gemini API & Modelle',
+      'zentrale.settings.apiKeyHint':
+        'Key anlegen in Google AI Studio. Der Schlüssel wird verschlüsselt im System-Schlüsselbund gespeichert.',
+      'zentrale.settings.quickPick': 'Schnellauswahl Chat- & Agent-Modell',
+      'zentrale.settings.chatModel': 'Chat- & Agent-Modell',
+      'zentrale.settings.dictationModel': 'Spracheingabe-Modell',
+      'zentrale.settings.liveVoice': 'Live-Stimme (z. B. Kore, Puck, Aoede)',
+      'zentrale.settings.liveFps': 'Bildschirmbilder pro Sekunde (Live)',
+      'zentrale.settings.budgetLabel': 'Monatsbudget in USD (0 = kein Limit)',
+      'zentrale.settings.ollamaCard': 'Lokale Modelle (Ollama & Whisper)',
+      'zentrale.settings.ollamaUrl': 'Ollama-Adresse',
+      'zentrale.settings.checkAgain': 'Erneut prüfen',
+      'zentrale.settings.ollamaModel': 'Modell für Chat, Agent, Rambler und Live',
+      'zentrale.settings.pull': 'Herunterladen',
+      'zentrale.settings.ollamaCtx': 'Kontextlänge (Gedächtnis pro Auftrag)',
+      'zentrale.settings.whisper': 'Lokale Spracherkennung (Whisper)',
+      'zentrale.settings.shortcutsCard': 'Tastenkürzel',
+      'zentrale.settings.shortcutsDesc':
+        'Feld anklicken und gewünschte Tastenkombination drücken (z. B. Control+Space). Rücktaste löscht das Kürzel.',
+      'zentrale.settings.hotkeyGemini': 'Aura-Eckfenster öffnen / minimieren',
+      'zentrale.settings.hotkeyRambler': 'Rambler (Diktieren & Text umschreiben)',
+      'zentrale.settings.hotkeyLive': 'Live mit Bildschirm',
+      'zentrale.settings.hotkeyStop': 'Notbremse (Agent sofort stoppen)',
+      'zentrale.settings.appearanceCard': 'Darstellung, Sprache & Systemstart',
+      'zentrale.settings.themeLabel': 'Farbschema der Zentrale',
+      'zentrale.settings.themeDark': 'Dunkel (Gemini Dark)',
+      'zentrale.settings.themeLight': 'Hell (Gemini Brightmode)',
+      'zentrale.settings.cornerLabel': 'Position des kleinen Eck-Fensters',
+      'zentrale.settings.glowStay': 'Bildschirmrand leuchtet, solange das Eck-Fenster offen ist',
+      'zentrale.settings.autostart': 'Aura beim Anmelden automatisch im Hintergrund starten',
+      'zentrale.settings.privacyCard': 'Datenschutz, Telemetrie & Verbesserungsprogramm',
+      'zentrale.settings.privacyDesc':
+        'Du entscheidest transparent (DSGVO-konform), was Aura an deine Aura Admin Console überträgt. Ohne deine Zustimmung bleibt alles rein lokal.',
+      'zentrale.settings.telMetrics':
+        'Stufe 1: Anonyme Nutzungs- & Performance-Statistiken (Latenzen, Tool-Erfolg, OS, RAM/VRAM – keine Chat-Inhalte)',
+      'zentrale.settings.telTraces':
+        'Stufe 2: Geschwärzte Chat- & Agent-Protokolle zur Systemverbesserung (E-Mails, Keys, Passwörter, Pfade & IBANs werden lokal geschwärzt)',
+      'zentrale.settings.adminUrl': 'Aura Admin Console URL',
+      'zentrale.settings.deleteRemote': 'Alle meine Server-Protokolle löschen (DSGVO)',
+      'zentrale.overview.lead': 'Hier siehst und steuerst du, was Aura als Agent darf und womit es arbeitet.',
+      'zentrale.overview.agentOn': 'Aura darf am PC handeln (Agent)',
+      'zentrale.overview.agentOffHint': 'Ausgeschaltet antwortet Aura nur im Chat, ohne Werkzeuge.',
+      'zentrale.overview.agentVersion': 'Agent-Version',
+      'zentrale.overview.agentV2Desc':
+        'v2 plant, prüft seine Ergebnisse nach, bedient Browser und Programme und hat ein Gedächtnis. Folgenreiches fragt immer vorher; Regeln unter „Regeln“.',
+      'zentrale.overview.webTitle': 'Zentrale im Browser',
+      'zentrale.overview.webDesc':
+        'Die Zentrale läuft auch in deinem Browser (127.0.0.1) mit einem geheimen Zugangslink, der bei jedem Start neu erzeugt wird.',
+      'zentrale.overview.resetWeb': 'Alle Browser abmelden',
+      'zentrale.overview.approvalTitle': 'So funktioniert die Freigabe',
+      'zentrale.overview.approvalDesc':
+        'Jedes Werkzeug hat eine Regel: Standard (ändernde Aktionen fragen, lesende laufen sofort), Immer fragen, Nie fragen oder Aus.',
+      'zentrale.profile.lead':
+        'Was Aura über dich wissen darf, damit Antworten besser passen. Das Profil bleibt auf diesem PC und geht nur als Kontext an dein gewähltes Modell.',
+      'zentrale.profile.name': 'Name oder wie Aura dich ansprechen soll',
+      'zentrale.profile.location': 'Ort und Zeitzone',
+      'zentrale.profile.locationPlaceholder': 'z. B. Hamburg, MEZ',
+      'zentrale.profile.locModeLabel': 'Standort für Wetter und Fragen in der Nähe',
+      'zentrale.profile.locDevice':
+        'Automatisch über das Gerät (GPS / Standortdienst des Systems, sonst ungefähre IP-Ortung)',
+      'zentrale.profile.locIp': 'Ungefähr über meine IP-Adresse (Stadt, über ipapi.co)',
+      'zentrale.profile.locProfile': 'Nur der Ort oben (nichts wird automatisch ermittelt)',
+      'zentrale.profile.occupation': 'Beruf oder Rolle',
+      'zentrale.profile.occupationPlaceholder': 'z. B. Produktmanager, Student, Entwickler',
+      'zentrale.profile.about': 'Über dich',
+      'zentrale.profile.aboutPlaceholder': 'Woran du arbeitest, Interessen, Geräte, Projekte …',
+      'zentrale.profile.prefs': 'Wie Aura antworten soll',
+      'zentrale.profile.prefsPlaceholder': 'z. B. kurz und direkt, duzen, Code mit Kommentaren, metrische Einheiten',
+      'zentrale.profile.share': 'Profil in Chats und Agent-Aufträgen verwenden',
+      'zentrale.profile.shareHint':
+        'Bei Gemini wird der Text mit jeder Anfrage gesendet, bei Ollama bleibt er lokal. Keine Passwörter oder Schlüssel hier eintragen.',
+      'zentrale.secrets.addLogin': 'Website-Login hinzufügen',
+      'zentrale.secrets.addSecret': 'Schlüssel hinzufügen',
+      'zentrale.secrets.lead':
+        'API-Keys, Tokens, Anmeldungen und Passwörter für Gemini, MCP-Server und Dienste. Verschlüsselt im Schlüsselspeicher deines Systems.',
+      'zentrale.tools.title': 'Eingebaute Werkzeuge',
+      'zentrale.tools.lead':
+        'Diese Werkzeuge bringt Aura von Haus aus mit. Terminal-Befehle sind in run_command gebündelt und über deine Regeln gesteuert.',
+      'zentrale.tools.v2Title': 'Erweiterte Agent-v2-Werkzeuge (System, Browser & Zeitplan)',
+      'zentrale.tools.v2Desc':
+        'Spezialisierte Werkzeuge für Agent v2. Sicherheitsstufen (T0 = lesend, T1/T2 = fragt bei Änderungen) steuerst du unter „Regeln“.',
+      'zentrale.servers.reconnect': 'Neu verbinden',
+      'zentrale.servers.add': 'Server hinzufügen',
+      'zentrale.servers.lead':
+        'MCP-Server geben Aura zusätzliche Werkzeuge wie Browser-Steuerung, Kalender oder eigene Skripte. Klicke auf einen Server für seine Werkzeuge.',
+      'zentrale.tasks.title': 'Geplant & Cronjobs',
+      'zentrale.tasks.lead':
+        'Aufgaben, die Aura einmalig, täglich, im Intervall oder per 5-Felder-Cronjob (z. B. 0 8 * * 1-5) im Hintergrund ausführt.',
+      'zentrale.tasks.addBriefing': '+ Tagesbriefing',
+      'zentrale.tasks.addCron': '+ Aufgabe / Cronjob erstellen',
+      'zentrale.instructions.title': 'Anweisungen (AGENTS.md)',
+      'zentrale.instructions.lead':
+        'Was Aura immer wissen oder beachten soll, z. B. wo deine Dateien liegen oder wie es antworten soll.',
+      'zentrale.rules.title': 'Regeln & Ausführ-Richtlinien',
+      'zentrale.rules.addRule': '+ Feinregel hinzufügen',
+      'zentrale.rules.lead':
+        'Lege fest, welchen Freigabe-Modus Aura nutzt (Request Review, Default, Auto oder Turbo) und verfeinere ihn mit Deny / Ask / Allow-Regeln.',
+      'zentrale.rules.presetHead': 'Freigabe-Modus (Permission Preset)',
+      'zentrale.rules.presetBadge': 'Vorrang: Deny > Ask > Allow > Preset',
+      'zentrale.rules.presetDesc':
+        'Deine Feinregeln aus policy.toml liegen immer über dem gewählten Modus. Kritische Sicherheitsgrenzen bleiben immer geschützt.',
+      'zentrale.rules.quickHead': 'Standard-Richtlinien nach Bereich',
+      'zentrale.rules.quickDesc': 'Steuert das Grundverhalten der eingebauten Werkzeuge.',
+      'zentrale.rules.visualHead': 'Feinregeln für Befehle, Webseiten & MCP-Werkzeuge (policy.toml)',
+      'zentrale.rules.visualDesc':
+        '„Immer erlauben“ auf einer Freigabekarte im Chat legt hier automatisch eine Regel an.',
+      'zentrale.rules.rawSummary': 'Erweitert: policy.toml direkt als Text bearbeiten',
+      'zentrale.rules.saveToml': 'TOML speichern',
+      'zentrale.memory.pause': 'Pausieren',
+      'zentrale.memory.clearAll': 'Alles löschen',
+      'zentrale.memory.lead':
+        'Was sich Aura über dich und deinen Rechner gemerkt hat. Passwörter und Kontodaten speichert Aura nie.',
+      'zentrale.log.openFile': 'Datei im Ordner zeigen (v1)',
+      'zentrale.log.refresh': 'Aktualisieren',
+      'zentrale.log.lead': 'Alles, was Aura als Agent getan hat, neueste zuerst.',
+      'zentrale.doctor.run': 'Erneut prüfen',
+      'zentrale.doctor.lead': 'Prüft, ob alles da ist, was der Agent für seine Fähigkeiten braucht.',
+      'zentrale.chats.title': 'Gespeicherte Chats',
+      'zentrale.chats.lead':
+        'Klicke auf einen Chat, um ihn direkt hier in der Zentrale zu öffnen und weiterzuschreiben.',
+      'zentrale.fb.heading': 'Feedback an Aura senden',
+      'zentrale.fb.desc':
+        'Dein Feedback landet direkt in der Aura Admin Console (oder als Fallback auf GitHub bzw. zum Kopieren).',
+      'zentrale.fb.legend': 'Worum geht es?',
+      'zentrale.fb.bug': 'Fehler melden',
+      'zentrale.fb.feature': 'Idee / Wunsch',
+      'zentrale.fb.feedback': 'Rückmeldung',
+      'zentrale.fb.titleLabel': 'Kurzer Betreff (optional)',
+      'zentrale.fb.titlePlaceholder': 'z. B. Kopfhörer-Verbindung unter Windows 11',
+      'zentrale.fb.msgLabel': 'Beschreibung *',
+      'zentrale.fb.msgPlaceholder': 'Was hat gut geklappt, was hat gehakt oder was fehlt dir noch?',
+      'zentrale.fb.sysInfo':
+        'Harmlose Systeminfos anhängen (Aura-Version, Betriebssystem, Modell, RAM/VRAM – keine Schlüssel)',
+      'zentrale.fb.trace': 'Aktuellen Chat-Verlauf (automatisch geschwärzt) als Diagnose-Protokoll anhängen',
+      'zentrale.fb.copy': 'Text kopieren',
+      'zentrale.fb.submit': 'Feedback senden',
+      'zentrale.noAccess.title': 'Kein Zugang',
+      'zentrale.noAccess.desc':
+        'Diese Seite braucht einen frischen Zugangslink. Öffne sie über Aura: Tray-Symbol → „Aura Zentrale im Browser“.',
+      'zentrale.noAccess.hint': 'Der Link gilt nur, solange Aura läuft, und wird bei jedem Start neu erzeugt.',
 
       'update.title': 'Aura – Update verfügbar',
       'update.heading': 'Neue Aura-Version verfügbar',
@@ -1118,9 +1501,119 @@
     return str;
   }
 
+  // Common dynamically rendered German UI phrases (buttons, badges, empty states in zentrale.js / panel.js / ollama-ui.js)
+  // translated automatically when the active language is not German.
+  const DYNAMIC_PHRASES_DE_TO_EN = {
+    Verbinden: 'Connect',
+    Verbunden: 'Connected',
+    Trennen: 'Disconnect',
+    'Nicht verbunden': 'Not connected',
+    Verfügbar: 'Available',
+    Installiert: 'Installed',
+    Installieren: 'Install',
+    Deinstallieren: 'Uninstall',
+    Einrichten: 'Set up',
+    Konfigurieren: 'Configure',
+    Bearbeiten: 'Edit',
+    Löschen: 'Delete',
+    Entfernen: 'Remove',
+    Speichern: 'Save',
+    Abbrechen: 'Cancel',
+    Schließen: 'Close',
+    Öffnen: 'Open',
+    Hinzufügen: 'Add',
+    Erstellen: 'Create',
+    'Neu laden': 'Reload',
+    Aktualisieren: 'Refresh',
+    'Jetzt ausführen': 'Run now',
+    Stoppen: 'Stop',
+    Aktiv: 'Active',
+    Aktiviert: 'Enabled',
+    Deaktiviert: 'Disabled',
+    Pausiert: 'Paused',
+    Standard: 'Default',
+    'Immer fragen': 'Always ask',
+    'Nie fragen': 'Never ask',
+    Aus: 'Off',
+    Erlauben: 'Allow',
+    Ablehnen: 'Deny',
+    'Immer erlauben': 'Always allow',
+    Prüfen: 'Check',
+    Testen: 'Test',
+    Gespeichert: 'Saved',
+    'Gespeichert.': 'Saved.',
+    'Lade …': 'Loading …',
+    'Hardware erkannt': 'Hardware detected',
+    'Hardware wird erkannt …': 'Detecting hardware …',
+    'Keine Einträge': 'No entries',
+    'Keine gespeicherten Chats.': 'No saved chats.',
+    'Noch keine gespeicherten Chats': 'No saved chats yet',
+    'Noch keine gespeicherten Chats.': 'No saved chats yet.',
+    'Keine geplanten Aufgaben.': 'No scheduled tasks.',
+    'Noch keine geplanten Aufgaben oder Cronjobs.': 'No scheduled tasks or cronjobs yet.',
+    'Keine passenden Skills gefunden.': 'No matching skills found.',
+    'Antwortet …': 'Replying …',
+    Senden: 'Send',
+    'Verbinde …': 'Connecting …',
+    'Neu verbinden': 'Reconnect',
+    'Nicht gespeichert': 'Unsaved',
+    'Noch keine MCP-Server eingerichtet.': 'No MCP servers configured yet.',
+    'Noch keine Schlüssel gespeichert.': 'No keys saved yet.',
+    'Noch keine Einträge im Gedächtnis.': 'No memory entries yet.',
+    'Noch keine Aktionen protokolliert.': 'No actions logged yet.',
+    'Noch keine Feinregeln.': 'No custom rules yet.',
+    'Im Ordner zeigen': 'Show in folder',
+    'Ordner öffnen': 'Open folder',
+    'Erneut prüfen': 'Check again',
+    Kopieren: 'Copy',
+    'Kopiert!': 'Copied!',
+    'Eingebaute Werkzeuge': 'Built-in Tools',
+    'MCP-Server': 'MCP Servers',
+    Werkzeuge: 'Tools',
+    Skills: 'Skills',
+    Regeln: 'Rules',
+    Gedächtnis: 'Memory',
+    Aktionsprotokoll: 'Activity Log',
+    Systemprüfung: 'System Check',
+    Profil: 'Profile',
+    Einstellungen: 'Settings',
+    Übersicht: 'Overview',
+    'Neuer Chat': 'New Chat'
+  };
+
+  function translateDynamicSubtree(container, lang) {
+    if (!container || !container.querySelectorAll) return;
+    const isDe = langCode(lang) === 'de';
+    const els = container.querySelectorAll(
+      'button, a, span, b, strong, h1, h2, h3, p, td, th, label, option, div.badge, div.muted, div.empty'
+    );
+    for (const el of els) {
+      if (el.hasAttribute('data-i18n')) continue;
+      if (el.children.length > 0) continue;
+      const raw = (el.textContent || '').trim();
+      if (!raw) continue;
+      if (isDe) {
+        if (el.dataset && el.dataset.i18nOrigDe) {
+          el.textContent = el.dataset.i18nOrigDe;
+        }
+      } else {
+        const key = (el.dataset && el.dataset.i18nOrigDe) || raw;
+        const mapped = DYNAMIC_PHRASES_DE_TO_EN[key];
+        if (mapped) {
+          if (el.dataset && !el.dataset.i18nOrigDe) el.dataset.i18nOrigDe = key;
+          el.textContent = mapped;
+        }
+      }
+    }
+  }
+
+  let activeLangByDoc = new WeakMap();
+  let observerByDoc = new WeakMap();
+
   function applyDom(doc, lang) {
     if (!doc) return;
     const code = langCode(lang);
+    activeLangByDoc.set(doc, lang);
     const rootEl = doc.documentElement || (doc.ownerDocument && doc.ownerDocument.documentElement);
     if (rootEl) {
       rootEl.lang = code;
@@ -1149,10 +1642,27 @@
       const k = el.getAttribute('data-i18n-aria');
       if (k) el.setAttribute('aria-label', t(k, lang));
     });
+    if (doc.body) {
+      translateDynamicSubtree(doc.body, lang);
+      if (typeof MutationObserver !== 'undefined' && !observerByDoc.has(doc)) {
+        const obs = new MutationObserver((mutations) => {
+          const curLang = activeLangByDoc.get(doc);
+          if (!curLang || langCode(curLang) === 'de') return;
+          for (const m of mutations) {
+            for (const node of m.addedNodes) {
+              if (node && node.nodeType === 1) translateDynamicSubtree(node, curLang);
+            }
+          }
+        });
+        obs.observe(doc.body, { childList: true, subtree: true });
+        observerByDoc.set(doc, obs);
+      }
+    }
   }
 
   const AuraI18n = {
     SUPPORTED_LANGUAGES,
+    DICT,
     langCode,
     normalizeLanguage,
     isRtl,

@@ -524,17 +524,22 @@ async function load(force) {
     $('zChatModelInfo').textContent = `${modelLabel}${S.agentEnabled ? ` · Agent ${S.agentVersion}` : ' · Nur Chat'}`;
   }
   if ($('zChatGreetTitle')) {
+    const lang = ($('cfgLanguage') && $('cfgLanguage').value) || 'English';
+    const greet =
+      typeof AuraI18n !== 'undefined' ? AuraI18n.t('zentrale.chat.greet', lang) : 'Hello! How can I help you today?';
     $('zChatGreetTitle').textContent = S.profileName
-      ? `Hallo ${S.profileName}! Wie kann ich dir helfen?`
-      : 'Hallo! Wie kann ich dir heute helfen?';
+      ? greet.replace(/^(Hello|Hallo)!/i, `$1 ${S.profileName}!`)
+      : greet;
   }
   if ($('profileAvatarBtn')) {
     const initial = (S.profileName || 'Aura').trim().charAt(0).toUpperCase() || 'A';
     $('profileAvatarBtn').textContent = initial;
-    $('profileAvatarBtn').title = S.profileName ? `Profil: ${S.profileName}` : 'Profil';
+    $('profileAvatarBtn').title = S.profileName ? `${S.profileName}` : 'Profile';
   }
   if ($('navLocText')) {
-    $('navLocText').textContent = S.profileName ? `${S.profileName} · Aus deinem Profil` : 'Aus deinem Profil';
+    const lang = ($('cfgLanguage') && $('cfgLanguage').value) || 'English';
+    const fromProf = typeof AuraI18n !== 'undefined' ? AuraI18n.t('zentrale.fromProfile', lang) : 'From your profile';
+    $('navLocText').textContent = S.profileName ? `${S.profileName} · ${fromProf}` : fromProf;
   }
   renderOverview();
   applyPermissionPresetUi(S.permissionPreset || 'default');
