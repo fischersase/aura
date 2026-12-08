@@ -149,8 +149,45 @@ test('updater: checkForUpdate detects newer Windows exe release and respects ski
   assert.strictEqual(res.skipped, false);
   assert.strictEqual(res.latestVersion, '0.21.0');
   assert.strictEqual(res.assetName, 'Aura-Setup.exe');
+  assert.strictEqual(res.canDirectInstall, true);
   assert.strictEqual(res.downloadUrl, mockRelease.assets[0].browser_download_url);
   assert.strictEqual(res.sumsUrl, mockRelease.assets[1].browser_download_url);
+
+  // Linux .deb and AppImage direct install support:
+  const linuxRelease = {
+    ...mockRelease,
+    assets: [
+      ...mockRelease.assets,
+      {
+        name: 'aura_amd64.deb',
+        size: 88_000_000,
+        browser_download_url: 'https://github.com/fischersase/aura/releases/download/v0.21.0/aura_amd64.deb'
+      },
+      {
+        name: 'Aura-x86_64.AppImage',
+        size: 92_000_000,
+        browser_download_url: 'https://github.com/fischersase/aura/releases/download/v0.21.0/Aura-x86_64.AppImage'
+      }
+    ]
+  };
+  const fakeLinuxFetch = async () => ({ ok: true, status: 200, json: async () => linuxRelease });
+  const debRes = await updater.checkForUpdate({
+    currentVersion: '0.20.0',
+    platform: 'linux',
+    isAppImage: false,
+    fetchImpl: fakeLinuxFetch
+  });
+  assert.strictEqual(debRes.assetName, 'aura_amd64.deb');
+  assert.strictEqual(debRes.canDirectInstall, true);
+
+  const appImgRes = await updater.checkForUpdate({
+    currentVersion: '0.20.0',
+    platform: 'linux',
+    isAppImage: true,
+    fetchImpl: fakeLinuxFetch
+  });
+  assert.strictEqual(appImgRes.assetName, 'Aura-x86_64.AppImage');
+  assert.strictEqual(appImgRes.canDirectInstall, true);
 
   const skippedRes = await updater.checkForUpdate({
     currentVersion: '0.20.0',

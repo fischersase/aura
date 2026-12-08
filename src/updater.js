@@ -55,10 +55,17 @@ function isAllowedDownloadUrl(url) {
  *   currentVersion: string,
  *   skippedVersion?: string,
  *   platform?: NodeJS.Platform,
+ *   isAppImage?: boolean,
  *   fetchImpl?: typeof fetch
  * }} opts
  */
-async function checkForUpdate({ currentVersion, skippedVersion = '', platform = process.platform, fetchImpl = fetch }) {
+async function checkForUpdate({
+  currentVersion,
+  skippedVersion = '',
+  platform = process.platform,
+  isAppImage = !!process.env.APPIMAGE,
+  fetchImpl = fetch
+}) {
   const res = await fetchImpl(API_LATEST, {
     headers: {
       Accept: 'application/vnd.github+json',
@@ -73,7 +80,7 @@ async function checkForUpdate({ currentVersion, skippedVersion = '', platform = 
   const isNewer = !!latestVersion && compareVersions(latestVersion, currentVersion) > 0;
   const skipped = !!skippedVersion && compareVersions(latestVersion, skippedVersion) === 0;
   const assets = Array.isArray(rel.assets) ? rel.assets : [];
-  const wantAsset = platform === 'win32' ? 'Aura-Setup.exe' : 'aura_amd64.deb';
+  const wantAsset = platform === 'win32' ? 'Aura-Setup.exe' : isAppImage ? 'Aura-x86_64.AppImage' : 'aura_amd64.deb';
   const exe = assets.find((a) => a && a.name === wantAsset);
   const sums = assets.find((a) => a && a.name === 'SHA256SUMS');
 
@@ -91,7 +98,9 @@ async function checkForUpdate({ currentVersion, skippedVersion = '', platform = 
     downloadUrl: exe && isAllowedDownloadUrl(exe.browser_download_url) ? String(exe.browser_download_url) : '',
     sumsUrl: sums && isAllowedDownloadUrl(sums.browser_download_url) ? String(sums.browser_download_url) : '',
     sizeBytes: exe ? Number(exe.size || 0) : 0,
-    platform
+    platform,
+    canDirectInstall:
+      (platform === 'win32' || platform === 'linux') && !!(exe && isAllowedDownloadUrl(exe.browser_download_url))
   };
 }
 
@@ -124,7 +133,7 @@ async function downloadAndVerify({ downloadUrl, sumsUrl = '', assetName, version
     throw new Error('Download-Adresse liegt nicht auf GitHub Releases.');
   }
   const safeVer = String(version || 'latest').replace(/[^0-9A-Za-z._-]/g, '') || 'latest';
-  const ALLOWED_ASSETS = new Set(['Aura-Setup.exe', 'aura_amd64.deb']);
+  const ALLOWED_ASSETS = new Set(['Aura-Setup.exe', 'aura_amd64.deb', 'Aura-x86_64.AppImage']);
   const safeName = ALLOWED_ASSETS.has(assetName) ? assetName : 'Aura-Setup.exe';
   const tmpRoot = path.resolve(os.tmpdir());
   const dir = path.resolve(tmpRoot, `aura-update-${safeVer}`);
