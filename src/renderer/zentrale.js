@@ -2580,7 +2580,10 @@ async function loadSettingsPage() {
     $('cfgThemeSelect').value = s.theme || document.documentElement.getAttribute('data-theme') || 'dark';
   }
   if ($('cfgPanelCorner')) $('cfgPanelCorner').value = s.panelCorner || 'bottom-right';
-  if ($('cfgLanguage')) $('cfgLanguage').value = s.language || 'Deutsch';
+  if ($('cfgLanguage')) {
+    $('cfgLanguage').value = s.language || 'English';
+    if (!$('cfgLanguage').value) $('cfgLanguage').value = 'English';
+  }
   if ($('cfgGlowStay')) $('cfgGlowStay').checked = s.glowStay !== false;
   if ($('cfgAutostart')) $('cfgAutostart').checked = Boolean(s.autostart);
   if ($('cfgTelemetryMetrics')) $('cfgTelemetryMetrics').checked = Boolean(s.telemetryMetricsOptIn);
@@ -2726,7 +2729,7 @@ if ($('cfgSaveBtn')) {
       hotkeyStop: ($('cfgHotkeyStop') && $('cfgHotkeyStop').value.trim()) || '',
       theme: ($('cfgThemeSelect') && $('cfgThemeSelect').value) || currentTheme(),
       panelCorner: ($('cfgPanelCorner') && $('cfgPanelCorner').value) || 'bottom-right',
-      language: ($('cfgLanguage') && $('cfgLanguage').value.trim()) || 'Deutsch',
+      language: ($('cfgLanguage') && $('cfgLanguage').value.trim()) || 'English',
       glowStay: $('cfgGlowStay') ? $('cfgGlowStay').checked : true,
       autostart: $('cfgAutostart') ? $('cfgAutostart').checked : true,
       telemetryMetricsOptIn: $('cfgTelemetryMetrics') ? $('cfgTelemetryMetrics').checked : false,
