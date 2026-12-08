@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="color-scheme" content="dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
-<title>Aura – Einrichtung</title>
+<title data-i18n="setup.title">Aura – Setup</title>
 <style>
   :root { --bg: #0e0e10; --card: #1e1f20; --text: #e3e3e3; --muted: #8e918f; --blue: #a8c7fa; --line: rgba(255,255,255,.08);
     font-family: "Google Sans", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; color-scheme: dark; --link: #a8c7fa;
@@ -66,109 +66,132 @@
   <div class="dots"></div>
 
   <section class="step on" data-step="welcome">
-    <h1><img src="../../assets/icon.png" alt="">Willkommen bei Aura</h1>
-    <p>Dein Assistent im Googlebook-Stil: leuchtender Bildschirmrand, kleines Fenster für Fragen, Live mit Bildschirmfreigabe und Rambler-Diktat. Mit Gemini oder lokalen Modellen.</p>
-    <p>Die Einrichtung dauert etwa zwei Minuten.</p>
+    <h1><img src="../../assets/icon.png" alt=""><span data-i18n="setup.welcome.title">Welcome to Aura</span></h1>
+    <p data-i18n="setup.welcome.desc">Your desktop AI assistant: glowing screen edge, compact chat window, Live screen sharing, and Rambler voice dictation. Powered by Gemini or local models.</p>
+    <p data-i18n="setup.welcome.time">Setup takes about two minutes.</p>
+    <div class="box" style="margin-top:16px">
+      <label for="setupLanguage" style="margin-top:0;font-weight:500" data-i18n="setup.welcome.langLabel">Choose your language</label>
+      <select id="setupLanguage">
+        <option value="English">English</option>
+        <option value="Deutsch">Deutsch</option>
+        <option value="Español">Español</option>
+        <option value="Français">Français</option>
+        <option value="Italiano">Italiano</option>
+        <option value="Português">Português</option>
+        <option value="Nederlands">Nederlands</option>
+        <option value="Polski">Polski</option>
+        <option value="Türkçe">Türkçe</option>
+        <option value="Русский">Русский</option>
+        <option value="Українська">Українська</option>
+        <option value="العربية">العربية (Arabic)</option>
+        <option value="हिन्दी">हिन्दी (Hindi)</option>
+        <option value="中文 (简体)">中文 (简体)</option>
+        <option value="日本語">日本語</option>
+        <option value="한국어">한국어</option>
+      </select>
+      <div class="hint" data-i18n="setup.welcome.langHint">Detected automatically from your system. You can change this anytime in Settings.</div>
+    </div>
   </section>
 
   <section class="step" data-step="provider">
-    <h1 tabindex="-1">Welches Modell?</h1>
-    <div id="hwBanner" class="hw-pill">Hardware wird erkannt …</div>
-    <button type="button" class="choice on" data-provider="gemini"><b>Gemini (Google) · Empfohlen</b>
-      <span>Am stärksten, inklusive Live-Gespräch in Echtzeit und schnellem Start auf jedem PC. Braucht ein Google-Konto und einen kostenlosen/günstigen API-Key.</span>
-      <div class="badge" id="geminiChoiceBadge">Läuft auf jedem PC (Cloud)</div></button>
-    <button type="button" class="choice" id="ollamaChoiceBtn" data-provider="ollama"><b>Lokal auf diesem Rechner (Ollama)</b>
-      <span>Gemma 4, Qwen, DeepSeek und andere offene Modelle. Kostenlos und privat, braucht aber genügend Grafikspeicher (VRAM) oder mindestens 8–16 GB RAM.</span>
-      <div class="badge" id="ollamaChoiceBadge">Prüfe Speicher …</div></button>
+    <h1 tabindex="-1" data-i18n="setup.provider.title">Which model?</h1>
+    <div id="hwBanner" class="hw-pill" data-i18n="setup.provider.detecting">Detecting hardware …</div>
+    <button type="button" class="choice on" data-provider="gemini"><b data-i18n="setup.provider.geminiTitle">Gemini (Google) · Recommended</b>
+      <span data-i18n="setup.provider.geminiDesc">Most capable, including real-time Live conversations and instant startup on any PC. Requires a Google account and a free or pay-as-you-go API key.</span>
+      <div class="badge" id="geminiChoiceBadge" data-i18n="setup.provider.geminiBadge">Runs on any PC (Cloud)</div></button>
+    <button type="button" class="choice" id="ollamaChoiceBtn" data-provider="ollama"><b data-i18n="setup.provider.ollamaTitle">Local on this computer (Ollama)</b>
+      <span data-i18n="setup.provider.ollamaDesc">Gemma 4, Qwen, DeepSeek and other open models. Free and private, but requires sufficient GPU memory (VRAM) or at least 8–16 GB RAM.</span>
+      <div class="badge" id="ollamaChoiceBadge" data-i18n="setup.provider.ollamaChecking">Checking memory …</div></button>
   </section>
 
   <section class="step" data-step="ollama">
-    <h1 tabindex="-1">Lokale Modelle einrichten</h1>
+    <h1 tabindex="-1" data-i18n="setup.ollama.title">Set up local models</h1>
     <div id="ollamaBox"></div>
   </section>
 
   <section class="step" data-step="key">
-    <h1 tabindex="-1">Gemini API-Key in 60 Sekunden erstellen</h1>
-    <p>Damit Aura mit Google Gemini sprechen kann, brauchst du einmalig deinen persönlichen Schlüssel:</p>
-    <button type="button" class="primary cta-wide" data-url="https://aistudio.google.com/apikey">1. Google AI Studio öffnen &amp; Key erstellen ↗</button>
+    <h1 tabindex="-1" data-i18n="setup.key.title">Create a Gemini API key in 60 seconds</h1>
+    <p data-i18n="setup.key.desc">To let Aura talk to Google Gemini, you need your personal API key once:</p>
+    <button type="button" class="primary cta-wide" data-url="https://aistudio.google.com/apikey" data-i18n="setup.key.openStudio">1. Open Google AI Studio &amp; create key ↗</button>
     <div class="guide-steps">
       <div class="guide-card">
         <span class="guide-num">1</span>
-        <div><b>Mit Google-Konto anmelden &amp; „API-Schlüssel erstellen“ klicken</b>
-          <small>AI Studio legt alles automatisch an – du brauchst kein eigenes Google-Cloud-Projekt. Mit Google AI Pro gibt es 10 $/Monat Guthaben (<button type="button" class="link" data-url="https://developers.google.com/program/my-benefits">hier aktivieren</button>).</small></div>
+        <div><b data-i18n="setup.key.step1Title">Sign in with Google &amp; click "Create API key"</b>
+          <small data-i18n="setup.key.step1Desc">AI Studio sets up everything automatically — no separate Google Cloud project needed.</small></div>
       </div>
       <div class="guide-card">
         <span class="guide-num">2</span>
-        <div><b>Schlüssel kopieren (beginnt mit <code>AIza…</code>)</b>
-          <small>Klicke in Google AI Studio einfach auf das Kopieren-Symbol neben deinem neuen Schlüssel.</small></div>
+        <div><b data-i18n="setup.key.step2Title">Copy your key (starts with AIza…)</b>
+          <small data-i18n="setup.key.step2Desc">Click the copy icon next to your new key in Google AI Studio.</small></div>
       </div>
       <div class="guide-card">
         <span class="guide-num">3</span>
-        <div><b>Hier einfügen &amp; prüfen</b>
-          <small>Der Schlüssel wird verschlüsselt direkt in Windows/System-Schlüsselbund gespeichert und bleibt auch nach Updates erhalten.</small></div>
+        <div><b data-i18n="setup.key.step3Title">Paste &amp; verify here</b>
+          <small data-i18n="setup.key.step3Desc">Your key is encrypted in your OS keyring and preserved across updates.</small></div>
       </div>
     </div>
     <div id="clipBanner" class="clip-banner hidden" role="status" aria-live="polite">
-      <span>Gemini-Key in der Zwischenablage erkannt!</span>
-      <button type="button" id="pasteClipBannerBtn" class="primary">Jetzt einfügen &amp; prüfen</button>
+      <span data-i18n="setup.key.clipFound">Gemini API key detected in clipboard!</span>
+      <button type="button" id="pasteClipBannerBtn" class="primary" data-i18n="setup.key.clipBtn">Paste &amp; verify now</button>
     </div>
-    <label for="apiKey">Dein Gemini API-Key</label>
+    <label for="apiKey" data-i18n="setup.key.label">Your Gemini API key</label>
     <div class="row">
       <input id="apiKey" name="apiKey" type="password" placeholder="AIza…" spellcheck="false" autocorrect="off" autocapitalize="none" autocomplete="off" aria-describedby="keyStatus">
-      <button type="button" id="toggleKeyVis" class="icon-toggle" aria-pressed="false" title="Schlüssel anzeigen">👁</button>
-      <button type="button" id="testKey">Prüfen</button>
+      <button type="button" id="toggleKeyVis" class="icon-toggle" aria-pressed="false" data-i18n-title="setup.key.toggleShow" title="Show key">👁</button>
+      <button type="button" id="testKey" data-i18n="common.test">Test</button>
     </div>
     <div class="key-actions">
-      <button type="button" id="pasteKeyBtn">Aus Zwischenablage einfügen &amp; prüfen</button>
+      <button type="button" id="pasteKeyBtn" data-i18n="setup.key.pasteBtn">Paste from clipboard &amp; verify</button>
     </div>
     <div id="keyStatus" class="status" role="status" aria-live="polite"></div>
   </section>
 
   <section class="step" data-step="budget">
-    <h1>Budget festlegen</h1>
-    <p>Die App zählt die geschätzten Kosten pro Monat mit, zeigt sie im Aura-Fenster an und stoppt Anfragen, sobald das Budget erreicht ist.</p>
-    <label for="budget">Monatsbudget in USD</label>
+    <h1 data-i18n="setup.budget.title">Set monthly budget</h1>
+    <p data-i18n="setup.budget.desc">Aura tracks estimated monthly API costs, displays them in the chat bar, and pauses requests once your budget is reached.</p>
+    <label for="budget" data-i18n="setup.budget.label">Monthly budget in USD</label>
     <input id="budget" type="text" inputmode="decimal" value="10">
     <div class="box" style="margin-top:14px">
-      <b>Empfohlen: zusätzlich eine harte Grenze bei Google setzen</b>
+      <b data-i18n="setup.budget.tipTitle">Recommended: also set a hard spend cap at Google</b>
       <ol style="margin:8px 0 0">
-        <li><button class="link" data-url="https://aistudio.google.com/spend">AI Studio → Spend</button> öffnen und das Projekt deines Keys wählen.</li>
-        <li>„Monthly spend cap“ → „Edit spend cap“ → denselben Betrag eintragen.</li>
+        <li><button class="link" data-url="https://aistudio.google.com/spend">AI Studio → Spend</button></li>
+        <li>„Monthly spend cap“ → „Edit spend cap“</li>
       </ol>
-      <p style="margin:8px 0 0;font-size:13px">Google rechnet mit bis zu 10 Minuten Verzögerung ab, kleine Überschreitungen sind also möglich.</p>
+      <p style="margin:8px 0 0;font-size:13px" data-i18n="setup.budget.tipNote">Google bills with up to a 10-minute delay, so small overages are possible.</p>
     </div>
   </section>
 
   <section class="step" data-step="done">
-    <h1>Fertig</h1>
+    <h1 data-i18n="setup.done.title">All set</h1>
     <div class="box">
-      <div><kbd id="kG"></kbd> Aura öffnen / minimieren (Chat bleibt unten rechts erhalten)</div>
-      <div style="margin-top:6px"><kbd id="kL"></kbd> Live mit Bildschirm</div>
-      <div style="margin-top:6px"><kbd id="kD"></kbd> Rambler: im Textfeld diktieren</div>
+      <div><kbd id="kG"></kbd> <span data-i18n="setup.done.openAura">Open / minimize Aura (chat stays docked bottom-right)</span></div>
+      <div style="margin-top:6px"><kbd id="kL"></kbd> <span data-i18n="setup.done.live">Live with screen sharing</span></div>
+      <div style="margin-top:6px"><kbd id="kD"></kbd> <span data-i18n="setup.done.rambler">Rambler: dictate into any text field</span></div>
     </div>
-    <p>Kürzel, Modell und Budget änderst du jederzeit über das Aura-Symbol (Ring) im Infobereich (Rechtsklick → Einstellungen) oder indem du „Aura“ erneut startest.</p>
-    <p id="linuxDone" class="hidden">Linux mit Wayland: Greift ein Kürzel nicht, lege in den Systemeinstellungen ein eigenes Tastenkürzel mit dem Befehl <code>aura --toggle</code> (bzw. <code>--live</code>, <code>--rambler</code>) an.</p>
-    <div class="check"><input id="autostart" type="checkbox" checked><label for="autostart">Beim Anmelden automatisch starten</label></div>
+    <p data-i18n="setup.done.hint">You can change shortcuts, models, language, and budget anytime via the Aura tray icon (right-click → Settings).</p>
+    <p id="linuxDone" class="hidden">Linux / Wayland: <code>aura --toggle</code> (<code>--live</code>, <code>--rambler</code>)</p>
+    <div class="check"><input id="autostart" type="checkbox" checked><label for="autostart" data-i18n="setup.done.autostart">Start automatically when signing in</label></div>
     <div class="box" style="margin-top:14px">
-      <b>Optional: Hilf mit, Aura besser zu machen (DSGVO-konform, jederzeit änderbar)</b>
+      <b data-i18n="setup.done.telemetryTitle">Optional: Help improve Aura (GDPR-compliant, changeable anytime)</b>
       <div class="check" style="margin-top:10px;align-items:flex-start">
         <input id="optMetrics" type="checkbox" style="margin-top:3px">
-        <label for="optMetrics"><b>Anonyme Nutzungs- &amp; Performance-Statistiken teilen</b><br>
-          <span style="font-size:12.5px;color:var(--muted)">Sendet nur Latenzen, Tool-Erfolgsquoten, Version, OS und RAM/VRAM-Kategorie – niemals Chat-Texte oder Schlüssel.</span></label>
+        <label for="optMetrics"><b data-i18n="setup.done.metricsTitle">Share anonymous usage &amp; performance metrics</b><br>
+          <span style="font-size:12.5px;color:var(--muted)" data-i18n="setup.done.metricsDesc">Sends only latencies, tool success rates, version, OS and RAM/VRAM tier — never chat text or keys.</span></label>
       </div>
       <div class="check" style="margin-top:10px;align-items:flex-start">
         <input id="optTraces" type="checkbox" style="margin-top:3px">
-        <label for="optTraces"><b>Geschwärzte Chat- &amp; Agent-Protokolle zur Verbesserung teilen</b><br>
-          <span style="font-size:12.5px;color:var(--muted)">E-Mails, API-Keys, Passwörter, IBANs und Benutzernamen in Pfaden werden vor dem Senden direkt auf deinem PC geschwärzt. Jederzeit in den Einstellungen mit 1 Klick löschbar.</span></label>
+        <label for="optTraces"><b data-i18n="setup.done.tracesTitle">Share redacted chat &amp; agent logs to improve Aura</b><br>
+          <span style="font-size:12.5px;color:var(--muted)" data-i18n="setup.done.tracesDesc">Emails, API keys, passwords, IBANs and usernames in paths are redacted locally before sending.</span></label>
       </div>
     </div>
   </section>
 
   <div class="nav">
-    <button id="back">Zurück</button>
-    <button id="next" class="primary">Los geht's</button>
+    <button id="back" data-i18n="common.back">Back</button>
+    <button id="next" class="primary" data-i18n="setup.welcome.start">Get started</button>
   </div>
 </main>
+<script src="i18n.js"></script>
 <script src="ollama-ui.js"></script>
 <script src="setup.js"></script>
 </body>

@@ -505,6 +505,13 @@ document.addEventListener('change', async (e) => {
 
 async function load(force) {
   S = await z.state(force);
+  z.getSettings()
+    .then((cfg) => {
+      if (cfg && cfg.language && typeof AuraI18n !== 'undefined') {
+        AuraI18n.applyDom(document, cfg.language);
+      }
+    })
+    .catch(() => {});
   $('ver').textContent = `Version ${S.version}`;
   $('verBadge').textContent = `Version ${S.version}`;
   document.title = `Aura Zentrale ${S.version}`;
@@ -2066,6 +2073,13 @@ if (window.api.onSettingsChanged) {
       if (S) S.permissionPreset = data.permissionPreset;
       applyPermissionPresetUi(data.permissionPreset);
     }
+    if (data && data.language && typeof AuraI18n !== 'undefined') {
+      AuraI18n.applyDom(document, data.language);
+      if ($('cfgLanguage')) {
+        $('cfgLanguage').value = data.language;
+        if (!$('cfgLanguage').value) $('cfgLanguage').value = 'English';
+      }
+    }
   });
 }
 
@@ -2583,6 +2597,13 @@ async function loadSettingsPage() {
   if ($('cfgLanguage')) {
     $('cfgLanguage').value = s.language || 'English';
     if (!$('cfgLanguage').value) $('cfgLanguage').value = 'English';
+    if (typeof AuraI18n !== 'undefined') AuraI18n.applyDom(document, $('cfgLanguage').value);
+    if (!$('cfgLanguage').dataset.i18nWired) {
+      $('cfgLanguage').dataset.i18nWired = '1';
+      $('cfgLanguage').addEventListener('change', () => {
+        if (typeof AuraI18n !== 'undefined') AuraI18n.applyDom(document, $('cfgLanguage').value);
+      });
+    }
   }
   if ($('cfgGlowStay')) $('cfgGlowStay').checked = s.glowStay !== false;
   if ($('cfgAutostart')) $('cfgAutostart').checked = Boolean(s.autostart);

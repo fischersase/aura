@@ -65,7 +65,8 @@ module.exports = [
         LocalLiveSession: 'readonly',
         Audio16: 'readonly',
         PcmPlayer: 'readonly',
-        ScreenGrab: 'readonly'
+        ScreenGrab: 'readonly',
+        AuraI18n: 'readonly'
       }
     },
     rules: { ...shared, 'no-redeclare': ['error', { builtinGlobals: false }] }

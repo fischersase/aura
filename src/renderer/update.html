@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="color-scheme" content="dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
-<title>Aura – Update verfügbar</title>
+<title data-i18n="update.title">Aura – Update available</title>
 <style>
   :root {
     --bg: #131314;
@@ -128,12 +128,12 @@
   <div class="head">
     <img src="../../assets/icon.png" alt="">
     <div>
-      <h1>Neue Aura-Version verfügbar</h1>
-      <div id="verLine" class="ver">Lade Update-Informationen …</div>
+      <h1 data-i18n="update.heading">New Aura version available</h1>
+      <div id="verLine" class="ver" data-i18n="update.loadingInfo">Loading update information …</div>
     </div>
   </div>
 
-  <div id="notes" class="notes">Lade Änderungsübersicht …</div>
+  <div id="notes" class="notes" data-i18n="update.loadingNotes">Loading release notes …</div>
 
   <div id="progressWrap" class="progress-wrap hidden">
     <div id="status" class="status" role="status" aria-live="polite"></div>
@@ -141,12 +141,13 @@
   </div>
 
   <div class="actions">
-    <button type="button" id="skipBtn" class="ghost">Version überspringen</button>
+    <button type="button" id="skipBtn" class="ghost" data-i18n="update.skip">Skip version</button>
     <span class="spacer"></span>
-    <button type="button" id="laterBtn">Später</button>
-    <button type="button" id="installBtn" class="primary">Jetzt installieren</button>
+    <button type="button" id="laterBtn" data-i18n="update.later">Later</button>
+    <button type="button" id="installBtn" class="primary" data-i18n="update.install">Download &amp; install</button>
   </div>
 
+  <script src="i18n.js"></script>
   <script src="update.js"></script>
 </body>
 </html>

@@ -1155,6 +1155,9 @@ document.addEventListener('click', (e) => {
 if (window.api.onSettingsChanged) {
   window.api.onSettingsChanged((data) => {
     if (data && data.permissionPreset) setPermPresetUi(data.permissionPreset);
+    if (data && data.language && typeof AuraI18n !== 'undefined') {
+      AuraI18n.applyDom(document, data.language);
+    }
   });
 }
 
@@ -1164,6 +1167,7 @@ window.api.getSettings().then((s) => {
   $('screenToggle').classList.toggle('on', includeScreen);
   setPermPresetUi(s.permissionPreset || (s.autoApprove ? 'turbo' : 'default'));
   if (!readStoredTheme() && s.theme) applyPanelTheme(s.theme);
+  if (typeof AuraI18n !== 'undefined') AuraI18n.applyDom(document, s.language || 'English');
 });
 
 // ---------- Live ----------
