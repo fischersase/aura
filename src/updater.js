@@ -199,11 +199,100 @@ async function downloadAndVerify({ downloadUrl, sumsUrl = '', assetName, version
   return { filePath: target, bytes: received, sha256: actualSha, verified };
 }
 
+/**
+ * Installiert ein heruntergeladenes .deb-Paket unter Linux robust über:
+ * 1. `sudo -n` (falls NOPASSWD konfiguriert)
+ * 2. `pkexec /usr/bin/apt-get` (lokale Desktop-Sitzung mit PolicyKit-Agent)
+ * 3. `sudo -A /usr/bin/apt-get` mit `zenity` oder `kdialog` als grafischem Passwort-Dialog
+ *    (funktioniert auch in Remote-X11 / Chrome Remote Desktop / XRDP / VNC / minimalen WMs,
+ *    wo PolicyKit Exit-Code 127 „Not authorized“ liefert).
+ * @param {string} debPath
+ * @param {{
+ *   execFileImpl?: typeof import('child_process').execFile,
+ *   existsSyncImpl?: typeof fs.existsSync
+ * }} [deps]
+ * @returns {Promise<{ ok: boolean, method?: string, error?: string }>}
+ */
+async function installLinuxDeb(debPath, deps = {}) {
+  const execFileImpl = deps.execFileImpl || require('child_process').execFile;
+  const existsSyncImpl = deps.existsSyncImpl || fs.existsSync;
+  const aptBin = existsSyncImpl('/usr/bin/apt-get') ? '/usr/bin/apt-get' : 'apt-get';
+  const aptArgs = ['install', '-y', '--reinstall', debPath];
+  const run = (cmd, args, opts = {}) =>
+    new Promise((resolve) => {
+      execFileImpl(cmd, args, { timeout: 5 * 60 * 1000, ...opts }, (err, stdout, stderr) => {
+        resolve({
+          ok: !err,
+          code: err && typeof err.code === 'number' ? err.code : err ? 1 : 0,
+          stdout: String(stdout || ''),
+          stderr: String(stderr || (err && err.message) || '')
+        });
+      });
+    });
+
+  // 1. Schneller Pfad: NOPASSWD sudo (falls konfiguriert).
+  if (existsSyncImpl('/usr/bin/sudo')) {
+    const noPass = await run('/usr/bin/sudo', ['-n', aptBin, ...aptArgs]);
+    if (noPass.ok) return { ok: true, method: 'sudo-nopass' };
+  }
+
+  // 2. Standard-Desktop-Pfad: PolicyKit (pkexec).
+  let pkErr = null;
+  if (existsSyncImpl('/usr/bin/pkexec')) {
+    const pk = await run('/usr/bin/pkexec', [aptBin, ...aptArgs]);
+    if (pk.ok) return { ok: true, method: 'pkexec' };
+    // Exit-Code 126 = Nutzer hat den PolicyKit-Dialog bewusst abgebrochen.
+    if (pk.code === 126 || /dismissed/i.test(pk.stderr)) {
+      return { ok: false, error: 'Installation abgebrochen (Authentifizierung nicht bestätigt).' };
+    }
+    pkErr = pk;
+  }
+
+  // 3. Zuverlässiger GUI-Fallback (Remote-X11, Chrome Remote Desktop, XRDP, fehlender Polkit-Agent):
+  //    sudo -A mit temporärem 0700 SUDO_ASKPASS-Skript für zenity oder kdialog.
+  const zenityBin = existsSyncImpl('/usr/bin/zenity') ? '/usr/bin/zenity' : '';
+  const kdialogBin = !zenityBin && existsSyncImpl('/usr/bin/kdialog') ? '/usr/bin/kdialog' : '';
+  if (existsSyncImpl('/usr/bin/sudo') && (zenityBin || kdialogBin)) {
+    const askpassPath = path.join(os.tmpdir(), `aura-askpass-${process.pid}-${Date.now()}.sh`);
+    const scriptBody = zenityBin
+      ? `#!/bin/sh\nexec ${zenityBin} --password --title="Aura Update"\n`
+      : `#!/bin/sh\nexec ${kdialogBin} --password "Aura Update"\n`;
+    try {
+      fs.writeFileSync(askpassPath, scriptBody, { mode: 0o700 });
+      const res = await run('/usr/bin/sudo', ['-A', aptBin, ...aptArgs], {
+        env: { ...process.env, SUDO_ASKPASS: askpassPath }
+      });
+      if (res.ok) return { ok: true, method: zenityBin ? 'sudo-zenity' : 'sudo-kdialog' };
+      if (/no password was provided|incorrect password|1 incorrect password/i.test(res.stderr)) {
+        return { ok: false, error: 'Installation abgebrochen (Passwort nicht bestätigt).' };
+      }
+      return { ok: false, error: res.stderr.trim().slice(0, 240) || 'Installation fehlgeschlagen.' };
+    } finally {
+      try {
+        fs.rmSync(askpassPath, { force: true });
+      } catch {}
+    }
+  }
+
+  if (pkErr) {
+    return {
+      ok: false,
+      error:
+        pkErr.code === 127
+          ? 'Keine grafische Authentifizierung verfügbar (PolicyKit/zenity). Bitte im Terminal installieren: sudo apt-get install -y ' +
+            debPath
+          : pkErr.stderr.trim().slice(0, 240) || 'Installation fehlgeschlagen.'
+    };
+  }
+  return { ok: false, error: 'Kein grafischer Installer (pkexec/sudo) verfügbar.' };
+}
+
 module.exports = {
   REPO,
   compareVersions,
   isAllowedDownloadUrl,
   parseExpectedSha256,
   checkForUpdate,
-  downloadAndVerify
+  downloadAndVerify,
+  installLinuxDeb
 };
