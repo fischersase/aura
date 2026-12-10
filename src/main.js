@@ -453,7 +453,7 @@ ipcMain.handle('update:install', async () => {
           stage: 'install'
         });
       }
-      const { execFile, spawn } = require('child_process');
+      const { spawn } = require('child_process');
       // 1. AppImage direkt in-place ersetzen und neu starten (kein Passwort nötig).
       if (process.env.APPIMAGE && res.filePath.endsWith('.AppImage')) {
         const targetAppImage = process.env.APPIMAGE;
@@ -466,28 +466,10 @@ ipcMain.handle('update:install', async () => {
         setTimeout(() => app.quit(), 450);
         return { ok: true, verified: res.verified };
       }
-      // 2. .deb-Paket direkt via grafischem PolicyKit-Dialog (pkexec apt-get install) installieren & neu starten.
+      // 2. .deb-Paket direkt installieren (sudo -n → pkexec → zenity/kdialog sudo -A) & neu starten.
       if (res.filePath.endsWith('.deb')) {
-        const installErr = await new Promise((resolve) => {
-          execFile(
-            'pkexec',
-            ['apt-get', 'install', '-y', '--reinstall', res.filePath],
-            { timeout: 5 * 60 * 1000 },
-            (err, _stdout, stderr) => {
-              if (!err) return resolve('');
-              const code = err && typeof err.code === 'number' ? err.code : 1;
-              if (code === 126 || code === 127) {
-                return resolve('Installation abgebrochen (Authentifizierung nicht bestätigt).');
-              }
-              return resolve(
-                String(stderr || err.message || 'Installation fehlgeschlagen.')
-                  .trim()
-                  .slice(0, 240)
-              );
-            }
-          );
-        });
-        if (installErr) return { ok: false, error: installErr };
+        const inst = await updater.installLinuxDeb(res.filePath);
+        if (!inst.ok) return { ok: false, error: inst.error || 'Installation fehlgeschlagen.' };
         const relaunchBin = fs.existsSync('/usr/bin/aura') ? '/usr/bin/aura' : process.execPath;
         spawn(relaunchBin, [], { detached: true, stdio: 'ignore' }).unref();
         setTimeout(() => app.quit(), 450);

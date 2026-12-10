@@ -339,3 +339,61 @@ test('UI wiring: onboarding, update popup, feedback modal and model gating exist
   assert.match(zentraleJs, /checkLocalModelFit/);
   assert.match(zentraleJs, /feedbackDialog\.returnValue = ''/);
 });
+
+test('updater: installLinuxDeb falls back to sudo -A + zenity when pkexec returns 127 (remote X11/polkit)', async () => {
+  const calls = [];
+  let askpassSeen = '';
+  const fakeExecFile = (cmd, args, opts, cb) => {
+    calls.push({ cmd, args });
+    if (cmd === '/usr/bin/sudo' && args[0] === '-n') {
+      const err = new Error('sudo: a password is required');
+      err.code = 1;
+      return cb(err, '', 'sudo: a password is required');
+    }
+    if (cmd === '/usr/bin/pkexec') {
+      const err = new Error('Not authorized');
+      err.code = 127;
+      return cb(err, '', 'Error executing command as another user: Not authorized');
+    }
+    if (cmd === '/usr/bin/sudo' && args[0] === '-A') {
+      askpassSeen = opts && opts.env && opts.env.SUDO_ASKPASS;
+      assert.ok(askpassSeen && fs.existsSync(askpassSeen), 'temporary askpass helper exists during sudo -A');
+      return cb(null, 'Unpacking aura ...', '');
+    }
+    cb(new Error('unexpected command: ' + cmd), '', '');
+  };
+  const fakeExists = (p) => ['/usr/bin/apt-get', '/usr/bin/sudo', '/usr/bin/pkexec', '/usr/bin/zenity'].includes(p);
+
+  const res = await updater.installLinuxDeb('/tmp/aura-update-0.26.2/aura_amd64.deb', {
+    execFileImpl: fakeExecFile,
+    existsSyncImpl: fakeExists
+  });
+  assert.strictEqual(res.ok, true);
+  assert.strictEqual(res.method, 'sudo-zenity');
+  assert.strictEqual(fs.existsSync(askpassSeen), false, 'temporary askpass helper is cleaned up');
+  assert.strictEqual(calls.length, 3);
+});
+
+test('updater: installLinuxDeb stops cleanly on pkexec 126 (user dismissed dialog)', async () => {
+  const fakeExecFile = (cmd, args, _opts, cb) => {
+    if (cmd === '/usr/bin/sudo' && args[0] === '-n') {
+      const err = new Error('password required');
+      err.code = 1;
+      return cb(err, '', 'password required');
+    }
+    if (cmd === '/usr/bin/pkexec') {
+      const err = new Error('dismissed');
+      err.code = 126;
+      return cb(err, '', 'Error executing command as another user: Request dismissed');
+    }
+    cb(new Error('should not fall back after explicit user dismissal'), '', '');
+  };
+  const fakeExists = (p) => ['/usr/bin/apt-get', '/usr/bin/sudo', '/usr/bin/pkexec', '/usr/bin/zenity'].includes(p);
+
+  const res = await updater.installLinuxDeb('/tmp/aura-update-0.26.2/aura_amd64.deb', {
+    execFileImpl: fakeExecFile,
+    existsSyncImpl: fakeExists
+  });
+  assert.strictEqual(res.ok, false);
+  assert.match(res.error, /abgebrochen/i);
+});
