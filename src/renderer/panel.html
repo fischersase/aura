@@ -69,33 +69,40 @@
     <form id="composer" autocomplete="off">
       <textarea id="input" rows="2" data-i18n-placeholder="panel.inputPlaceholder" placeholder="Ask Aura …"></textarea>
       <div class="tools">
-        <button type="button" id="screenToggle" class="chip icon-chip" data-i18n-title="panel.screenTitle" title="Include screenshot">
-          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span data-i18n="panel.screen">Screen</span>
-        </button>
-        <button type="button" id="modelBtn" class="chip model-chip" data-i18n-title="panel.modelBtnTitle" title="Switch AI model directly in chat (live from Gemini API &amp; Ollama)">
-          <svg viewBox="0 0 24 24"><path d="M12 3l2.2 6.2L20 12l-5.8 2.8L12 21l-2.2-6.2L4 12l5.8-2.8z"/></svg><span id="modelLabel">Auto</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg>
-        </button>
-        <button type="button" id="permBtn" class="chip perm-chip icon-chip" data-i18n-title="panel.permBtnTitle" title="Choose approval mode (Request Review, Default, Auto, Turbo)">
-          <svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/></svg><span id="permLabel">Default</span>
-        </button>
-        <button type="button" id="incognitoBtn" class="chip icon-chip" data-i18n-title="panel.incognitoTitle" title="Incognito: Aura will not remember or save this chat">
-          <svg viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 5.1A10 10 0 0 1 12 5c5 0 9 4.5 10 7a13 13 0 0 1-3 4M6.6 6.6C4.4 8 2.9 10 2 12c1 2.5 5 7 10 7a9.6 9.6 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
-        </button>
-        <button type="button" id="historyBtn" class="chip icon-chip" data-i18n-title="panel.historyTitle" title="Previous chats">
-          <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>
-        </button>
-        <span class="spacer"></span>
-        <span id="recInfo" class="rec-info hidden" aria-live="polite"></span>
-        <button type="button" id="cost" class="cost"><span>…</span><b><i></i></b></button>
-        <button type="button" id="micBtn" class="mic-btn" data-i18n-title="panel.micTitle" title="Voice input: speak, then press again to send">
-          <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
-        </button>
-        <button type="button" id="liveBtn" class="live-btn" data-i18n-title="panel.liveTitle" title="Live">
-          <svg viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg>
-        </button>
-        <button type="submit" id="sendBtn" class="send-btn" data-i18n-title="panel.sendTitle" title="Send" disabled>
-          <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </button>
+        <div class="tools-meta">
+          <button type="button" id="modelBtn" class="chip model-chip" data-i18n-title="panel.modelBtnTitle" title="Switch AI model directly in chat (live from Gemini API &amp; Ollama)">
+            <svg viewBox="0 0 24 24"><path d="M12 3l2.2 6.2L20 12l-5.8 2.8L12 21l-2.2-6.2L4 12l5.8-2.8z"/></svg><span id="modelLabel">Auto</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg>
+          </button>
+          <button type="button" id="permBtn" class="chip perm-chip" data-i18n-title="panel.permBtnTitle" title="Choose approval mode (Request Review, Default, Auto, Turbo)">
+            <svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/></svg><span id="permLabel">Default</span>
+          </button>
+          <button type="button" id="cost" class="cost"><span>…</span><b><i></i></b></button>
+        </div>
+        <div class="tools-actions">
+          <div class="tools-toggles">
+            <button type="button" id="screenToggle" class="chip icon-chip" data-i18n-title="panel.screenTitle" title="Include screenshot">
+              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span data-i18n="panel.screen">Screen</span>
+            </button>
+            <button type="button" id="incognitoBtn" class="chip icon-chip" data-i18n-title="panel.incognitoTitle" title="Incognito: Aura will not remember or save this chat">
+              <svg viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 5.1A10 10 0 0 1 12 5c5 0 9 4.5 10 7a13 13 0 0 1-3 4M6.6 6.6C4.4 8 2.9 10 2 12c1 2.5 5 7 10 7a9.6 9.6 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+            </button>
+            <button type="button" id="historyBtn" class="chip icon-chip" data-i18n-title="panel.historyTitle" title="Previous chats">
+              <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>
+            </button>
+          </div>
+          <div class="tools-send">
+            <span id="recInfo" class="rec-info hidden" aria-live="polite"></span>
+            <button type="button" id="micBtn" class="mic-btn" data-i18n-title="panel.micTitle" title="Voice input: speak, then press again to send">
+              <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+            </button>
+            <button type="button" id="liveBtn" class="live-btn" data-i18n-title="panel.liveTitle" title="Live">
+              <svg viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg>
+            </button>
+            <button type="submit" id="sendBtn" class="send-btn" data-i18n-title="panel.sendTitle" title="Send" disabled>
+              <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
       </div>
     </form>
   </section>

@@ -1117,6 +1117,7 @@ function closePermMenu() {
 if ($('permBtn')) {
   $('permBtn').onclick = (e) => {
     e.stopPropagation();
+    closeModelMenu();
     const menu = $('permMenu');
     if (!menu) return;
     const isNowHidden = menu.classList.toggle('hidden');
