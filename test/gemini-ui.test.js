@@ -158,3 +158,30 @@ test('Windows app icon, Aura Ring + Center Dot in panel/Zentrale, and Rambler (A
   assert.match(keysJs, /keybd_event/);
   assert.match(mainJs, /transcribe\(wavBase64,\s*whisperLanguage\(s\.language\)\)/);
 });
+
+test('panel composer bottom toolbar uses non-overflowing 2-row layout in default compact and chat views', () => {
+  const panelHtml = read('renderer/panel.html');
+  const panelCss = read('renderer/panel.css');
+  const panelJs = read('renderer/panel.js');
+
+  // Structured into meta row (model, mode, cost) and action row (toggles left, mic/live/send-stop right)
+  assert.match(
+    panelHtml,
+    /<div class="tools">[\s\S]*?<div class="tools-meta">[\s\S]*?id="modelBtn"[\s\S]*?id="permBtn"[\s\S]*?id="cost"/
+  );
+  assert.match(
+    panelHtml,
+    /<div class="tools-actions">[\s\S]*?<div class="tools-toggles">[\s\S]*?id="screenToggle"[\s\S]*?id="incognitoBtn"[\s\S]*?id="historyBtn"[\s\S]*?<div class="tools-send">[\s\S]*?id="micBtn"[\s\S]*?id="liveBtn"[\s\S]*?id="sendBtn"/
+  );
+
+  // CSS enforces stacked rows, shrinking/ellipsizing chips, and menus anchored above the 2-row toolbar
+  assert.match(panelCss, /\.tools\s*\{[^}]*flex-direction:\s*column;/);
+  assert.match(panelCss, /\.tools-meta,\s*\n\.tools-actions\s*\{[^}]*min-width:\s*0;/);
+  assert.match(panelCss, /\.perm-chip\s*\{[^}]*min-width:\s*0;[^}]*overflow:\s*hidden;/);
+  assert.match(panelCss, /\.model-chip\s*\{[^}]*min-width:\s*0;[^}]*overflow:\s*hidden;/);
+  assert.match(panelCss, /\.card\.compact\s+#chatView\s*\{\s*justify-content:\s*flex-end;\s*\}/);
+
+  // Opening permMenu closes modelMenu so menus never overlap
+  const permClick = panelJs.slice(panelJs.indexOf("$('permBtn').onclick"), panelJs.indexOf("if ($('permMenu'))"));
+  assert.match(permClick, /closeModelMenu\(\)/);
+});
